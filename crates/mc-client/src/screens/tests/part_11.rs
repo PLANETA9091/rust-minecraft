@@ -59487,3 +59487,355 @@ fn the_horse_seats_the_gather_wears() {
         "the open the seat retires"
     );
 }
+
+/// THE HORSE'S OWN JUMP/STAMINA RIDE (the 554 NEXT's own third lane
+/// the round answers — javap 26.2 the walk the classes bank: the
+/// LocalPlayer.aiStep pcs 897-1091 the charge law wears [the
+/// banked/fresh input pair the release/press edges speak, the -10
+/// the release spends, the 0.1/0.8 ramp the meter draws], the
+/// sendRidingJump the PlayerCommand's START_RIDING_JUMP the charge's
+/// `floor(scale*100)` data VarInt carries, the AbstractHorse's
+/// onPlayerJump the pending scale the saddle gate banks [the
+/// getPlayerJumpPendingScale fold the wire's data word maps], the
+/// tickRidden tail the ground gate the jump impulse serves [the
+/// getJumpPower fold the strength/scale/blockJumpFactor chain
+/// keeps, the ±0.4*sin/cos push the held W arms], the
+/// JumpableVehicleBar the contextual bar the jumpable ride speaks
+/// [the lerpDiscrete fold the fill width banks], the
+/// generateJumpStrength genetics the per-body [0.4..1.0] draw
+/// wears): the charge the law walks, the wire the release mints,
+/// the offline body the client IS the authority, the unsaddled hull
+/// the walk never jumps.
+#[test]
+fn the_horse_the_jump_the_ride_wears() {
+    // LAW ARM A — THE CHARGE WALK (the pure law the fns bank: the
+    // no-jumpable the scale zero keeps, the press the fresh charge
+    // zeros, the held the ramp answers, the release the data word
+    // spends, the recharge the negative ticks climbs)
+    let mut ticks = 0i32;
+    let mut scale = 0.0f32;
+    // the no-jumpable arm — the scale zeroes whatever the fields wore
+    ticks = 5;
+    scale = 0.7;
+    assert_eq!(
+        ride_jump_charge_law(false, false, false, &mut ticks, &mut scale),
+        None,
+        "the no-jumpable walk the release never mints"
+    );
+    assert_eq!(scale, 0.0, "the no-jumpable arm the scale zero wears");
+    // the press edge — the fresh charge the zero speaks
+    assert_eq!(
+        ride_jump_charge_law(false, true, true, &mut ticks, &mut scale),
+        None,
+        "the press edge the release never mints"
+    );
+    assert_eq!((ticks, scale), (0, 0.0), "the press the fresh charge zeros");
+    // the held ramp — the *0.1 walk the <10 tail keeps
+    for i in 1..=9i32 {
+        assert_eq!(
+            ride_jump_charge_law(true, true, true, &mut ticks, &mut scale),
+            None,
+            "the held walk the release never mints"
+        );
+        assert_eq!(ticks, i, "the held tick the ramp banks");
+        assert_eq!(scale, i as f32 * 0.1, "the ramp the *0.1 walk speaks");
+    }
+    // the 10+ fold — the peak the 1.0 answers, the decay the slow walk speaks
+    assert_eq!(
+        ride_jump_charge_law(true, true, true, &mut ticks, &mut scale),
+        None
+    );
+    assert_eq!((ticks, scale), (10, 1.0), "the tenth tick the peak wears");
+    assert_eq!(
+        ride_jump_charge_law(true, true, true, &mut ticks, &mut scale),
+        None
+    );
+    assert_eq!(ticks, 11, "the decay walk the tick banks");
+    assert!(
+        (scale - (0.8 + 2.0 / 2.0 * 0.1)).abs() < 1e-6,
+        "the decay the 2/(ticks-9) fold speaks"
+    );
+    // the release edge — the data word the floor(scale*100) carries,
+    // the -10 the ticks spends; the walk back the charge re-arms
+    ticks = 5;
+    scale = 0.5;
+    assert_eq!(
+        ride_jump_charge_law(true, false, true, &mut ticks, &mut scale),
+        Some(50),
+        "the release the floor(scale*100) word carries"
+    );
+    assert_eq!(ticks, -10, "the release the -10 spends");
+    assert_eq!(scale, 0.5, "the release the scale the meter keeps");
+    for _ in 0..9 {
+        assert_eq!(
+            ride_jump_charge_law(false, false, true, &mut ticks, &mut scale),
+            None,
+            "the recharge walk the release never mints"
+        );
+    }
+    assert_eq!(ticks, -1, "the nine walks the climb banks");
+    assert_eq!(
+        ride_jump_charge_law(false, false, true, &mut ticks, &mut scale),
+        None
+    );
+    assert_eq!(ticks, 0, "the tenth walk the zero reaches");
+    assert_eq!(scale, 0.0, "the zero the scale's reset arms");
+
+    // LAW ARM B — THE JUMP BAR'S OWN FILL (the lerpDiscrete fold the
+    // Mth bytecode keeps: the zero the empty bar answers, the 0.5 the
+    // floor(0.5*181)+1 = 91 speaks, the 1.0 the full 182 wears)
+    assert_eq!(
+        lerp_discrete(0.0, 0, 182),
+        0,
+        "the zero the empty bar keeps"
+    );
+    assert_eq!(
+        lerp_discrete(0.5, 0, 182),
+        91,
+        "the half the floor(0.5*181)+1 speaks"
+    );
+    assert_eq!(
+        lerp_discrete(1.0, 0, 182),
+        182,
+        "the full the 182 cap wears"
+    );
+    assert_eq!(
+        lerp_discrete(0.006, 0, 182),
+        2,
+        "the non-zero the at-least-one pixel the fill wears"
+    );
+
+    // LAW ARM C — THE PENDING SCALE (the interface's default the fold
+    // keeps: the 90+ the ceiling, the below the 0.4+0.4*i/90 band)
+    assert_eq!(
+        crate::mob::Zombie::get_player_jump_pending_scale(90),
+        1.0,
+        "the 90 the ceiling answers"
+    );
+    assert_eq!(
+        crate::mob::Zombie::get_player_jump_pending_scale(0),
+        0.4,
+        "the zero the band's floor speaks"
+    );
+    assert!(
+        (crate::mob::Zombie::get_player_jump_pending_scale(50) - (0.4 + 0.4 * 50.0 / 90.0)).abs()
+            < 1e-6,
+        "the 50 the band's own fold speaks"
+    );
+
+    // LAW ARM D — THE GENETICS (the generateJumpStrength triple draw:
+    // the [0.4..1.0] band every seed wears, the same seed the same
+    // draw the determinism keeps)
+    for seed in 0..64u64 {
+        let v = crate::mob::horse_generate_jump_strength(&mut crate::drops::Lcg::new(seed));
+        assert!(
+            (0.4..=1.0).contains(&v),
+            "the draw the band's own bound keeps [seed {seed}]"
+        );
+    }
+    let a = crate::mob::horse_generate_jump_strength(&mut crate::drops::Lcg::new(7));
+    let b = crate::mob::horse_generate_jump_strength(&mut crate::drops::Lcg::new(7));
+    assert_eq!(a, b, "the same seed the same draw the determinism wears");
+
+    // LAW ARM E — THE OFFLINE PREDICTION + THE CONSUME (the saddle
+    // gate the unsaddled hull the walk never enters, the release edge
+    // the pending banks, the SAME tick's ride branch the ground gate
+    // consumes [the jump impulse the Y lifts], the unconditional
+    // reset the tail keeps): the harness the stone platform the
+    // grounded hull the consume's own ground gate demands
+    let mut app = App::new(555);
+    app.enter_world();
+    let s = app.offline_world.as_ref().unwrap().size_blocks();
+    let c = s / 2;
+    let gy = 30i32;
+    {
+        let world = app.offline_world.as_mut().unwrap();
+        for dx in -5..=5 {
+            for dz in -5..=5 {
+                world.set(c + dx, gy - 1, c + dz, crate::world::STONE);
+            }
+        }
+    }
+    let mut horse = crate::mob::Zombie::new(7, c as f64 + 0.5, gy as f64, c as f64 + 0.5, 3);
+    horse.kind = crate::mob::MobKind::Horse;
+    horse.saddled = true;
+    horse.on_ground = true;
+    app.mobs.push(horse);
+    let carried_y = gy as f64 + crate::mob::HORSE_HEIGHT as f32 as f64;
+    app.body = Some(crate::body::PlayerBody::new(
+        c as f64 + 0.5,
+        carried_y,
+        c as f64 + 0.5,
+        0.0,
+        90.0,
+    ));
+    assert!(app.mount_offline_horse(7), "the ride armed");
+    assert_eq!(
+        app.ride_horse_id(),
+        Some(7),
+        "the jumpable word the id wears"
+    );
+    // the charge walk: the press + the two held ticks
+    app.on_movement_input(0.0, 0.0, true, false, false);
+    app.update();
+    assert_eq!(
+        (app.jump_riding_ticks, app.jump_riding_scale),
+        (0, 0.0),
+        "the press the fresh charge zeros"
+    );
+    app.on_movement_input(0.0, 0.0, true, false, false);
+    app.update();
+    app.on_movement_input(0.0, 0.0, true, false, false);
+    app.update();
+    assert_eq!(
+        (app.jump_riding_ticks, app.jump_riding_scale),
+        (2, 0.2),
+        "the held walk the ramp banks"
+    );
+    // THE RELEASE (the offline body the client IS the authority — the
+    // prediction the pending banks, the same tick's tail the consume
+    // serves, the lift the Y speaks)
+    let horse_y_before = app.mobs[0].y;
+    app.on_movement_input(0.0, 0.0, false, false, false);
+    app.update();
+    assert_eq!(
+        app.mobs[0].player_jump_pending_scale, 0.0,
+        "the tail's reset the consume clears"
+    );
+    assert!(
+        app.mobs[0].y > horse_y_before,
+        "the jump impulse the Y lifts"
+    );
+    assert_eq!(app.jump_riding_ticks, -10, "the release the -10 spends");
+    // the recharge walk the negative ticks climbs [the ten idle
+    // updates the zero reaches, the scale the reset arms]
+    for _ in 0..10 {
+        app.on_movement_input(0.0, 0.0, false, false, false);
+        app.update();
+    }
+    assert_eq!(app.jump_riding_ticks, 0, "the recharge the zero reaches");
+    assert_eq!(
+        app.jump_riding_scale, 0.0,
+        "the zero the scale's reset arms"
+    );
+
+    // LAW ARM F — THE GATE + THE TAIL'S OWN LAWS (the direct mob
+    // walks the fns bank: the unsaddled gate the pending never banks,
+    // the zero pending the jump never serves, the getJumpPower fold
+    // the strength*scale chain speaks, the forward push the held W
+    // arms, the reset the tail UNCONDITIONALLY keeps)
+    let mut mob = crate::mob::Zombie::new(9, 0.5, 64.0, 0.5, 3);
+    mob.kind = crate::mob::MobKind::Horse;
+    mob.saddled = false;
+    mob.on_player_jump(50);
+    assert_eq!(
+        mob.player_jump_pending_scale, 0.0,
+        "the unsaddled gate the pending never banks"
+    );
+    mob.tick_ridden_jump_tail(1.0, 1.0);
+    assert_eq!(mob.vy, 0.0, "the zero pending the jump never serves");
+    assert_eq!(
+        mob.player_jump_pending_scale, 0.0,
+        "the reset the tail keeps"
+    );
+    // the saddled body the fold serves: the pending the data banks,
+    // the ground the Y the jump power replaces, the forward push the
+    // held W arms [the yaw-0 frame the +z cos speaks, the x the sin
+    // zero keeps], the reset the tail keeps
+    mob.saddled = true;
+    mob.on_ground = true;
+    mob.on_player_jump(50);
+    assert!(
+        (mob.player_jump_pending_scale - (0.4 + 0.4 * 50.0 / 90.0)).abs() < 1e-6,
+        "the release's data the pending fold banks"
+    );
+    mob.jump_strength = 0.7;
+    mob.tick_ridden_jump_tail(1.0, 1.0);
+    assert!(
+        (mob.vy - 0.7 * (0.4 + 0.4 * 50.0 / 90.0)).abs() < 1e-6,
+        "the getJumpPower fold the strength*scale chain speaks"
+    );
+    assert!(
+        mob.vz > 0.0,
+        "the forward push the held W arms [the yaw-0 frame the +z speaks]"
+    );
+    assert!(mob.vx == 0.0, "the yaw-0 frame the sin zero the x keeps");
+    assert_eq!(
+        mob.player_jump_pending_scale, 0.0,
+        "the reset the tail keeps"
+    );
+    // THE NEGATIVE CLAMP (the onPlayerJump's iconst_0 pair speaks)
+    mob.on_player_jump(-5);
+    assert!(
+        (mob.player_jump_pending_scale - 0.4).abs() < 1e-6,
+        "the negative data the zero clamp speaks"
+    );
+
+    // LAW ARM G — THE WIRE RELEASE (javap pc 988 sendRidingJump — the
+    // PlayerCommand packet's START_RIDING_JUMP ordinal the charge's
+    // data VarInt carries, the live session the word speaks, the
+    // wire world's mob the local prediction the no-local-physics
+    // lane never banks)
+    let mut app = App::new(557);
+    app.net_world = Some(air_net_world(2, 0));
+    app.enter_network_world(None, Skybox::Overworld, None, None);
+    let (tx, rx) = std::sync::mpsc::channel::<crate::world_view::ContainerCommand>();
+    app.attach_live_clicks(tx);
+    let mut horse = crate::mob::Zombie::new(11, 0.5, 64.0, 0.5, 5);
+    horse.kind = crate::mob::MobKind::Horse;
+    app.net_mobs.push(horse);
+    app.net_ride = Some(crate::world_view::WireRide {
+        vehicle_id: 11,
+        feet_x: 0.5,
+        feet_y: 64.0,
+        feet_z: 0.5,
+        vehicle_yaw: 0.0,
+        seat_x: 0.0,
+        ride_height: crate::mob::HORSE_HEIGHT as f32,
+    });
+    app.body = Some(crate::body::PlayerBody::new(
+        0.5,
+        64.0 + crate::mob::HORSE_HEIGHT as f32 as f64,
+        0.5,
+        0.0,
+        90.0,
+    ));
+    assert_eq!(
+        app.ride_horse_id(),
+        Some(11),
+        "the wire ride the jumpable word wears"
+    );
+    // the press + the three held ticks
+    app.on_movement_input(0.0, 0.0, true, false, false);
+    app.update();
+    app.on_movement_input(0.0, 0.0, true, false, false);
+    app.update();
+    app.on_movement_input(0.0, 0.0, true, false, false);
+    app.update();
+    app.on_movement_input(0.0, 0.0, true, false, false);
+    app.update();
+    assert_eq!(
+        (app.jump_riding_ticks, app.jump_riding_scale),
+        (3, 0.3),
+        "the held walk the ramp banks"
+    );
+    assert_eq!(
+        app.net_mobs[0].player_jump_pending_scale, 0.0,
+        "the wire world's mob the prediction never banks"
+    );
+    // THE RELEASE — the word the sink mints
+    app.on_movement_input(0.0, 0.0, false, false, false);
+    app.update();
+    let mut saw_word = None;
+    while let Ok(cmd) = rx.try_recv() {
+        if let crate::world_view::ContainerCommand::PlayerCommand { action, data } = cmd {
+            saw_word = Some((action, data));
+            break;
+        }
+    }
+    assert_eq!(
+        saw_word,
+        Some((mc_protocol::play::PLAYER_COMMAND_START_RIDING_JUMP, 30)),
+        "the START_RIDING_JUMP ordinal the floor(scale*100) data carries"
+    );
+}

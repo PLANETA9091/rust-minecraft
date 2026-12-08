@@ -8009,6 +8009,14 @@ pub fn encode_set_creative_mode_slot(slot: i32, count: i32, item_id: i32) -> Vec
 /// ordinals the memory refuses).
 pub const PLAYER_COMMAND_START_FALL_FLYING: i32 = 6;
 
+/// The ride-jump START's own ordinal (javap the Action enum's
+/// `<clinit>` the same 26.2 jar speaks — the 3 START_RIDING_JUMP row
+/// the LocalPlayer.sendRidingJump walk banks: the
+/// ServerboundPlayerCommandPacket's data VarInt the
+/// `floor(getJumpRidingScale() * 100.0f)` fold carries, the server's
+/// `canJump() && data > 0` gate the handleStartJump lane speaks).
+pub const PLAYER_COMMAND_START_RIDING_JUMP: i32 = 3;
+
 /// The fall-flying START's own wire (javap
 /// `ServerboundPlayerCommandPacket` the 26.2 jar — the private
 /// FriendlyByteBuf ctor's read order the write mirrors: the entity id
@@ -12038,10 +12046,14 @@ impl<S: Read + Write> PlaySession<S> {
     /// ServerboundPlayerCommandPacket lane the LocalPlayer.aiStep walk
     /// speaks — the client's own entity id the ctor reads, the
     /// START_FALL_FLYING ordinal the 26.2 enum banks). The glide's
-    /// wire half the offline lane never spends.
-    pub fn player_command(&mut self, entity_id: i32, action: i32) -> Result<()> {
+    /// wire half the offline lane never spends. THE DATA (the
+    /// ride-jump lane the sendRidingJump walk wears — the third
+    /// VarInt the zero-data ctor's iconst_0 keeps for the elytra
+    /// lane, the `floor(scale * 100.0f)` fold the START_RIDING_JUMP
+    /// word carries).
+    pub fn player_command(&mut self, entity_id: i32, action: i32, data: i32) -> Result<()> {
         self.conn
-            .send_packet(&encode_player_command(entity_id, action, 0))
+            .send_packet(&encode_player_command(entity_id, action, data))
             .context("send player command")
     }
 

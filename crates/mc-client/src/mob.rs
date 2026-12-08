@@ -942,6 +942,21 @@ pub fn horse_finalize_spawn(rng: &mut Lcg, group_variant: Option<u8>) -> (u8, u8
     (variant, markings)
 }
 
+/// THE JUMP STRENGTH'S OWN GENETICS (javap
+/// `AbstractHorse.generateJumpStrength(DoubleSupplier)` — the
+/// `0.4 + next*0.2 + next*0.2 + next*0.2` triple draw the bytecode's
+/// ldc2_w 0.4/0.2 + dmul/dadd chain keeps: the [0.4..1.0] band the
+/// per-body draw wears, the Horse's finalizeSpawn the setBaseValue
+/// walk banks, the ride-jump's getJumpPower fold the attribute
+/// reads). The three draws speak in the walk's own order — the
+/// supplier the lambda's each read re-rolls.
+pub fn horse_generate_jump_strength(rng: &mut Lcg) -> f32 {
+    let r1 = rng.next_f64();
+    let r2 = rng.next_f64();
+    let r3 = rng.next_f64();
+    (0.4 + r1 * 0.2 + r2 * 0.2 + r3 * 0.2) as f32
+}
+
 /// THE JEB_ RAINBOW'S OWN WORD (javap ColorLerper.getLerpedColor's
 /// law — the isJebSheep branch SheepRenderState.getWoolColor speaks,
 /// the input the state's ageInTicks): the 16-color cycle walks the
@@ -5577,6 +5592,21 @@ pub struct Zombie {
     /// honest default = the vanilla client's own: the spawned pig
     /// the empty SADDLE slot carries).
     pub saddled: bool,
+    /// THE RIDE-JUMP'S OWN PENDING SCALE (javap `AbstractHorse`
+    /// `playerJumpPendingScale` — the field the onPlayerJump walk
+    /// banks: the release edge's data word the
+    /// getPlayerJumpPendingScale fold speaks, the tickRidden tail's
+    /// ground gate the consume law reads, the executeRidersJump the
+    /// impulse rides). The ctor's honest default = the vanilla
+    /// client's own: the fresh body the zero scale carries.
+    pub player_jump_pending_scale: f32,
+    /// THE RIDE-JUMP'S OWN STRENGTH (javap the
+    /// `Attributes.JUMP_STRENGTH` base the getJumpPower fold reads —
+    /// the LivingEntity attribute's own 0.42 default the base row
+    /// keeps, the Horse's finalizeSpawn the generateJumpStrength
+    /// genetics the per-body [0.4..1.0] draw overrides). The ctor's
+    /// honest default = the vanilla attribute's own base.
+    pub jump_strength: f32,
     /// THE STEERING'S OWN STORE (the ItemBasedSteering the tickRidden
     /// walk keeps — the boosting bit the boost arms, the time/total the
     /// window ticks keep: the SynchedEntityData accessor the
@@ -6067,6 +6097,8 @@ impl Zombie {
             crouching: false,
             sheared: false,
             saddled: false,
+            player_jump_pending_scale: 0.0,
+            jump_strength: 0.42,
             steering_boosting: false,
             boost_time: 0,
             boost_time_total: 0,
@@ -9524,6 +9556,64 @@ impl Zombie {
         PIG_MOVEMENT_SPEED * PIG_RIDDEN_SPEED_MULTIPLIER * self.boost_factor() as f64
     }
 
+    /// THE RIDE-JUMP'S OWN PENDING SCALE LAW (javap
+    /// `PlayerRideableJumping.getPlayerJumpPendingScale(int)` — the
+    /// interface's default method the bytecode keeps: the `i >= 90`
+    /// the fconst_1 ceiling answers, the below the
+    /// `0.4f + 0.4f * i / 90.0f` band the ride's data word maps —
+    /// the wire's floor(scale*100) the band's own input speaks).
+    pub fn get_player_jump_pending_scale(data: i32) -> f32 {
+        if data >= 90 {
+            1.0
+        } else {
+            0.4 + 0.4 * data as f32 / 90.0
+        }
+    }
+
+    /// THE HORSE'S OWN ON-PLAYER-JUMP (javap
+    /// `AbstractHorse.onPlayerJump(int)` pcs 0-35 — the isSaddled gate
+    /// the unsaddled body the walk never enters, the negative data
+    /// the iconst_0 clamp speaks, the allowStandSliding +
+    /// standIfPossible the pose words the client's stand-in never
+    /// banks [the honest absences the pose lane's absence keeps],
+    /// the playerJumpPendingScale the pending-scale fold banks).
+    pub fn on_player_jump(&mut self, data: i32) {
+        if !self.saddled {
+            return; // pc 0-7 — the isSaddled gate the walk wears
+        }
+        let i = if data < 0 { 0 } else { data }; // pc 8-14 — the clamp
+        self.player_jump_pending_scale = Self::get_player_jump_pending_scale(i);
+    }
+
+    /// THE HORSE'S OWN TICKRIDDEN TAIL (javap
+    /// `AbstractHorse.tickRidden` pcs 63-97 — the authoritative
+    /// instance's own walk: the ground gate the airborne body never
+    /// consumes, the pending scale the positive word demands, the
+    /// executeRidersJump the impulse serves, the reset the tail
+    /// UNCONDITIONALLY keeps — the vanilla zero the next tick's walk
+    /// re-arms). THE JUMP (executeRidersJump pcs 0-28): the Y the
+    /// getJumpPower fold REPLACES — `strength * scale *
+    /// blockJumpFactor` the LivingEntity law speaks [the jump-boost's
+    /// own +0.1*(amp+1) the effect-free body the honest absence
+    /// keeps]. THE FORWARD PUSH (pcs 33-97): the input's positive z
+    /// arms — the ±0.4*sin/cos fold the yaw's own radians speak, the
+    /// scale the multiplier keeps, the vanilla's forward frame the
+    /// (−sin, cos) pair the mob walk's own law shares.
+    pub fn tick_ridden_jump_tail(&mut self, forward_input: f32, block_jump_factor: f32) {
+        if self.on_ground && self.player_jump_pending_scale > 0.0 {
+            // executeRidersJump pc 0-28 — the Y the jump power replaces
+            let power = self.jump_strength * self.player_jump_pending_scale * block_jump_factor;
+            self.vy = power as f64;
+            // pc 33-97 — the forward push the held W arms
+            if forward_input > 0.0 {
+                let rad = self.yaw as f64 * std::f64::consts::PI / 180.0;
+                let (sin, cos) = rad.sin_cos();
+                self.vx += -0.4 * sin * self.player_jump_pending_scale as f64;
+                self.vz += 0.4 * cos * self.player_jump_pending_scale as f64;
+            }
+        }
+        self.player_jump_pending_scale = 0.0; // pc 95-97 — the unconditional reset
+    }
     /// THE FOOD TAG TABLES (javap `Sheep.isFood` / `AbstractCow.isFood`
     /// / `Pig.isFood` — the `ItemStack.is(ItemTags.*)` walk the dumps
     /// keep — and the jar's own `data/minecraft/tags/item/*.json` the
@@ -10914,6 +11004,14 @@ pub fn try_spawn_creatures(
                 herd_variant = Some(variant);
                 m.horse_variant = variant;
                 m.horse_markings = markings;
+                // THE JUMP STRENGTH'S OWN GENETICS (javap Horse
+                // finalizeSpawn's clinit walk — the
+                // `generateJumpStrength(supplier)` the
+                // `0.4 + next*0.2 + next*0.2 + next*0.2` triple draw
+                // the bytecode keeps, the setBaseValue the attribute
+                // banks: the per-body [0.4..1.0] draw the ride-jump's
+                // getJumpPower fold reads)
+                m.jump_strength = horse_generate_jump_strength(rng);
             }
             // THE GROUP DATA'S OWN ARM (finalizeSpawn 15-66): the SIZE
             // gate the first member never rolls — groupSize 0 the ifle

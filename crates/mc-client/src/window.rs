@@ -555,15 +555,18 @@ fn run_join(
                             // words carry)
                             session.set_creative_mode_slot(-1, item.1, item.0)
                         }
-                        crate::world_view::ContainerCommand::PlayerCommand { action } => {
+                        crate::world_view::ContainerCommand::PlayerCommand { action, data } => {
                             // THE FALL-FLYING START'S OWN WIRE (the
                             // LocalPlayer.aiStep pcs 679-694 walk — the
                             // packet the glide-start chord's success
                             // sends, the client's own entity id the
                             // ctor reads, the zero data VarInt the
-                            // ctor keeps)
+                            // ctor keeps). THE RIDE-JUMP'S OWN WORD
+                            // (the sendRidingJump walk the release
+                            // edge speaks — the START_RIDING_JUMP
+                            // ordinal the charge's data VarInt rides)
                             if let Some(id) = view.model.own_entity_id() {
-                                session.player_command(id, action)
+                                session.player_command(id, action, data)
                             } else {
                                 Ok(())
                             }

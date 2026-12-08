@@ -8771,6 +8771,22 @@ pub struct App {
     /// the player — the wire's own lane the net_ride field keeps (the
     /// two beliefs never ride together, the mount's own gate speaks).
     pub offline_ride: Option<crate::world_view::OfflineRide>,
+    /// THE RIDE-JUMP'S OWN CHARGE (javap `LocalPlayer`'s own fields the
+    /// aiStep walk banks — the `jumpRidingTicks` the -10 release arm
+    /// spends [the negative walk the recharge climbs, the zero the
+    /// scale's reset arms], the `jumpRidingScale` the ramp the meter
+    /// draws: the <10 the *0.1 walk, the 10+ the
+    /// `0.8 + (2.0/(ticks-9))*0.1` peak-then-decay fold). The ctor's
+    /// honest default = the vanilla fields' own zeros.
+    pub jump_riding_ticks: i32,
+    pub jump_riding_scale: f32,
+    /// THE RIDE-JUMP'S OWN BANKED WORD (javap the aiStep head's
+    /// `istore_1` local — the PRE-tick input the keyPresses read
+    /// banks, the fresh read the ticked input answers: the
+    /// banked-true fresh-false pair the RELEASE edge speaks, the
+    /// banked-false fresh-true pair the PRESS zeros). The ctor's
+    /// honest default = the vanilla local's own fresh-tick false.
+    pub ride_jump_prev: bool,
     /// THE WIRE'S OWN BOAT LANE (the networked world's hulls — the
     /// boat-family entities the live refresh ships): the boats the
     /// SERVER owns, the submit render the wood-textured models draw
@@ -13775,6 +13791,9 @@ impl App {
             net_camera: None,
             net_ride: None,
             offline_ride: None,
+            jump_riding_ticks: 0,
+            jump_riding_scale: 0.0,
+            ride_jump_prev: false,
             net_boats: Vec::new(),
             net_boat_lerp: std::collections::HashMap::new(),
             offline_boats: Vec::new(),
@@ -15841,6 +15860,11 @@ impl App {
             // the field-split body args cannot ride — the vanilla's own
             // single `abilities` read the tick's head speaks once)
             let mayfly = self.abilities_mayfly();
+            // THE RIDE-JUMP'S OWN VEHICLE WORD HOISTED (the
+            // jumpableVehicle verdict the &self reads the body's mut
+            // borrow cannot ride — the same hoist the mayfly's read
+            // wears)
+            let ride_horse = self.ride_horse_id();
             // the disjoint field borrows: the body mutates while the
             // level reads (the borrow checker splits the fields)
             if let Some(b) = self.body.as_mut() {
@@ -15891,6 +15915,43 @@ impl App {
                 if self.fly_trigger_time > 0 {
                     self.fly_trigger_time -= 1;
                 }
+                // THE RIDE-JUMP'S OWN CHARGE (javap LocalPlayer.aiStep
+                // pcs 897-1091 — the walk the abilities lane precedes,
+                // the vanilla aiStep's own order the call site keeps):
+                // the law the fields bank, the release edge the data
+                // word carries
+                if let Some(data) = ride_jump_charge_law(
+                    self.ride_jump_prev,
+                    b.jumping,
+                    ride_horse.is_some(),
+                    &mut self.jump_riding_ticks,
+                    &mut self.jump_riding_scale,
+                ) {
+                    // THE RELEASE'S OWN PREDICTION (javap pc 970 — the
+                    // onPlayerJump the LOCAL entity answers; the wire
+                    // world's mob the server's own lerp drives [the
+                    // honest skip the no-local-physics lane keeps], the
+                    // offline body the client IS the authority)
+                    if self.offline_ride.is_some() {
+                        if let Some(id) = ride_horse {
+                            if let Some(h) = self.mobs.iter_mut().find(|m| m.id == id) {
+                                h.on_player_jump(data);
+                            }
+                        }
+                    }
+                    // THE WIRE (javap pc 988 sendRidingJump — the
+                    // PlayerCommand packet's START_RIDING_JUMP action
+                    // the charge's data VarInt carries)
+                    if self.net_ride.is_some() {
+                        if let Some(sink) = self.live_clicks.as_ref() {
+                            let _ = sink.send(crate::world_view::ContainerCommand::PlayerCommand {
+                                action: mc_protocol::play::PLAYER_COMMAND_START_RIDING_JUMP,
+                                data,
+                            });
+                        }
+                    }
+                }
+                self.ride_jump_prev = b.jumping;
                 // THE RIDE CARRY (the vanilla Entity.rideTick's own law):
                 // while a boat holds the player the body's physics never
                 // walk — no impulses (the input steers the VEHICLE
@@ -16039,6 +16100,34 @@ impl App {
                             // calls each tick)
                             pig.tick_boost();
                         }
+                    }
+                    // THE HORSE'S OWN TICKRIDDEN TAIL (javap
+                    // `AbstractHorse.tickRidden` pcs 63-97 — the
+                    // authoritative side's own walk the controlled body
+                    // speaks: the saddle gate the
+                    // getControllingPassenger's verdict keeps [the
+                    // unsaddled mount the control never passes], the
+                    // dying hull the pig arm's own aliveness law
+                    // refuses, the ground gate the airborne body never
+                    // consumes, the pending scale the release edge's
+                    // prediction banks, the jump impulse the tail
+                    // serves, the forward push the held W arms). The
+                    // forward input the body's own word carries, the
+                    // block jump factor the horse's feet block speaks
+                    // (the same registry walk the body's lane wears).
+                    if let Some(h) = self.mobs.iter_mut().find(|m| controlled_horse(m, vid)) {
+                        let under = world
+                            .map(|w| {
+                                w.get(
+                                    h.x.floor() as i32,
+                                    (h.y - 0.2).floor() as i32,
+                                    h.z.floor() as i32,
+                                )
+                            })
+                            .unwrap_or(crate::world::AIR);
+                        let fname = crate::world::NAME_OF[under as usize];
+                        let factor = mc_registry::generated::block_factors::jump_factor(fname);
+                        h.tick_ridden_jump_tail(b.forward, factor);
                     }
                     // THE PIG'S OWN TRAVEL (the Mob.tick's own walk the
                     // ride branch speaks BEFORE the carry — the vanilla
@@ -16544,6 +16633,7 @@ impl App {
                                 let _ =
                                     sink.send(crate::world_view::ContainerCommand::PlayerCommand {
                                         action: mc_protocol::play::PLAYER_COMMAND_START_FALL_FLYING,
+                                        data: 0,
                                     });
                             }
                         }
@@ -73910,6 +74000,28 @@ impl App {
     /// body-rot offsets) a player rider never speaks. The fresh mount
     /// arms the tracker (no drag), the id change re-arms, the
     /// dismount's silence clears.
+    /// THE JUMPABLE RIDE'S OWN WORD (the vanilla
+    /// `LocalPlayer.jumpableVehicle()`'s verdict the aiStep charge
+    /// walk + the contextual bar's selection read — the ride whose
+    /// vehicle the PlayerRideableJumping family wears: the Horse kind
+    /// the drawn-body lane speaks, the net + the offline rides the
+    /// same id walk answers, the Some the id word carries).
+    fn ride_horse_id(&self) -> Option<i32> {
+        if let Some(r) = self.net_ride.as_ref() {
+            self.net_mobs
+                .iter()
+                .find(|m| m.id == r.vehicle_id && m.kind == crate::mob::MobKind::Horse)
+                .map(|m| m.id)
+        } else if let Some(r) = self.offline_ride.as_ref() {
+            self.mobs
+                .iter()
+                .find(|m| m.id == r.vehicle_id && m.kind == crate::mob::MobKind::Horse)
+                .map(|m| m.id)
+        } else {
+            None
+        }
+    }
+
     pub fn tick_ride_yaw(&mut self) {
         let Some(r) = self.net_ride.as_ref() else {
             self.ride_boat_yaw_prev = None;
@@ -100800,44 +100912,75 @@ impl App {
                 g.sprite_file_at_tinted(a, "block/nether_portal.png", 0, 0, w, h, [t, t, t, t]);
             }
         }
-        // THE EXPERIENCE BAR (javap `Hud`'s contextual-bar extract: the
-        // `gameMode.hasExperience()` gate the survival client speaks —
-        // the survival/adventure lane the bar wears, the
-        // creative/spectator flick the NONE answer keeps (the audited
-        // fold: MultiPlayerGameMode.hasExperience pcs 0-7 IS
-        // `localPlayerMode.isSurvival()`, nextContextualInfoState pcs
-        // 36-46 the verdict's own selection walk — then
-        // `ExperienceBar.extractBackground`'s own law): the
-        // `xpNeededForNextLevel > 0` arm lifts the whole row (level 0's
-        // needed is 7 — the dark background shows from the first
-        // frame, the vanilla survival look); the background 182x5 at `left(top(Window))` = the
-        // defaults `(w-182)/2` and `h-24-5` the ContextualBar interface
-        // speaks; the fill `(int)(progress * 183.0f)` rides the TEN-INT
-        // region blit — the leftmost `fill` columns of the progress
-        // sprite at 1:1, the CROP the never-a-squish law carries; the
-        // level number renders only past level 0 (the `experienceLevel
-        // > 0` gate the Hud extract speaks): the "%s" translation the
-        // en_us lang names renders as the bare digits, centered
-        // `(w - textWidth)/2` at `h-24-9-2`, the FOUR black neighbor
-        // draws + the green center (the dropShadow-less outline the
-        // -16777216/-8323296 pair speaks).
+        // THE CONTEXTUAL BAR'S OWN SELECTION (javap
+        // `Hud.nextContextualInfoState` pcs 85-100 — the no-waypoint
+        // lane the client speaks: the jumpableVehicle verdict the
+        // JUMPABLE_VEHICLE word answers FIRST, the hasExperience the
+        // EXPERIENCE lane wears, the EMPTY the neither row keeps):
+        // the ride's jump bar REPLACES the experience bar while a
+        // horse holds the player — the same lane the contextual bar's
+        // own law shares.
         let needed = crate::xp::xp_needed_for_next_level(self.xp.level);
-        if self.game_mode.is_survival() && needed > 0 {
+        if self.ride_horse_id().is_some() {
+            // THE JUMP BAR (javap `JumpableVehicleBar.extractBackground`
+            // — the sprites' own three the clinit banks [the
+            // hud/jump_bar_background + hud/jump_bar_progress rows the
+            // jar's own textures speak]): the background 182x5 at
+            // `left(top(Window))` = the same (w-182)/2 and h-24-5 the
+            // ContextualBar interface keeps; the COOLDOWN arm the
+            // `getJumpCooldown() > 0` gate wears — the interface's own
+            // default the horse never overrides [the AbstractHorse the
+            // override never carries], the honest absence the zero
+            // keeps [the hud/jump_bar_cooldown sprite the lane never
+            // draws]; the fill the `lerpDiscrete(scale, 0, 182)` fold
+            // speaks — the leftmost `fill` columns of the progress
+            // sprite at 1:1, the CROP the never-a-squish law carries.
+            let (jx, jy) = (w / 2 - 91, h - 29);
+            g.sprite(a, "hud/jump_bar_background", jx, jy);
+            let fill = lerp_discrete(self.jump_riding_scale, 0, 182);
+            if fill > 0 {
+                g.sprite_region(a, "hud/jump_bar_progress", 0, 0, fill, 5, jx, jy);
+            }
+        } else if self.game_mode.is_survival() && needed > 0 {
+            // THE EXPERIENCE BAR (javap `Hud`'s contextual-bar extract: the
+            // `gameMode.hasExperience()` gate the survival client speaks —
+            // the survival/adventure lane the bar wears, the
+            // creative/spectator flick the NONE answer keeps (the audited
+            // fold: MultiPlayerGameMode.hasExperience pcs 0-7 IS
+            // `localPlayerMode.isSurvival()`, nextContextualInfoState pcs
+            // 36-46 the verdict's own selection walk — then
+            // `ExperienceBar.extractBackground`'s own law): the
+            // `xpNeededForNextLevel > 0` arm lifts the whole row (level 0's
+            // needed is 7 — the dark background shows from the first
+            // frame, the vanilla survival look); the background 182x5 at `left(top(Window))` = the
+            // defaults `(w-182)/2` and `h-24-5` the ContextualBar interface
+            // speaks; the fill `(int)(progress * 183.0f)` rides the TEN-INT
+            // region blit — the leftmost `fill` columns of the progress
+            // sprite at 1:1, the CROP the never-a-squish law carries.
             let (ex, ey) = (w / 2 - 91, h - 29);
             g.sprite(a, "hud/experience_bar_background", ex, ey);
             let fill = (self.xp.progress * 183.0) as i32;
             if fill > 0 {
                 g.sprite_region(a, "hud/experience_bar_progress", 0, 0, fill, 5, ex, ey);
             }
-            if self.xp.level > 0 {
-                let s = self.xp.level.to_string();
-                let tx = (w - g.text_width(&s)) / 2;
-                let ty = h - 35;
-                for (dx, dy) in [(1i32, 0), (-1, 0), (0, 1), (0, -1)] {
-                    g.text(a, tx + dx, ty + dy, &s, TEXT_OUTLINE_BLACK, false);
-                }
-                g.text(a, tx, ty, &s, EXP_LEVEL_GREEN, false);
+        }
+        // THE LEVEL'S OWN TEXT (javap `Hud.extractRenderState` pcs
+        // 125-162 — the `hasExperience() && experienceLevel > 0` gate
+        // BOTH contextual bars wear: the vanilla draws the level over
+        // the jump bar TOO [the ride the bar's own background the
+        // number never replaces], the "%s" translation the en_us lang
+        // names renders as the bare digits, centered
+        // `(w - textWidth)/2` at `h-24-9-2`, the FOUR black neighbor
+        // draws + the green center (the dropShadow-less outline the
+        // -16777216/-8323296 pair speaks)).
+        if self.game_mode.is_survival() && self.xp.level > 0 {
+            let s = self.xp.level.to_string();
+            let tx = (w - g.text_width(&s)) / 2;
+            let ty = h - 35;
+            for (dx, dy) in [(1i32, 0), (-1, 0), (0, 1), (0, -1)] {
+                g.text(a, tx + dx, ty + dy, &s, TEXT_OUTLINE_BLACK, false);
             }
+            g.text(a, tx, ty, &s, EXP_LEVEL_GREEN, false);
         }
         // crosshair: centered 15x15 — ONLY in first person (the vanilla
         // renderCrosshair's own cameraType gate: a detached camera has no
@@ -104613,6 +104756,80 @@ fn hotbar_rect(gui_w: i32, gui_h: i32) -> (i32, i32) {
     (gui_w / 2 - HOTBAR_W / 2, gui_h - HOTBAR_H - 1)
 }
 
+/// THE JUMP BAR'S OWN FILL (javap `Mth.lerpDiscrete(float, int, int)`
+/// — the `a + floor(f * (b - a - 1)) + (f > 0 ? 1 : 0)` fold the
+/// bytecode's isub/fmul/floor/iconst_1 tail keeps: the zero the
+/// empty bar answers, the non-zero the at-least-one pixel the fill
+/// wears, the 1.0 the full 182 the (b-a-1)+1 arithmetic reaches).
+pub fn lerp_discrete(f: f32, a: i32, b: i32) -> i32 {
+    a + (f * (b - a - 1) as f32).floor() as i32 + if f > 0.0 { 1 } else { 0 }
+}
+
+/// THE CONTROLLED HORSE'S OWN PREDICATE (the tickRidden walk's own
+/// gate the controlled body answers — the id the ride names, the kind
+/// the jumpable family speaks, the saddle the
+/// getControllingPassenger's verdict keeps [the unsaddled mount the
+/// control never passes], the aliveness the pig arm's own dying-hull
+/// law shares).
+fn controlled_horse(m: &crate::mob::Zombie, id: i32) -> bool {
+    m.id == id && m.kind == crate::mob::MobKind::Horse && m.saddled && m.health > 0.0
+}
+
+/// THE RIDE-JUMP'S OWN CHARGE LAW (javap `LocalPlayer.aiStep` pcs
+/// 897-1091 — the law the client's own tick walk wears): the
+/// jumpable gate the no-horse ride the scale-zero answer keeps [the
+/// getJumpCooldown gate the interface default the horse never trips —
+/// the AbstractHorse the override never carries, the honest absence
+/// the zero keeps], the recharge walk the negative ticks climbs [the
+/// zero the scale's reset arms], the THREE input arms the banked/
+/// fresh pair speaks: the banked-true fresh-false RELEASE the -10
+/// the ticks spends [the Some the floor(scale*100) data word carries —
+/// the caller's prediction + the wire send the release's own two
+/// effects speak], the banked-false fresh-true PRESS the fresh
+/// charge zeros, the banked-true HELD the ramp answers [the <10 the
+/// *0.1 walk, the 10+ the `0.8 + (2.0/(ticks-9))*0.1` fold — the
+/// peak-then-decay law the 0.1f/0.8f constants keep].
+fn ride_jump_charge_law(
+    prev: bool,
+    now: bool,
+    jumpable: bool,
+    ticks: &mut i32,
+    scale: &mut f32,
+) -> Option<i32> {
+    if !jumpable {
+        // pc 1089 — the no-jumpable arm the scale zero wears
+        *scale = 0.0;
+        return None;
+    }
+    if *ticks < 0 {
+        // pc 918-944 — the recharge walk the negative ticks climbs
+        *ticks += 1;
+        if *ticks == 0 {
+            *scale = 0.0;
+        }
+    }
+    if prev && !now {
+        // pc 947-992 — the RELEASE arm the charge spends
+        *ticks = -10;
+        return Some((*scale * 100.0).floor() as i32);
+    }
+    if !prev && now {
+        // pc 995-1022 — the PRESS arm the fresh charge zeros
+        *ticks = 0;
+        *scale = 0.0;
+        return None;
+    }
+    if prev {
+        // pc 1025-1083 — the HELD charge the ramp answers
+        *ticks += 1;
+        if *ticks < 10 {
+            *scale = *ticks as f32 * 0.1;
+        } else {
+            *scale = 0.8 + (2.0 / (*ticks - 9) as f32) * 0.1;
+        }
+    }
+    None
+}
 /// The chest panel's GUI-space origin — the vanilla generic_54 canvas
 /// (176x166) centered in the GUI workspace.
 fn chest_panel_origin(gui_w: i32, gui_h: i32) -> (i32, i32) {

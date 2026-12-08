@@ -2610,11 +2610,13 @@ pub enum ContainerCommand {
     /// `LocalPlayer.aiStep` pcs 679-694 walk — the
     /// ServerboundPlayerCommandPacket the tryToStart verdict's own
     /// success sends): the START_FALL_FLYING action ordinal the
-    /// worker's entity-id resolution rides (the client's own id the
-    /// ctor reads), the zero data VarInt the ctor keeps. The offline
-    /// lane never spends the word (the command the drain's own live
-    /// gate refuses).
-    PlayerCommand { action: i32 },
+    /// worker's entity-id resolution rides, the zero data VarInt the
+    /// ctor keeps. THE RIDE-JUMP'S OWN WORD (the
+    /// sendRidingJump walk the release edge speaks — the
+    /// START_RIDING_JUMP ordinal the charge's
+    /// `floor(scale * 100.0f)` fold the data VarInt carries, the
+    /// offline lane the command's live gate refuses).
+    PlayerCommand { action: i32, data: i32 },
     /// THE MIDDLE-CLICK PICK's wire half (the vanilla
     /// `MultiPlayerGameMode.handlePickItemFromBlock`'s own lane — the
     /// packet send ALONE, the inventory law server-side): the clip's

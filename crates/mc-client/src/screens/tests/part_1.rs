@@ -6937,7 +6937,7 @@ fn the_glide_start_the_wire_word_rides() {
     // the input rows skip)
     let mut saw_word = None;
     while let Ok(cmd) = rx.try_recv() {
-        if let crate::world_view::ContainerCommand::PlayerCommand { action } = cmd {
+        if let crate::world_view::ContainerCommand::PlayerCommand { action, .. } = cmd {
             saw_word = Some(action);
             break;
         }
