@@ -25547,6 +25547,16 @@ impl App {
             // the census named — the walk the release never spreads],
             // the arm the release CONSUMES still)
             self.on_merchant_release_pickup_all()
+        } else if self.screen == ScreenKind::Horse {
+            // THE MOUNT GATHER'S OWN ARM (the 553-drag round's own
+            // deferred lane the gather serves — the flag the press
+            // armed, the canTakeItemForPickAll the base menu's TRUE
+            // the whole 38 keeps [the override census the javap walk
+            // banks — the mount family the canTakeItemForPickAll
+            // override never carries], the seats' mayPickup the
+            // owned law the offline/wire halves gate, the mount's
+            // own live flag the lanes split)
+            self.on_horse_release_pickup_all()
         } else {
             false
         };
@@ -53293,6 +53303,150 @@ impl App {
         self.hotbar_slots = self.inventory.hotbar();
     }
 
+    /// THE MOUNT GATHER'S OWN RELEASE ARM (the 446 furnace round's
+    /// own shape the mount menu re-wears — the mouseReleased walk
+    /// pcs 64-240 the doubleclick flag the gate keeps, the hovered
+    /// seat's canTakeItemForPickAll the base menu's TRUE the whole
+    /// 38 answers [the override census the javap walk banks — the
+    /// `HorseInventoryMenu` the constructor + hasInventoryChanged
+    /// the two members wear, the `AbstractMountInventoryMenu` the
+    /// quickMoveStack the parent alone speaks, NO
+    /// canTakeItemForPickAll override the mount family carries],
+    /// the flag the arm's own clear the release speaks, the true the
+    /// release CONSUMED [the goto 452 the quickcraft lane the pc
+    /// 246 verdict never enters]). THE MOUNT'S OWN GATE (the 552
+    /// record's own law the drag lanes wear — the `horse_is_live`
+    /// flag the split keys, the `world_is_network` the harness world
+    /// the mount window never re-keys).
+    fn on_horse_release_pickup_all(&mut self) -> bool {
+        if !self.horse_doubleclick {
+            return false; // pcs 64-68 — the flag the gate keeps
+        }
+        let Some((mx, my)) = self.mouse_pos else {
+            return false; // the hoveredSlot null arm — the headless scenes track no mouse
+        };
+        let Some((_, _, slot)) = self.horse_hover_seat(mx, my) else {
+            return false; // the hoveredSlot null arm — the cursor between the slots
+        };
+        self.horse_doubleclick = false; // pcs 238-240 — the arm's own clear
+        if self.horse_is_live {
+            self.on_horse_pickup_all_wire(slot as usize);
+        } else {
+            self.on_horse_pickup_all_offline(slot as usize);
+        }
+        true // pc 243's goto 452 — the arm the release CONSUMED
+    }
+
+    /// THE MOUNT GATHER'S OWN OFFLINE WALK (the doClick PICKUP_ALL
+    /// arm over the mount menu — [`crate::world_view::
+    /// predict_pickup_all_grid`] the pure walk keeps, the menu's own
+    /// 38 the flat projection feeds: the seats 0/1 the horse store
+    /// answers, the main rows 2..28 the items 9..35 speak, the
+    /// hotbar 29..37 the items 0..8 [the -29 shift]). THE SEATS' OWN
+    /// MAYPICKUP (javap `HorseInventorySlot` the 545 census banks —
+    /// the `!isTamed() || isOwnedBy(player)` law the horse_owned
+    /// word wears): the foreign horse's seats the gather never names
+    /// [the projection the pair zeroes, the walk the rows alone
+    /// serves — the Q-walk's own gate the THROW refusal wears], the
+    /// FILLED foreign seat the arm REFUSES before the zeroing [the
+    /// pinned entry law the predictor banks — the hovered HAS an
+    /// item the whole arm refuses, the REAL pair the gate consults],
+    /// the owned horse the seats the same-item donors answer. The
+    /// every-mutation law the write-through re-syncs (the drained
+    /// rows the NONE word retires — the quick-move's own kind law).
+    fn on_horse_pickup_all_offline(&mut self, hovered_menu: usize) {
+        let mut flat = self.horse_menu_flat();
+        if !self.horse_owned {
+            // THE FILLED FOREIGN SEAT'S OWN REFUSAL (the pinned entry
+            // law the REAL pair consults — the zeroing the gate would
+            // blind, the pre-check the honesty keeps)
+            if hovered_menu < 2 && flat[hovered_menu].1 > 0 {
+                return;
+            }
+            flat[0] = (0, 0);
+            flat[1] = (0, 0);
+        }
+        let Some((carried, changed)) =
+            crate::world_view::predict_pickup_all_grid(&flat, self.horse_carried, hovered_menu, 0)
+        else {
+            return; // the no-op gates — the arm ran, nothing moved
+        };
+        for (menu_id, pair) in changed {
+            if menu_id < 2 {
+                self.horse_seats[menu_id] = pair;
+            } else if let Some(row) = Self::horse_menu_to_inventory(menu_id) {
+                self.inventory.items[row] = pair;
+                if pair.1 == 0 {
+                    // THE DRAINED ROW'S OWN KIND RETIRE (the quick-move
+                    // apply's law — the emptied row the NONE word wears)
+                    self.items_potion_kinds[row] = crate::brewing_sim::POTION_KIND_NONE;
+                }
+            }
+        }
+        self.horse_carried = carried;
+        self.hotbar_slots = self.inventory.hotbar();
+    }
+
+    /// THE MOUNT GATHER'S OWN WIRE HALF (the 445 chest round's own
+    /// shape the mount menu re-wears — the offline walk's twin over
+    /// the LIVE belief, the mount gather's own wire shape the menu's
+    /// 38 wears): the belief the prediction answers, the packet the
+    /// command lane speaks (`ContainerInput::PickupAll`, the changed
+    /// map the walk's ACTUAL mutations name — the broadcastChanges
+    /// diff law), the no-op gates the ALWAYS-PACKET law the swap
+    /// round banked keeps, the HUD row the sync follows [the wire
+    /// belief the hotbar rows the projection feeds — the server's
+    /// own correction the world lane re-banks; the mount's own
+    /// single cursor belief the `horse_carried` pair the two lanes
+    /// share — the live window's own walk the 552 record banks].
+    fn on_horse_pickup_all_wire(&mut self, hovered_menu: usize) {
+        let Some(sink) = self.live_clicks.as_ref() else {
+            return; // no live session — the command dies on the frame thread
+        };
+        let Some((window_id, state_id)) = self.horse_live_window else {
+            return; // no window identity — nothing to echo against
+        };
+        let mut flat = self.horse_menu_flat();
+        if !self.horse_owned {
+            // THE FILLED FOREIGN SEAT'S OWN REFUSAL (the offline
+            // pre-check the wire lane re-wears — the REAL pair the
+            // gate consults before the zeroing blinds it)
+            if hovered_menu < 2 && flat[hovered_menu].1 > 0 {
+                return;
+            }
+            flat[0] = (0, 0);
+            flat[1] = (0, 0);
+        }
+        let (new_carried, changed) =
+            crate::world_view::predict_pickup_all_grid(&flat, self.horse_carried, hovered_menu, 0)
+                .unwrap_or((self.horse_carried, Vec::new()));
+        for (menu_id, pair) in &changed {
+            if *menu_id < 2 {
+                self.horse_seats[*menu_id] = *pair;
+            } else if let Some(row) = Self::horse_menu_to_inventory(*menu_id) {
+                self.inventory.items[row] = *pair;
+                if pair.1 == 0 {
+                    self.items_potion_kinds[row] = crate::brewing_sim::POTION_KIND_NONE;
+                }
+            }
+        }
+        self.horse_carried = new_carried;
+        self.hotbar_slots = self.inventory.hotbar();
+        let _ = sink.send(crate::world_view::ContainerCommand::Click(
+            crate::world_view::ContainerClick {
+                window_id,
+                state_id,
+                slot: hovered_menu as i16,
+                button: 0,
+                input: crate::world_view::ContainerInput::PickupAll,
+                changed: changed
+                    .into_iter()
+                    .map(|(id, pair)| (id as i16, pair))
+                    .collect(),
+                carried: new_carried,
+            },
+        ));
+    }
     /// THE FURNACE'S WIRE DISTRIBUTION (the offline walk's twin over
     /// the LIVE window belief — the free fn
     /// [`wire_furnace_quickcraft_distribute`] the disjoint field
@@ -54046,8 +54200,10 @@ impl App {
             // slot click, NO packet — the placement the release's own
             // deferred place serves), the carried-empty press the
             // PICKUP dispatch keeps, the last-click seat the press
-            // remembers. THE GATHER the later round banks (the
-            // doubled press the spread the wheel first decodes).
+            // remembers. THE GATHER the release arm serves (the
+            // doubled press the flag arms, the release's PICKUP_ALL
+            // spread the same-item stacks the rows + the owned seats
+            // pull).
             let hovered_menu = self.horse_hover_seat(mx, my).map(|(_, _, s)| s as usize);
             self.horse_doubleclick = self.horse_last_click_slot.is_some()
                 && self.horse_last_click_slot == hovered_menu

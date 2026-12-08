@@ -59209,3 +59209,281 @@ fn the_horse_the_quickcraft_the_drag_wears() {
         "the cursor the refusal keeps"
     );
 }
+
+/// THE MOUNT WINDOW'S OWN DOUBLE-CLICK GATHER (javap 26.2 the
+/// mouseReleased walk pcs 64-240 the doubleclick flag the gate keeps
+/// — the PICKUP_ALL the release speaks, the hovered seat's
+/// canTakeItemForPickAll the base menu's TRUE the whole 38 answers
+/// [the override census the javap walk banks — the
+/// `HorseInventoryMenu` the constructor + hasInventoryChanged the two
+/// members wear, the `AbstractMountInventoryMenu` the quickMoveStack
+/// the parent alone speaks, NO canTakeItemForPickAll override the
+/// mount family carries]; the gather chain the predictor pins —
+/// hasItem -> canItemQuickReplace -> mayPickup -> canTakeItemForPickAll,
+/// no mayPlace the chain keeps, no paint arm the spread wears; the
+/// SEATS' mayPickup the HorseInventorySlot owned law the foreign
+/// horse's seats the gather never names, the FILLED foreign seat the
+/// pinned entry law the REAL pair the arm refuses): the offline sim
+/// the rows the pull drains, the wire half the belief + the packet
+/// the command lane mints, the two-pass take the full-stack skip the
+/// second pass answers, the drained rows the NONE word retires.
+#[test]
+fn the_horse_seats_the_gather_wears() {
+    use crate::world_view::{ContainerCommand, ContainerInput, LiveContainer};
+    let iron = mc_registry::item_id_by_name("iron_ingot").unwrap();
+    let dirt = mc_registry::item_id_by_name("dirt").unwrap();
+    let saddle = mc_registry::item_id_by_name("saddle").unwrap();
+
+    // APP ARM A — THE OFFLINE PULL'S OWN WALK (the armed flag the
+    // gather serves: the empty hovered row the pull's home wears, the
+    // same-item row the pull drains, the different-item row the walk
+    // never names, the flag the arm's own clear the release speaks)
+    let mut app = App::new(554);
+    app.enter_world();
+    app.open_horse();
+    for it in app.inventory.items.iter_mut() {
+        *it = (0, 0); // the deterministic store the arms read
+    }
+    let mut fb = crate::raster::Framebuf::new(320, 180);
+    let assets_root = assets_root();
+    {
+        let mut a = GuiAssets::open(&assets_root);
+        app.mouse_pos = None;
+        app.render(&mut fb, &mut a);
+    }
+    assert!(app.horse_owned, "the offline open the owned law wears");
+    assert_eq!(
+        app.horse_slot_rects.len(),
+        38,
+        "the 38 boxes the layout wears"
+    );
+    // THE COORDS (the scoped lookup the mutable walk keeps — the menus
+    // 2/3/4 the empty home + the same-item + the different rows speak,
+    // the saddle seat the foreign law's own hover wears)
+    let (hx, hy, mx3, my3, sx0, sy0, fx, fy) = {
+        let rects = app.horse_slot_rects.clone();
+        let find = |m: i16| -> (i32, i32) {
+            rects
+                .iter()
+                .find(|&&(_, _, s)| s == m)
+                .map(|&(x, y, _)| (x, y))
+                .unwrap()
+        };
+        let (hx, hy) = find(2);
+        let (mx3, my3) = find(2);
+        let (sx0, sy0) = find(0);
+        let (fx, fy) = find(2);
+        (hx, hy, mx3, my3, sx0, sy0, fx, fy)
+    };
+    app.inventory.items[10] = (iron, 20); // menu 3
+    app.inventory.items[11] = (dirt, 30); // menu 4
+    app.horse_carried = (iron, 5);
+    app.horse_doubleclick = true;
+    app.mouse_pos = Some((hx + 8, hy + 8));
+    app.on_left_release();
+    assert_eq!(app.horse_carried, (iron, 25), "the pull the cursor grows");
+    assert_eq!(
+        app.inventory.items[10],
+        (0, 0),
+        "the same row the pull drains"
+    );
+    assert_eq!(
+        app.inventory.items[11],
+        (dirt, 30),
+        "the different row the walk never names"
+    );
+    assert!(
+        !app.horse_doubleclick,
+        "the arm's own clear the release speaks"
+    );
+    assert_eq!(
+        app.hotbar_slots[4],
+        (0, 0),
+        "the HUD row the sync's own tail keeps"
+    );
+
+    // APP ARM B — THE TWO-PASS'S OWN FULL-STACK LAW (the first pass
+    // the full stack skips, the second the same stack the room allows
+    // takes, the cursor the item's own max caps)
+    app.inventory.items[10] = (iron, 64); // menu 3 the full stack
+    app.inventory.items[11] = (iron, 5); // menu 4 the partial
+    app.horse_carried = (iron, 5);
+    app.horse_doubleclick = true;
+    app.mouse_pos = Some((mx3 + 8, my3 + 8));
+    app.on_left_release();
+    assert_eq!(app.horse_carried, (iron, 64), "the gather the max caps");
+    assert_eq!(
+        app.inventory.items[10],
+        (iron, 10),
+        "the full stack the second pass the room takes"
+    );
+    assert_eq!(
+        app.inventory.items[11],
+        (0, 0),
+        "the partial row the first pass drains"
+    );
+
+    // APP ARM C — THE FILLED FOREIGN SEAT'S OWN REFUSAL (the mayPickup
+    // the foreign horse the seats refuse, the pinned entry law the
+    // REAL pair the arm refuses BEFORE the zeroing blinds it — the
+    // saddle the seat keeps, the cursor the refusal keeps)
+    app.horse_owned = false;
+    app.horse_seats[0] = (saddle, 1);
+    app.horse_carried = (dirt, 5);
+    app.horse_doubleclick = true;
+    app.mouse_pos = Some((sx0 + 8, sy0 + 8));
+    app.on_left_release();
+    assert_eq!(
+        app.horse_seats[0],
+        (saddle, 1),
+        "the seat the refusal keeps"
+    );
+    assert_eq!(app.horse_carried, (dirt, 5), "the cursor the refusal keeps");
+    assert!(
+        !app.horse_doubleclick,
+        "the arm the ran the clear still wears"
+    );
+
+    // APP ARM D — THE FOREIGN HORSE'S OWN ROWS PULL (the seats the
+    // projection zeroes, the walk the rows alone serves — the filled
+    // seat the gather never names, the hovered EMPTY seat the arm
+    // serves)
+    app.horse_seats[0] = (saddle, 1);
+    app.inventory.items[10] = (dirt, 12); // menu 3 the same-item row
+    app.horse_carried = (dirt, 5);
+    app.horse_doubleclick = true;
+    app.mouse_pos = Some((fx + 8, fy + 8));
+    app.on_left_release();
+    assert_eq!(app.horse_carried, (dirt, 17), "the rows the pull serves");
+    assert_eq!(app.inventory.items[10], (0, 0), "the row the pull drains");
+    assert_eq!(
+        app.horse_seats[0],
+        (saddle, 1),
+        "the foreign seat the gather never names"
+    );
+    app.horse_owned = true;
+
+    // APP ARM E — THE NULL HOVER'S OWN FLAG KEEP (the cursor between
+    // the slots the release the spread never serves)
+    app.horse_doubleclick = true;
+    app.mouse_pos = Some((2, 2));
+    app.on_left_release();
+    assert!(app.horse_doubleclick, "the null hover the flag keeps");
+
+    // APP ARM F — THE PRESS'S OWN ARM + THE END-TO-END GATHER (the
+    // doubled press the same seat the flag arms, the click the skip
+    // keeps, the release the gather serves)
+    app.press_doubled = true;
+    app.horse_last_click_slot = Some(2);
+    app.inventory.items[10] = (iron, 7);
+    app.horse_carried = (iron, 2);
+    app.mouse_pos = Some((hx + 8, hy + 8));
+    app.on_press(hx + 8, hy + 8);
+    assert!(
+        app.horse_doubleclick,
+        "the doubled press the same seat the flag arms"
+    );
+    app.on_left_release();
+    assert_eq!(app.horse_carried, (iron, 9), "the cursor the gather grows");
+    assert_eq!(
+        app.inventory.items[10],
+        (0, 0),
+        "the drained row the gather keeps"
+    );
+    assert!(
+        !app.horse_doubleclick,
+        "the gather the arm's own clear wears"
+    );
+
+    // APP ARM G — THE WIRE HALF'S OWN WALK (the mount window the sync
+    // opens — the belief the gather mutates, the packet the command
+    // lane speaks, the HUD row the sync follows)
+    let mut app = App::new(3);
+    app.open(ScreenKind::Connect);
+    app.net_world = Some(air_net_world(2, 0));
+    app.enter_network_world(None, Skybox::Overworld, None, None);
+    let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
+    app.attach_live_clicks(click_tx);
+    let table = LiveContainer {
+        id: 5,
+        menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
+        slots: vec![(0i32, 0i32); 38],
+        carried: (iron, 5),
+        state_id: 0,
+        bundle_rows: Vec::new(),
+        data_slots: Vec::new(),
+        title_nbt: Vec::new(),
+        merchant: None,
+    };
+    app.live_view_updated(air_net_world(2, 1), None, None, Some(table));
+    assert_eq!(app.screen, ScreenKind::Horse, "the window the sync opens");
+    assert_eq!(
+        app.horse_carried,
+        (iron, 5),
+        "the wire's own cursor the birth banks"
+    );
+    app.horse_slot_rects = vec![
+        (100, 100, 0),
+        (120, 100, 1),
+        (200, 100, 2),
+        (220, 100, 3),
+        (240, 100, 4),
+    ];
+    app.horse_panel = (90, 90);
+    for it in app.inventory.items.iter_mut() {
+        *it = (0, 0);
+    }
+    app.inventory.items[10] = (iron, 20); // menu 3
+    app.inventory.items[11] = (dirt, 30); // menu 4
+    app.horse_owned = true;
+    app.horse_doubleclick = true;
+    app.mouse_pos = Some((208, 108)); // menu 2 the empty home
+    app.on_left_release();
+    assert_eq!(app.horse_carried, (iron, 25), "the belief the gather grows");
+    assert_eq!(app.inventory.items[10], (0, 0), "the row the pull drains");
+    assert_eq!(
+        app.inventory.items[11],
+        (dirt, 30),
+        "the different row the walk never names"
+    );
+    match click_rx.try_recv().expect("the gather rode the lane") {
+        ContainerCommand::Click(c) => {
+            assert_eq!(c.window_id, 5, "the window's own id the echo names");
+            assert_eq!(c.slot, 2, "the hovered home the packet names");
+            assert_eq!(c.button, 0, "the left release the byte wears");
+            assert_eq!(
+                c.input,
+                ContainerInput::PickupAll,
+                "the PICKUP_ALL the input speaks"
+            );
+            assert_eq!(
+                c.carried,
+                (iron, 25),
+                "the post-gather cursor the packet rides"
+            );
+            assert_eq!(
+                c.changed,
+                vec![(3i16, (0i32, 0i32))],
+                "the changed map the ACTUAL mutation names"
+            );
+        }
+        _ => panic!("the click command the gather mints"),
+    }
+    assert!(
+        click_rx.try_recv().is_err(),
+        "the gather the single packet mints"
+    );
+    assert!(!app.horse_doubleclick, "the wire arm the clear still wears");
+
+    // APP ARM H — THE FRESH OPEN'S OWN RESET (the stale gather pair
+    // the open retires — the open_horse walk the flag + the seat the
+    // whole state re-arms)
+    app.horse_doubleclick = true;
+    app.horse_last_click_slot = Some(4);
+    app.open_horse();
+    assert!(!app.horse_doubleclick, "the open the flag retires");
+    assert!(
+        app.horse_last_click_slot.is_none(),
+        "the open the seat retires"
+    );
+}
