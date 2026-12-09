@@ -16116,6 +16116,35 @@ impl App {
                     // block jump factor the horse's feet block speaks
                     // (the same registry walk the body's lane wears).
                     if let Some(h) = self.mobs.iter_mut().find(|m| controlled_horse(m, vid)) {
+                        // THE STEERING'S OWN SNAP (javap
+                        // `LivingEntity.tickRidden` pcs 0-13 — the super's
+                        // setRot the RIDER's own look carries: the yaw the
+                        // body's word, the pitch the *0.5 half the render
+                        // lane never banks — the pig arm's own fold the
+                        // equine family wears, the head the same word
+                        // snaps)
+                        h.yaw = rider_yaw;
+                        h.head_yaw_off = 0.0;
+                        // THE RIDDEN IMPULSE (javap `travelRidden` →
+                        // `AbstractHorse.getRiddenInput`/`getRiddenSpeed` —
+                        // the WASD the fold reads: the strafe the *0.5
+                        // half, the backward the *0.25 quarter, the
+                        // forward the full word; the speed the attribute's
+                        // RAW word — the pig's *0.225 fold the family's
+                        // contrast keeps). The impulse the yaw's own
+                        // radians rotate (the pig arm's moveRelative form
+                        // the same (x·cos − z·sin, z·cos + x·sin) pair
+                        // speaks — the look the direction IS, the keys
+                        // the strength wears). The vanilla tickRidden's
+                        // super the setRot snap FIRST speaks, the travel
+                        // the folded input the walk serves, the jump tail
+                        // the same walk's pc 63-97 arms.
+                        let (ix, iz) = crate::mob::Zombie::horse_ridden_input(b.left, b.forward);
+                        let a = h.horse_ridden_speed();
+                        let rad = h.yaw as f64 * std::f64::consts::PI / 180.0;
+                        let (sin, cos) = rad.sin_cos();
+                        h.vx += ((ix as f64) * cos - (iz as f64) * sin) * a;
+                        h.vz += ((iz as f64) * cos + (ix as f64) * sin) * a;
                         let under = world
                             .map(|w| {
                                 w.get(

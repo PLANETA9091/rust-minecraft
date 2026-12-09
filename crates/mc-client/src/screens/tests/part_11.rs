@@ -59839,3 +59839,332 @@ fn the_horse_the_jump_the_ride_wears() {
         "the START_RIDING_JUMP ordinal the floor(scale*100) data carries"
     );
 }
+
+/// THE HORSE'S OWN STEERING (the 555 NEXT's own second lane the round
+/// answers: javap `AbstractHorse.getRiddenInput` + `getRiddenSpeed` +
+/// `travelRidden` the 26.2 bytecode the controlled horse keeps — the
+/// TICKRIDDEN SNAP the horse's yaw the rider's own look carries (the
+/// LivingEntity.tickRidden super's setRot the pig arm's own fold
+/// wears), the RIDDEN IMPULSE the WASD the fold reads (the strafe the
+/// *0.5 half, the backward the *0.25 quarter, the forward the full
+/// word) at the getRiddenSpeed attribute's RAW word (the pig's *0.225
+/// fold the family's contrast keeps), the drag the ground law
+/// applies, the WALK ANIMATION the legs swing, the UNSADDLED gate +
+/// the dying hull the control never passes, the WIRE world's mob the
+/// no-local-physics lane the yaw never snaps).
+#[test]
+fn the_horse_the_steering_the_ridden_wears() {
+    // LAW ARM A — THE INPUT FOLD (the pure fn the bytecode keeps: the
+    // strafe the *0.5 half, the backward the *0.25 quarter, the
+    // forward the full word)
+    let (x, z) = crate::mob::Zombie::horse_ridden_input(1.0, 1.0);
+    assert_eq!(x, 0.5, "the strafe the *0.5 half keeps");
+    assert_eq!(z, 1.0, "the forward the full word wears");
+    let (x, z) = crate::mob::Zombie::horse_ridden_input(-0.8, -1.0);
+    assert_eq!(x, -0.4, "the strafe's own sign the half keeps");
+    assert_eq!(z, -0.25, "the backward the *0.25 quarter speaks");
+    let (x, z) = crate::mob::Zombie::horse_ridden_input(0.0, 0.0);
+    assert_eq!((x, z), (0.0, 0.0), "the no-input the zero fold keeps");
+    let (x, z) = crate::mob::Zombie::horse_ridden_input(1.0, -0.5);
+    assert_eq!(x, 0.5, "the strafe the held key's half keeps");
+    assert_eq!(z, -0.125, "the half-backward the quarter fold wears");
+
+    // LAW ARM B — THE SPEED WORD (the attribute the RAW word returns;
+    // the pig's *0.225 fold the family's own contrast keeps)
+    let mut mob = crate::mob::Zombie::new(9, 0.5, 64.0, 0.5, 3);
+    mob.kind = crate::mob::MobKind::Horse;
+    assert!(
+        (mob.horse_ridden_speed() - 0.22499999403953552).abs() < 1.0e-12,
+        "the attribute the raw word wears"
+    );
+    mob.kind = crate::mob::MobKind::Pig;
+    assert!(
+        (mob.ridden_speed()
+            - crate::mob::PIG_MOVEMENT_SPEED * crate::mob::PIG_RIDDEN_SPEED_MULTIPLIER)
+            .abs()
+            < 1.0e-12,
+        "the pig's *0.225 fold the contrast keeps"
+    );
+
+    // LAW ARM C — THE RIDE'S OWN GALLOP (the W press the full forward
+    // word steers: the snap the rider's look carries, the pre-drag
+    // move the impulse walks, the drag the carried word scales, the
+    // walk animation the legs swing — the pig arm's own end-to-end
+    // shape the equine family wears; the stone-platform harness the
+    // grounded hull the walk's own law demands)
+    let mut app = App::new(558);
+    app.enter_world();
+    let s = app.offline_world.as_ref().unwrap().size_blocks();
+    let c = s / 2;
+    let gy = 30i32;
+    {
+        let world = app.offline_world.as_mut().unwrap();
+        for dx in -5..=5 {
+            for dz in -5..=5 {
+                world.set(c + dx, gy - 1, c + dz, crate::world::STONE);
+            }
+        }
+    }
+    let mut horse = crate::mob::Zombie::new(7, c as f64 + 0.5, gy as f64, c as f64 + 0.5, 3);
+    horse.kind = crate::mob::MobKind::Horse;
+    horse.saddled = true;
+    horse.on_ground = true;
+    app.mobs.push(horse);
+    app.body = Some(crate::body::PlayerBody::new(
+        c as f64 + 0.5,
+        gy as f64 + crate::mob::HORSE_HEIGHT as f32 as f64,
+        c as f64 + 0.5,
+        0.0,
+        90.0,
+    ));
+    assert!(app.mount_offline_horse(7), "the ride armed");
+    let a = 0.22499999403953552f64;
+    let want_z = c as f64 + 0.5 + a;
+    app.on_movement_input(1.0, 0.0, false, false, false);
+    app.update();
+    let horse = &app.mobs[0];
+    assert_eq!(horse.yaw, 0.0, "the tickRidden snap the rider's look keeps");
+    assert!(
+        (horse.z - want_z).abs() < 1.0e-9,
+        "the first tick's own move the pre-drag impulse walks (horse.z {} vs want {})",
+        horse.z,
+        want_z
+    );
+    assert!(
+        (horse.vz - a * (crate::body::BLOCK_FRICTION * crate::body::GROUND_DRAG) as f64).abs()
+            < 1.0e-9,
+        "the drag the carried velocity scales (the f32 word the friction fold keeps)"
+    );
+    assert_eq!(horse.vx, 0.0, "the yaw-0 frame the sin zero the x keeps");
+    assert!(
+        horse.walk.speed > 0.0,
+        "the walk animation the dist arms (the legs the swing speaks)"
+    );
+    // THE LOOK'S OWN STEER (the yaw 90 the x the −sin carries — the
+    // horse the rider's own look turns, the W the full forward walks;
+    // the input the ride's own sleep collapses each tick — the held
+    // key the next frame's walk RE-ARMS [the KeyboardInput.tick's own
+    // rebuild the on_movement_input walk serves])
+    app.on_movement_input(1.0, 0.0, false, false, false);
+    let b = app.body.as_mut().unwrap();
+    b.yaw = 90.0;
+    let want_x = app.mobs[0].x - a;
+    app.update();
+    let horse = &app.mobs[0];
+    assert_eq!(horse.yaw, 90.0, "the horse the rider's own look turns");
+    assert!(
+        (horse.x - want_x).abs() < 1.0e-9,
+        "the −sin fold the x carries (the look the direction IS) [x {} want {}]",
+        horse.x,
+        want_x
+    );
+
+    // LAW ARM D — THE STRAFE'S OWN HALF (the A key the *0.5 fold
+    // speaks: the yaw-0 frame the x the cos carries, the z the sin
+    // zero keeps — the fresh ride the fold's own word isolates)
+    let mut app = App::new(559);
+    app.enter_world();
+    let s = app.offline_world.as_ref().unwrap().size_blocks();
+    let c = s / 2;
+    let gy = 30i32;
+    {
+        let world = app.offline_world.as_mut().unwrap();
+        for dx in -5..=5 {
+            for dz in -5..=5 {
+                world.set(c + dx, gy - 1, c + dz, crate::world::STONE);
+            }
+        }
+    }
+    let mut horse = crate::mob::Zombie::new(7, c as f64 + 0.5, gy as f64, c as f64 + 0.5, 3);
+    horse.kind = crate::mob::MobKind::Horse;
+    horse.saddled = true;
+    horse.on_ground = true;
+    app.mobs.push(horse);
+    app.body = Some(crate::body::PlayerBody::new(
+        c as f64 + 0.5,
+        gy as f64 + crate::mob::HORSE_HEIGHT as f32 as f64,
+        c as f64 + 0.5,
+        0.0,
+        90.0,
+    ));
+    assert!(app.mount_offline_horse(7), "the ride armed");
+    let a = 0.22499999403953552f64;
+    let want_x = c as f64 + 0.5 + 0.5 * a;
+    app.on_movement_input(0.0, 1.0, false, false, false);
+    app.update();
+    let horse = &app.mobs[0];
+    assert!(
+        (horse.x - want_x).abs() < 1.0e-9,
+        "the strafe the *0.5 half walks (horse.x {} vs want {})",
+        horse.x,
+        want_x
+    );
+    assert_eq!(horse.vz, 0.0, "the yaw-0 frame the sin zero the z keeps");
+    assert_eq!(horse.yaw, 0.0, "the snap the rider's look keeps");
+
+    // LAW ARM E — THE BACKWARD'S OWN QUARTER (the S key the *0.25
+    // fold speaks: the walk the forward word's QUARTER wears — the
+    // horse the reverse the slow walk answers)
+    let mut app = App::new(560);
+    app.enter_world();
+    let s = app.offline_world.as_ref().unwrap().size_blocks();
+    let c = s / 2;
+    let gy = 30i32;
+    {
+        let world = app.offline_world.as_mut().unwrap();
+        for dx in -5..=5 {
+            for dz in -5..=5 {
+                world.set(c + dx, gy - 1, c + dz, crate::world::STONE);
+            }
+        }
+    }
+    let mut horse = crate::mob::Zombie::new(7, c as f64 + 0.5, gy as f64, c as f64 + 0.5, 3);
+    horse.kind = crate::mob::MobKind::Horse;
+    horse.saddled = true;
+    horse.on_ground = true;
+    app.mobs.push(horse);
+    app.body = Some(crate::body::PlayerBody::new(
+        c as f64 + 0.5,
+        gy as f64 + crate::mob::HORSE_HEIGHT as f32 as f64,
+        c as f64 + 0.5,
+        0.0,
+        90.0,
+    ));
+    assert!(app.mount_offline_horse(7), "the ride armed");
+    let a = 0.22499999403953552f64;
+    let want_z = c as f64 + 0.5 - 0.25 * a;
+    app.on_movement_input(-1.0, 0.0, false, false, false);
+    app.update();
+    let horse = &app.mobs[0];
+    assert!(
+        (horse.z - want_z).abs() < 1.0e-9,
+        "the backward the *0.25 quarter walks (horse.z {} vs want {})",
+        horse.z,
+        want_z
+    );
+    assert!(
+        (horse.vz + 0.25 * a * (crate::body::BLOCK_FRICTION * crate::body::GROUND_DRAG) as f64)
+            .abs()
+            < 1.0e-9,
+        "the drag the quarter's own word scales"
+    );
+
+    // LAW ARM F — THE GATES (the getControllingPassenger's verdict the
+    // controlled_horse predicate keeps: the unsaddled mount the
+    // control never passes, the dying hull the aliveness law refuses —
+    // the impulse the gate never arms)
+    let mut app = App::new(561);
+    app.enter_world();
+    let s = app.offline_world.as_ref().unwrap().size_blocks();
+    let c = s / 2;
+    let gy = 30i32;
+    {
+        let world = app.offline_world.as_mut().unwrap();
+        for dx in -5..=5 {
+            for dz in -5..=5 {
+                world.set(c + dx, gy - 1, c + dz, crate::world::STONE);
+            }
+        }
+    }
+    let mut horse = crate::mob::Zombie::new(7, c as f64 + 0.5, gy as f64, c as f64 + 0.5, 3);
+    horse.kind = crate::mob::MobKind::Horse;
+    horse.saddled = false;
+    horse.on_ground = true;
+    app.mobs.push(horse);
+    app.body = Some(crate::body::PlayerBody::new(
+        c as f64 + 0.5,
+        gy as f64 + crate::mob::HORSE_HEIGHT as f32 as f64,
+        c as f64 + 0.5,
+        0.0,
+        90.0,
+    ));
+    assert!(
+        app.mount_offline_horse(7),
+        "the ride arms the kind's own gate"
+    );
+    app.on_movement_input(1.0, 0.0, false, false, false);
+    app.update();
+    let horse = &app.mobs[0];
+    assert_eq!(
+        horse.vx + horse.vz,
+        0.0,
+        "the unsaddled gate the impulse never arms"
+    );
+    // THE DYING HULL (the health the aliveness law reads — the dead
+    // body the control never steers, the death clock the walk owns)
+    let mut app = App::new(562);
+    app.enter_world();
+    let s = app.offline_world.as_ref().unwrap().size_blocks();
+    let c = s / 2;
+    let gy = 30i32;
+    {
+        let world = app.offline_world.as_mut().unwrap();
+        for dx in -5..=5 {
+            for dz in -5..=5 {
+                world.set(c + dx, gy - 1, c + dz, crate::world::STONE);
+            }
+        }
+    }
+    let mut horse = crate::mob::Zombie::new(7, c as f64 + 0.5, gy as f64, c as f64 + 0.5, 3);
+    horse.kind = crate::mob::MobKind::Horse;
+    horse.saddled = true;
+    horse.health = 0.0;
+    horse.on_ground = true;
+    app.mobs.push(horse);
+    app.body = Some(crate::body::PlayerBody::new(
+        c as f64 + 0.5,
+        gy as f64 + crate::mob::HORSE_HEIGHT as f32 as f64,
+        c as f64 + 0.5,
+        0.0,
+        90.0,
+    ));
+    assert!(app.mount_offline_horse(7), "the ride arms the kind's gate");
+    app.on_movement_input(1.0, 0.0, false, false, false);
+    app.update();
+    assert!(!app.mobs.is_empty(), "the death clock the corpse keeps");
+    assert_eq!(
+        app.mobs[0].vx + app.mobs[0].vz,
+        0.0,
+        "the dying hull the impulse never arms"
+    );
+
+    // LAW ARM G — THE WIRE MOB (the server's own lerp drives — the
+    // no-local-physics lane the honest skip keeps: the snap the wire
+    // world's hull never banks, the impulse the snapshot the walk
+    // never arms)
+    let mut app = App::new(563);
+    app.net_world = Some(air_net_world(2, 0));
+    app.enter_network_world(None, Skybox::Overworld, None, None);
+    let mut horse = crate::mob::Zombie::new(11, 0.5, 64.0, 0.5, 5);
+    horse.kind = crate::mob::MobKind::Horse;
+    horse.saddled = true;
+    horse.yaw = 42.0;
+    app.net_mobs.push(horse);
+    app.net_ride = Some(crate::world_view::WireRide {
+        vehicle_id: 11,
+        feet_x: 0.5,
+        feet_y: 64.0,
+        feet_z: 0.5,
+        vehicle_yaw: 0.0,
+        seat_x: 0.0,
+        ride_height: crate::mob::HORSE_HEIGHT as f32,
+    });
+    app.body = Some(crate::body::PlayerBody::new(
+        0.5,
+        64.0 + crate::mob::HORSE_HEIGHT as f32 as f64,
+        0.5,
+        0.0,
+        90.0,
+    ));
+    app.on_movement_input(1.0, 0.0, false, false, false);
+    app.update();
+    assert_eq!(
+        app.net_mobs[0].yaw, 42.0,
+        "the wire world's hull the snap never banks"
+    );
+    assert_eq!(
+        app.net_mobs[0].vx + app.net_mobs[0].vz,
+        0.0,
+        "the wire world's hull the impulse never arms"
+    );
+}

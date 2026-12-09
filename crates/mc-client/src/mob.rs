@@ -9614,6 +9614,37 @@ impl Zombie {
         }
         self.player_jump_pending_scale = 0.0; // pc 95-97 — the unconditional reset
     }
+
+    /// THE HORSE'S OWN RIDDEN INPUT (javap
+    /// `AbstractHorse.getRiddenInput` — the travelVector's own fold the
+    /// controlled walk speaks: the strafe the `*0.5` half keeps, the
+    /// backward the `z <= 0` gate the `*0.25` quarter speaks, the
+    /// forward the full word wears, the y the 0.0 the ground plane
+    /// keeps). The pig's `Vec3(0, 0, 1)` CONSTANT the family's own
+    /// contrast keeps — the pig the WASD never reads, the horse the
+    /// full input the fold steers (the rider's own keys the horse
+    /// answers: A/D the half-strafe, S the quarter-backward, W the
+    /// full gallop word).
+    pub fn horse_ridden_input(left: f32, forward: f32) -> (f32, f32) {
+        let z = if forward <= 0.0 {
+            forward * 0.25
+        } else {
+            forward
+        };
+        (left * 0.5, z)
+    }
+
+    /// THE HORSE'S OWN RIDDEN SPEED (javap
+    /// `AbstractHorse.getRiddenSpeed` — the attribute the RAW word
+    /// returns: the createBaseHorseAttributes'
+    /// `add(MOVEMENT_SPEED, 0.22499999403953552)` the chain speaks).
+    /// The pig's `*0.225` fold the family's own contrast keeps — the
+    /// pig the attribute-multiply the 0.05625 word wears, the horse
+    /// the FULL attribute the gallop answers.
+    pub fn horse_ridden_speed(&self) -> f64 {
+        self.kind.movement_speed()
+    }
+
     /// THE FOOD TAG TABLES (javap `Sheep.isFood` / `AbstractCow.isFood`
     /// / `Pig.isFood` — the `ItemStack.is(ItemTags.*)` walk the dumps
     /// keep — and the jar's own `data/minecraft/tags/item/*.json` the
