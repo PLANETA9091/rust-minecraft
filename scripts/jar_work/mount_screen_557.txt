@@ -1,0 +1,267 @@
+Compiled from "AbstractMountInventoryScreen.java"
+public abstract class net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen<T extends net.minecraft.world.inventory.AbstractMountInventoryMenu> extends net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<T> {
+  protected final int inventoryColumns;
+
+  protected float xMouse;
+
+  protected float yMouse;
+
+  protected final net.minecraft.world.entity.LivingEntity mount;
+
+  public net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen(T, net.minecraft.world.entity.player.Inventory, net.minecraft.network.chat.Component, int, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: invokespecial #1                  // Method net/minecraft/client/gui/screens/inventory/AbstractContainerScreen."<init>":(Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V
+         7: aload_0
+         8: iload         4
+        10: putfield      #7                  // Field inventoryColumns:I
+        13: aload_0
+        14: aload         5
+        16: putfield      #13                 // Field mount:Lnet/minecraft/world/entity/LivingEntity;
+        19: return
+
+  public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: fload         4
+         6: invokespecial #17                 // Method net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.extractBackground:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
+         9: aload_0
+        10: getfield      #21                 // Field width:I
+        13: aload_0
+        14: getfield      #24                 // Field imageWidth:I
+        17: isub
+        18: iconst_2
+        19: idiv
+        20: istore        5
+        22: aload_0
+        23: getfield      #27                 // Field height:I
+        26: aload_0
+        27: getfield      #30                 // Field imageHeight:I
+        30: isub
+        31: iconst_2
+        32: idiv
+        33: istore        6
+        35: aload_1
+        36: getstatic     #33                 // Field net/minecraft/client/renderer/RenderPipelines.GUI_TEXTURED:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        39: aload_0
+        40: invokevirtual #39                 // Method getBackgroundTextureLocation:()Lnet/minecraft/resources/Identifier;
+        43: iload         5
+        45: iload         6
+        47: fconst_0
+        48: fconst_0
+        49: aload_0
+        50: getfield      #24                 // Field imageWidth:I
+        53: aload_0
+        54: getfield      #30                 // Field imageHeight:I
+        57: sipush        256
+        60: sipush        256
+        63: invokevirtual #43                 // Method net/minecraft/client/gui/GuiGraphicsExtractor.blit:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V
+        66: aload_0
+        67: getfield      #7                  // Field inventoryColumns:I
+        70: ifle          116
+        73: aload_0
+        74: invokevirtual #49                 // Method getChestSlotsSpriteLocation:()Lnet/minecraft/resources/Identifier;
+        77: ifnull        116
+        80: aload_1
+        81: getstatic     #33                 // Field net/minecraft/client/renderer/RenderPipelines.GUI_TEXTURED:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        84: aload_0
+        85: invokevirtual #49                 // Method getChestSlotsSpriteLocation:()Lnet/minecraft/resources/Identifier;
+        88: bipush        90
+        90: bipush        54
+        92: iconst_0
+        93: iconst_0
+        94: iload         5
+        96: bipush        79
+        98: iadd
+        99: iload         6
+       101: bipush        17
+       103: iadd
+       104: aload_0
+       105: getfield      #7                  // Field inventoryColumns:I
+       108: bipush        18
+       110: imul
+       111: bipush        54
+       113: invokevirtual #52                 // Method net/minecraft/client/gui/GuiGraphicsExtractor.blitSprite:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V
+       116: aload_0
+       117: invokevirtual #56                 // Method shouldRenderSaddleSlot:()Z
+       120: ifeq          141
+       123: aload_0
+       124: aload_1
+       125: iload         5
+       127: bipush        7
+       129: iadd
+       130: iload         6
+       132: bipush        35
+       134: iadd
+       135: bipush        18
+       137: isub
+       138: invokevirtual #60                 // Method extractSlot:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V
+       141: aload_0
+       142: invokevirtual #64                 // Method shouldRenderArmorSlot:()Z
+       145: ifeq          163
+       148: aload_0
+       149: aload_1
+       150: iload         5
+       152: bipush        7
+       154: iadd
+       155: iload         6
+       157: bipush        35
+       159: iadd
+       160: invokevirtual #60                 // Method extractSlot:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V
+       163: aload_1
+       164: iload         5
+       166: bipush        26
+       168: iadd
+       169: iload         6
+       171: bipush        18
+       173: iadd
+       174: iload         5
+       176: bipush        78
+       178: iadd
+       179: iload         6
+       181: bipush        70
+       183: iadd
+       184: bipush        17
+       186: ldc           #67                 // float 0.25f
+       188: aload_0
+       189: getfield      #68                 // Field xMouse:F
+       192: aload_0
+       193: getfield      #72                 // Field yMouse:F
+       196: aload_0
+       197: getfield      #13                 // Field mount:Lnet/minecraft/world/entity/LivingEntity;
+       200: invokestatic  #75                 // Method net/minecraft/client/gui/screens/inventory/InventoryScreen.extractEntityInInventoryFollowsMouse:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIIFFFLnet/minecraft/world/entity/LivingEntity;)V
+       203: return
+
+  protected void extractSlot(net.minecraft.client.gui.GuiGraphicsExtractor, int, int);
+    Code:
+         0: aload_1
+         1: getstatic     #33                 // Field net/minecraft/client/renderer/RenderPipelines.GUI_TEXTURED:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+         4: aload_0
+         5: invokevirtual #81                 // Method getSlotSpriteLocation:()Lnet/minecraft/resources/Identifier;
+         8: iload_2
+         9: iload_3
+        10: bipush        18
+        12: bipush        18
+        14: invokevirtual #84                 // Method net/minecraft/client/gui/GuiGraphicsExtractor.blitSprite:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V
+        17: return
+
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, float);
+    Code:
+         0: aload_0
+         1: iload_2
+         2: i2f
+         3: putfield      #68                 // Field xMouse:F
+         6: aload_0
+         7: iload_3
+         8: i2f
+         9: putfield      #72                 // Field yMouse:F
+        12: aload_0
+        13: aload_1
+        14: iload_2
+        15: iload_3
+        16: fload         4
+        18: invokespecial #87                 // Method net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.extractRenderState:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
+        21: return
+
+  protected abstract net.minecraft.resources.Identifier getBackgroundTextureLocation();
+
+  protected abstract net.minecraft.resources.Identifier getSlotSpriteLocation();
+
+  protected abstract net.minecraft.resources.Identifier getChestSlotsSpriteLocation();
+
+  protected abstract boolean shouldRenderSaddleSlot();
+
+  protected abstract boolean shouldRenderArmorSlot();
+}
+Compiled from "HorseInventoryScreen.java"
+public class net.minecraft.client.gui.screens.inventory.HorseInventoryScreen extends net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen<net.minecraft.world.inventory.HorseInventoryMenu> {
+  private static final net.minecraft.resources.Identifier SLOT_SPRITE;
+
+  private static final net.minecraft.resources.Identifier CHEST_SLOTS_SPRITE;
+
+  private static final net.minecraft.resources.Identifier HORSE_INVENTORY_LOCATION;
+
+  public net.minecraft.client.gui.screens.inventory.HorseInventoryScreen(net.minecraft.world.inventory.HorseInventoryMenu, net.minecraft.world.entity.player.Inventory, net.minecraft.world.entity.animal.equine.AbstractHorse, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: invokevirtual #1                  // Method net/minecraft/world/entity/animal/equine/AbstractHorse.getDisplayName:()Lnet/minecraft/network/chat/Component;
+         7: iload         4
+         9: aload_3
+        10: invokespecial #7                  // Method net/minecraft/client/gui/screens/inventory/AbstractMountInventoryScreen."<init>":(Lnet/minecraft/world/inventory/AbstractMountInventoryMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;ILnet/minecraft/world/entity/LivingEntity;)V
+        13: return
+
+  protected net.minecraft.resources.Identifier getBackgroundTextureLocation();
+    Code:
+         0: getstatic     #13                 // Field HORSE_INVENTORY_LOCATION:Lnet/minecraft/resources/Identifier;
+         3: areturn
+
+  protected net.minecraft.resources.Identifier getSlotSpriteLocation();
+    Code:
+         0: getstatic     #19                 // Field SLOT_SPRITE:Lnet/minecraft/resources/Identifier;
+         3: areturn
+
+  protected net.minecraft.resources.Identifier getChestSlotsSpriteLocation();
+    Code:
+         0: getstatic     #22                 // Field CHEST_SLOTS_SPRITE:Lnet/minecraft/resources/Identifier;
+         3: areturn
+
+  protected boolean shouldRenderSaddleSlot();
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field mount:Lnet/minecraft/world/entity/LivingEntity;
+         4: getstatic     #29                 // Field net/minecraft/world/entity/EquipmentSlot.SADDLE:Lnet/minecraft/world/entity/EquipmentSlot;
+         7: invokevirtual #35                 // Method net/minecraft/world/entity/LivingEntity.canUseSlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Z
+        10: ifeq          30
+        13: aload_0
+        14: getfield      #25                 // Field mount:Lnet/minecraft/world/entity/LivingEntity;
+        17: getstatic     #41                 // Field net/minecraft/tags/EntityTypeTags.CAN_EQUIP_SADDLE:Lnet/minecraft/tags/TagKey;
+        20: invokevirtual #47                 // Method net/minecraft/world/entity/LivingEntity.is:(Lnet/minecraft/tags/TagKey;)Z
+        23: ifeq          30
+        26: iconst_1
+        27: goto          31
+        30: iconst_0
+        31: ireturn
+
+  protected boolean shouldRenderArmorSlot();
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field mount:Lnet/minecraft/world/entity/LivingEntity;
+         4: getstatic     #51                 // Field net/minecraft/world/entity/EquipmentSlot.BODY:Lnet/minecraft/world/entity/EquipmentSlot;
+         7: invokevirtual #35                 // Method net/minecraft/world/entity/LivingEntity.canUseSlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Z
+        10: ifeq          40
+        13: aload_0
+        14: getfield      #25                 // Field mount:Lnet/minecraft/world/entity/LivingEntity;
+        17: getstatic     #54                 // Field net/minecraft/tags/EntityTypeTags.CAN_WEAR_HORSE_ARMOR:Lnet/minecraft/tags/TagKey;
+        20: invokevirtual #47                 // Method net/minecraft/world/entity/LivingEntity.is:(Lnet/minecraft/tags/TagKey;)Z
+        23: ifne          36
+        26: aload_0
+        27: getfield      #25                 // Field mount:Lnet/minecraft/world/entity/LivingEntity;
+        30: instanceof    #57                 // class net/minecraft/world/entity/animal/equine/Llama
+        33: ifeq          40
+        36: iconst_1
+        37: goto          41
+        40: iconst_0
+        41: ireturn
+
+  static {};
+    Code:
+         0: ldc           #59                 // String container/slot
+         2: invokestatic  #61                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: putstatic     #19                 // Field SLOT_SPRITE:Lnet/minecraft/resources/Identifier;
+         8: ldc           #67                 // String container/horse/chest_slots
+        10: invokestatic  #61                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        13: putstatic     #22                 // Field CHEST_SLOTS_SPRITE:Lnet/minecraft/resources/Identifier;
+        16: ldc           #69                 // String textures/gui/container/horse.png
+        18: invokestatic  #61                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        21: putstatic     #13                 // Field HORSE_INVENTORY_LOCATION:Lnet/minecraft/resources/Identifier;
+        24: return
+}

@@ -468,12 +468,12 @@ impl AvatarState {
 /// `CubeDeformation` inflation (the overlay layers' extend), plus the
 /// builder's MIRROR flag (javap `CubeListBuilder.mirror` — the
 /// quadruped's left legs speak it: every face rect's u axis flips).
-struct Cube {
-    tex: (f32, f32),
-    origin: [f32; 3],
-    size: [f32; 3],
-    inflate: f32,
-    mirror: bool,
+pub(crate) struct Cube {
+    pub(crate) tex: (f32, f32),
+    pub(crate) origin: [f32; 3],
+    pub(crate) size: [f32; 3],
+    pub(crate) inflate: f32,
+    pub(crate) mirror: bool,
 }
 
 impl Clone for Cube {
@@ -487,13 +487,13 @@ impl Copy for Cube {}
 /// One model part: the pivot (texels), the setupAnim rotation
 /// (radians), the cubes and the overlay children (the children ride
 /// the parent's rotation — PartPose.ZERO relative to it).
-struct Part {
-    pivot: [f32; 3],
-    x_rot: f32,
-    y_rot: f32,
-    z_rot: f32,
-    cubes: Vec<Cube>,
-    children: Vec<Part>,
+pub(crate) struct Part {
+    pub(crate) pivot: [f32; 3],
+    pub(crate) x_rot: f32,
+    pub(crate) y_rot: f32,
+    pub(crate) z_rot: f32,
+    pub(crate) cubes: Vec<Cube>,
+    pub(crate) children: Vec<Part>,
 }
 
 impl Part {
@@ -3226,6 +3226,390 @@ impl HorseModel {
         }
         out
     }
+}
+
+// ===========================================================================
+// THE DONKEY (javap 26.2 `DonkeyModel extends AbstractEquineModel` the
+// donkey_557 census banks verbatim off the official jar — the chested
+// equine the DONKEY_SCALE bake the whole transform scales)
+// ===========================================================================
+
+/// THE DONKEY SKIN TEXTURES' OWN SHA1S (the 26.2 jar's verbatim bytes,
+/// hashed by scripts over the extracted `entity/horse/donkey*.png`
+/// rows) — the DonkeyRenderer$Type enum the clinit's ctor walk banks:
+/// DONKEY → textures/entity/horse/donkey.png, DONKEY_BABY →
+/// donkey_baby.png (the getTextureLocation walk the isBaby word the
+/// pair picks — the MULE rows the same enum's later ctors bank, the
+/// mule the later round may wear). The load gate every other model
+/// speaks: a drifted extract keeps the donkey unseen, the honest
+/// missing-asset law.
+const DONKEY_PNG_SHA1S: [&str; 2] = [
+    "214f8056e71adc57680ff8043b4fe4b4aedef510", // adult (the DONKEY row)
+    "7b92a2de6578f93c306b1f65772b908beb58bcd3", // baby (the DONKEY_BABY row)
+];
+
+/// THE DONKEY SKIN TEXTURES' OWN RUNTIME PATHS (the
+/// DonkeyRenderer$Type's `textures/entity/horse/donkey*.png` rows the
+/// enum's ctor walk keeps — the bare jar layout the load root reads).
+const DONKEY_RUNTIME_PATHS: [&str; 2] = ["entity/horse/donkey.png", "entity/horse/donkey_baby.png"];
+
+/// THE DONKEY'S OWN BAKE SCALE (javap `DonkeyModel.DONKEY_SCALE` the
+/// ConstantValue float 0.87f the -v dump banks — the
+/// `createBodyLayer(float)` tail the `MeshTransformer.scaling(f)`
+/// apply the whole bake answers: the pivots AND the cube origins AND
+/// the cube sizes the factor multiplies [the vanilla transform's own
+/// walk the ModelPart bake serves], the CubeDeformation inflation the
+/// scale never touches — the horse body's 0.05 extend the same word
+/// keeps). The MULE_SCALE 0.92f the sibling constant the same dump
+/// names — the mule the later round wears.
+const DONKEY_SCALE: f32 = 0.87;
+
+/// The donkey's equine model — the 26.2 `DonkeyModel.createBodyLayer`'s
+/// own numbers, bytecode-proven off the official jar (scripts/
+/// jar_work/donkeymodel_557.txt the census banks): the
+/// `AbstractEquineModel.createBodyMesh(CubeDeformation.NONE)` body
+/// the horse's own mesh the dev-238 round banks, the DONKEY_TRANSFORMER
+/// the modifyMesh walk REPLACES the horse's ear children (the
+/// `addOrReplaceChild` law the long-ear boxes the same names answer)
+/// and adds the chest pair, the `MeshTransformer.scaling(DONKEY_
+/// SCALE)` tail the whole bake the 0.87 factor multiplies. THE WALK:
+/// the body 10x10x22 (uv 0,32, inflate 0.05) at PartPose.offset(0, 11,
+/// 5) — NO rotX the horizontal barrel the 22-long Z span lays — the
+/// TAIL 3x14x4 (uv 42,36) the body's own child at
+/// offsetAndRotation(0, -5, 2, PI/6) the xRot fold rides; the
+/// head_parts 4x12x7 (uv 0,35) at offsetAndRotation(0, 4, -12, PI/6)
+/// with the head 6x5x7 (uv 0,13) + the mane 2x16x2 (uv 56,36, z 5.01)
+/// + the upper mouth 4x5x5 (uv 0,25, z -7), the LONG EARS the
+/// modifyMesh walk REPLACES (texOffs(0,12), addBox(-1, -7, 0, 2, 7,
+/// 1) the left_ear child at offsetAndRotation(1.25, -10, 4, 0.2617994,
+/// 0, 0.2617994) the right at (-1.25, -10, 4, 0.2617994, 0,
+/// -0.2617994) — the ±0.2617994 xRot/zRot pair the horse's stub ears
+/// the addOrReplaceChild replace) — the horse's short-ear cubes the
+/// port's donkey the mesh never lays; the chest pair the modifyMesh
+/// walk ADDS (texOffs(26,21), addBox(-4, 0, -2, 8, 8, 3) the
+/// left_chest child at offsetAndRotation(6, -8, 0, 0, 0, -1.5707964)
+/// the right at (-6, -8, 0, 0, 0, 1.5707964) — the zRot ∓PI/2 the
+/// side-hung boxes the body's own children wear, the setupAnim the
+/// `visible = state.hasChest` bits the pair gates [the donkey_557
+/// census the putfield walk banks — the port's has_chest word the
+/// same gate serves]); the shared 4x11x4 leg builder (uv 48,21) the
+/// four pivots wear (∓4, 14, 7/-10 — the hind/front z split the
+/// -1.0/-1.9 box origins speak). The DONKEY_SCALE the whole bake the
+/// 0.87 factor multiplies — the pivots AND the origins AND the sizes
+/// the const's own fold speaks, the inflate the scale never touches.
+pub struct DonkeyModel {
+    /// the adult + the baby skins the is_baby split wears (the
+    /// DonkeyRenderer's adultTexture/babyTexture pair the Type enum
+    /// banks)
+    adult: Vec<u8>,
+    baby: Vec<u8>,
+}
+
+impl DonkeyModel {
+    /// Load + sha1-verify both skins (the pair the renderer wears —
+    /// one missing row the None keeps, the donkey never renders).
+    /// `None` = the donkey never renders (the same honesty the other
+    /// paths speak: the renderer must not lie about its data).
+    pub fn load(root: &Path) -> Option<DonkeyModel> {
+        let mut skins: [Vec<u8>; 2] = Default::default();
+        for (i, (path, sha1)) in DONKEY_RUNTIME_PATHS
+            .iter()
+            .zip(DONKEY_PNG_SHA1S.iter())
+            .enumerate()
+        {
+            let bytes = std::fs::read(root.join(path)).ok()?;
+            let digest = sha1::Sha1::digest(&bytes);
+            if hex::encode(digest) != *sha1 {
+                return None;
+            }
+            let (w, h, rgba) = decode_rgba(&bytes).ok()?;
+            if w != 64 || h != 64 || rgba.len() != 64 * 64 * 4 {
+                return None;
+            }
+            skins[i] = rgba;
+        }
+        Some(DonkeyModel {
+            adult: std::mem::take(&mut skins[0]),
+            baby: std::mem::take(&mut skins[1]),
+        })
+    }
+
+    /// The skin's pixel at (u, v) — the RGBA row-major words, v down
+    /// (the 64x64 layout's own stride the load verified; u/v clamp to
+    /// the 64 the square layout keeps). The baby the donkey_baby row
+    /// the is_baby split answers (the getTextureLocation walk the
+    /// DonkeyRenderState.isBaby word serves).
+    pub fn pixel(&self, baby: bool, u: f32, v: f32) -> [u8; 4] {
+        let tex = if baby { &self.baby } else { &self.adult };
+        let (uu, vv) = (u.clamp(0.0, 63.999_9), v.clamp(0.0, 63.999_9));
+        let x = uu as usize;
+        let y = vv as usize;
+        let o = (y * 64 + x) * 4;
+        [tex[o], tex[o + 1], tex[o + 2], tex[o + 3]]
+    }
+
+    /// THE POSED RENDER: the world-space textured quads of the donkey
+    /// at `state` — the SAME entity chain fold the horse speaks (one
+    /// law, every living model), the equine's own parts beneath (the
+    /// chest pair the has_chest gate alone arms — the setupAnim's own
+    /// visible bits the port's parts vec serves).
+    pub fn quads(
+        &self,
+        state: &QuadrupedState,
+        has_chest: bool,
+        feet: Vec3,
+        cam_yaw: f32,
+        cam_pitch: f32,
+    ) -> Vec<AvatarQuad> {
+        let parts = build_donkey_parts(state, has_chest);
+        let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
+        let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 10);
+        let ident = Mat4::IDENT;
+        for part in &parts {
+            collect_part(
+                part,
+                &ident,
+                &fold_point,
+                &fold_normal,
+                cam_yaw,
+                cam_pitch,
+                &mut out,
+            );
+        }
+        out
+    }
+}
+
+/// The donkey's equine parts — the horse's own walk the DONKEY_SCALE
+/// bake re-wears: the SAME head clamp/pitch/bob fold, the SAME leg
+/// diagonal + tail drift the AbstractEquineModel setupAnim speaks
+/// (the donkey's own classfile the override never carries — the
+/// chest bits the pair's visible flags alone arm). The 0.87 factor
+/// every pivot AND origin AND size multiplies (the
+/// MeshTransformer.scaling law the census banks); the chest pair the
+/// has_chest gate alone lays (the setupAnim's `visible =
+/// state.hasChest` bits the port's parts vec serves — the chestless
+/// body the pair never wears).
+pub(crate) fn build_donkey_parts(state: &QuadrupedState, has_chest: bool) -> Vec<Part> {
+    let pos = state.walk_pos;
+    let speed = state.walk_speed;
+    // THE HEAD'S OWN WALK (the clamp + the pitch rad + the bob — the
+    // AbstractEquineModel setupAnim the shared fold keeps)
+    let head_yaw_deg = state.head_yaw_off_deg.clamp(-20.0, 20.0);
+    let mut pitch_rad = state.pitch_deg * 0.017_453_292;
+    if speed > 0.2 {
+        pitch_rad += mth_cos(pos * 0.8) * 0.15 * speed;
+    }
+    let head_x = 0.523_598_8 + pitch_rad;
+    let head_y = head_yaw_deg * 0.017_453_292;
+    // THE LEGS' OWN WALK (the diagonal phase the equine fold keeps)
+    let phase = mth_cos(1.0 * pos * 0.666_199_98 + std::f32::consts::PI);
+    let amp = phase * 0.8 * speed;
+    let hind_l = -phase * 0.5 * speed;
+    let hind_r = phase * 0.5 * speed;
+    // THE TAIL'S OWN WALK (the xRot fold + the drift the ageScale
+    // pair rides — the baby's 0.5 the age split speaks)
+    let age_scale = if state.age_ticks < 0.0 { 0.5 } else { 1.0 };
+    let tail_x = 0.523_598_8 + speed * 0.75;
+    let tail_drift_y = speed * age_scale;
+    let tail_drift_z = speed * 2.0 * age_scale;
+    // THE DONKEY_SCALE'S OWN FOLD (the MeshTransformer.scaling law —
+    // the const the every pivot AND origin AND size multiplies)
+    let s = DONKEY_SCALE;
+    let leg_cube = Cube {
+        tex: (48.0, 21.0),
+        origin: [-3.0 * s, -1.01 * s, -1.0 * s],
+        size: [4.0 * s, 11.0 * s, 4.0 * s],
+        inflate: 0.0,
+        mirror: false,
+    };
+    let leg_cube_front = Cube {
+        tex: (48.0, 21.0),
+        origin: [-3.0 * s, -1.01 * s, -1.9 * s],
+        size: [4.0 * s, 11.0 * s, 4.0 * s],
+        inflate: 0.0,
+        mirror: false,
+    };
+    // THE CHEST PAIR'S OWN CUBE (texOffs(26,21), addBox(-4, 0, -2, 8,
+    // 8, 3) the modifyMesh walk banks — the body's own children the
+    // zRot ∓PI/2 the side-hung boxes wear)
+    let chest_cube = Cube {
+        tex: (26.0, 21.0),
+        origin: [-4.0 * s, 0.0, -2.0 * s],
+        size: [8.0 * s, 8.0 * s, 3.0 * s],
+        inflate: 0.0,
+        mirror: false,
+    };
+    vec![
+        // body (the horizontal barrel — NO rotX the offset pose
+        // speaks; the TAIL the body's own child the transform chain
+        // folds, the CHEST PAIR the has_chest gate alone wears)
+        Part {
+            pivot: [0.0, 11.0 * s, 5.0 * s],
+            x_rot: 0.0,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![Cube {
+                tex: (0.0, 32.0),
+                origin: [-5.0 * s, -8.0 * s, -17.0 * s],
+                size: [10.0 * s, 10.0 * s, 22.0 * s],
+                inflate: 0.05,
+                mirror: false,
+            }],
+            children: {
+                let mut kids = vec![Part {
+                    pivot: [0.0, -5.0 * s, 2.0 * s],
+                    x_rot: tail_x,
+                    y_rot: 0.0,
+                    z_rot: 0.0,
+                    cubes: vec![Cube {
+                        tex: (42.0, 36.0),
+                        origin: [-1.5 * s, 0.0 + tail_drift_y, 0.0 + tail_drift_z],
+                        size: [3.0 * s, 14.0 * s, 4.0 * s],
+                        inflate: 0.0,
+                        mirror: false,
+                    }],
+                    children: vec![],
+                }];
+                if has_chest {
+                    // THE CHEST PAIR (the modifyMesh walk's
+                    // left_chest/right_chest children the hasChest bits
+                    // arm — the ∓PI/2 zRot the side-hung boxes rotate,
+                    // the ±6 pivots the body's own sides speak)
+                    kids.push(Part {
+                        pivot: [6.0 * s, -8.0 * s, 0.0],
+                        x_rot: 0.0,
+                        y_rot: 0.0,
+                        z_rot: -1.570_796_4,
+                        cubes: vec![chest_cube],
+                        children: vec![],
+                    });
+                    kids.push(Part {
+                        pivot: [-6.0 * s, -8.0 * s, 0.0],
+                        x_rot: 0.0,
+                        y_rot: 0.0,
+                        z_rot: 1.570_796_4,
+                        cubes: vec![chest_cube],
+                        children: vec![],
+                    });
+                }
+                kids
+            },
+        },
+        // head parts (the head + the mane + the upper mouth — the
+        // horse's own cube list the SHORT EARS the modifyMesh walk
+        // REPLACES: the long-ear boxes the CHILDREN the same names
+        // answer — the addOrReplaceChild law the stubs the port's
+        // donkey the mesh never lays)
+        Part {
+            pivot: [0.0, 4.0 * s, -12.0 * s],
+            x_rot: head_x,
+            y_rot: head_y,
+            z_rot: 0.0,
+            cubes: vec![
+                Cube {
+                    tex: (0.0, 13.0),
+                    origin: [-3.0 * s, -11.0 * s, -2.0 * s],
+                    size: [6.0 * s, 5.0 * s, 7.0 * s],
+                    inflate: 0.0,
+                    mirror: false,
+                },
+                Cube {
+                    tex: (56.0, 36.0),
+                    origin: [-1.0 * s, -11.0 * s, 5.01 * s],
+                    size: [2.0 * s, 16.0 * s, 2.0 * s],
+                    inflate: 0.0,
+                    mirror: false,
+                },
+                Cube {
+                    tex: (0.0, 25.0),
+                    origin: [-2.0 * s, -11.0 * s, -7.0 * s],
+                    size: [4.0 * s, 5.0 * s, 5.0 * s],
+                    inflate: 0.0,
+                    mirror: false,
+                },
+            ],
+            children: vec![
+                // THE LONG EARS (texOffs(0,12), addBox(-1, -7, 0, 2,
+                // 7, 1) the modifyMesh walk banks — the left child at
+                // offsetAndRotation(1.25, -10, 4, 0.2617994, 0,
+                // 0.2617994), the right at (-1.25, -10, 4, 0.2617994,
+                // 0, -0.2617994) — the ±0.2617994 xRot/zRot pair the
+                // donkey's own silhouette the mule the later round
+                // re-wears)
+                Part {
+                    pivot: [1.25 * s, -10.0 * s, 4.0 * s],
+                    x_rot: 0.261_799_4,
+                    y_rot: 0.0,
+                    z_rot: 0.261_799_4,
+                    cubes: vec![Cube {
+                        tex: (0.0, 12.0),
+                        origin: [-1.0 * s, -7.0 * s, 0.0],
+                        size: [2.0 * s, 7.0 * s, 1.0 * s],
+                        inflate: 0.0,
+                        mirror: false,
+                    }],
+                    children: vec![],
+                },
+                Part {
+                    pivot: [-1.25 * s, -10.0 * s, 4.0 * s],
+                    x_rot: 0.261_799_4,
+                    y_rot: 0.0,
+                    z_rot: -0.261_799_4,
+                    cubes: vec![Cube {
+                        tex: (0.0, 12.0),
+                        origin: [-1.0 * s, -7.0 * s, 0.0],
+                        size: [2.0 * s, 7.0 * s, 1.0 * s],
+                        inflate: 0.0,
+                        mirror: false,
+                    }],
+                    children: vec![],
+                },
+            ],
+        },
+        // right hind leg (the plain builder's own unwrap — no mirror)
+        Part {
+            pivot: [-4.0 * s, 14.0 * s, 7.0 * s],
+            x_rot: hind_r,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![leg_cube],
+            children: vec![],
+        },
+        // left hind leg (the mirror's own wrap)
+        Part {
+            pivot: [4.0 * s, 14.0 * s, 7.0 * s],
+            x_rot: hind_l,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![Cube {
+                mirror: true,
+                ..leg_cube
+            }],
+            children: vec![],
+        },
+        // right front leg
+        Part {
+            pivot: [-4.0 * s, 14.0 * s, -10.0 * s],
+            x_rot: -amp,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![leg_cube_front],
+            children: vec![],
+        },
+        // left front leg (the mirror's own wrap)
+        Part {
+            pivot: [4.0 * s, 14.0 * s, -10.0 * s],
+            x_rot: amp,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![Cube {
+                mirror: true,
+                ..leg_cube_front
+            }],
+            children: vec![],
+        },
+    ]
 }
 
 // ===========================================================================

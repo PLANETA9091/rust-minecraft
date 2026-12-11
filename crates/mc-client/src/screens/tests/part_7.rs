@@ -577,6 +577,7 @@ fn the_chest_sync_feeds_the_bundle_rows() {
     // the chest opens with a loaded bundle in the grid's slot 4 —
     // the menu id the rows key, the walk's own five-entry contents
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -605,6 +606,7 @@ fn the_chest_sync_feeds_the_bundle_rows() {
     // identical contents preserve the belief — the selection the
     // wire never carries survives the refresh
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -623,6 +625,7 @@ fn the_chest_sync_feeds_the_bundle_rows() {
     // the CHANGED contents (the server's own update): the -1 the
     // wrap's default resets
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -643,6 +646,7 @@ fn the_chest_sync_feeds_the_bundle_rows() {
     // the ROWLESS sync: no bundle-bearing slot — the map's
     // wholesale replacement the snapshot semantics keeps
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -783,6 +787,7 @@ fn the_window0_sync_feeds_the_inventory_bundles() {
     // row never rides)
     app.open(ScreenKind::World);
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -1007,6 +1012,7 @@ fn escape_closes_the_chest_back_to_the_world() {
     app.net_world = Some(air_net_world(2, 0));
     app.enter_network_world(None, Skybox::Overworld, None, None);
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 2,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(926, 1)],

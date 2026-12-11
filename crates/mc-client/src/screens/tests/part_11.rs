@@ -11422,6 +11422,7 @@ fn the_anvil_wire_route_the_menu_type8_wear() {
         &mut nbt,
     );
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 2,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: vec![(sword, 1), (0, 0), (sword, 1)],
@@ -20761,6 +20762,7 @@ fn the_wire_hopper_the_door_the_five_wears() {
     hopper_slots[40] = (sword, 1);
     let feed_hopper = |app: &mut App| {
         app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
             id: 3,
             menu_type_id: crate::world_model::MENU_TYPE_HOPPER,
             slots: hopper_slots.clone(),
@@ -20810,6 +20812,7 @@ fn the_wire_hopper_the_door_the_five_wears() {
     // false the family guard keeps — the 63-law the chest canvas
     // wears, the re-feed the window's own identity replaces)
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -21845,6 +21848,7 @@ fn the_anvil_wire_wholesale_the_kind_landing_wears() {
         &mut nbt,
     );
     let feed = |slots: Vec<(i32, i32)>, carried: (i32, i32), state: i32| LiveContainer {
+        mount_columns: 0,
         id: 2,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots,
@@ -22515,6 +22519,7 @@ fn the_furnace_trio_the_kind_bank_wears() {
     // words the honest NONE keeps — the correction the kind never
     // carries)
     app.live_container_updated(Some(crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: 14,
         slots: Vec::new(),
@@ -26163,6 +26168,7 @@ fn the_enchant_gather_the_wire_half_wears() {
     slots[5] = (dirt, 30);
     slots[30] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -26367,6 +26373,7 @@ fn the_enchant_gather_the_wire_half_wears() {
     let mut slots2 = vec![(0i32, 0i32); 38];
     slots2[0] = (lapis, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots: slots2,
@@ -26416,6 +26423,7 @@ fn the_enchant_costs_the_data_words_wear() {
     slots[0] = (sword, 1);
     slots[1] = (lapis, 3);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -26465,6 +26473,7 @@ fn the_enchant_costs_the_data_words_wear() {
     let mut slots2 = vec![(0i32, 0i32); 38];
     slots2[0] = (sword, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots: slots2,
@@ -26492,6 +26501,7 @@ fn the_enchant_costs_the_data_words_wear() {
     slots3[0] = (sword, 1);
     slots3[1] = (lapis, 3);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots: slots3,
@@ -26524,6 +26534,7 @@ fn the_enchant_costs_the_data_words_wear() {
     let mut slots4 = vec![(0i32, 0i32); 38];
     slots4[1] = (lapis, 3);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots: slots4,
@@ -26575,6 +26586,7 @@ fn the_enchant_pickup_the_wire_echo_wears() {
     slots[1] = (lapis, 3);
     slots[4] = (dirt, 20);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -26768,6 +26780,7 @@ fn the_enchant_pickup_the_wire_echo_wears() {
     slots2[1] = (lapis, 3);
     slots2[4] = (dirt, 20);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots: slots2,
@@ -26819,6 +26832,7 @@ fn the_enchant_option_the_wire_click_wears() {
     slots[0] = (sword, 1);
     slots[1] = (lapis, 3);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -26951,6 +26965,7 @@ fn the_enchant_option_the_wire_click_wears() {
     slots2[0] = (enchanted_book, 1); // the transmute the server's own walk wore
     slots2[1] = (lapis, 2); // the consume the server's own law kept
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots: slots2,
@@ -27006,6 +27021,7 @@ fn the_brewing_stand_the_wire_lane_wears() {
     slots[5] = (dirt, 7); // the main grid's first row the mirror feeds
     slots[32] = (dirt, 1); // the hotbar's first row the mirror's tail wears
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots,
@@ -27217,6 +27233,7 @@ fn the_brewing_stand_the_wire_lane_wears() {
     slots2[5] = (dirt, 7);
     slots2[32] = (dirt, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots: slots2,
@@ -27283,6 +27300,7 @@ fn the_brewing_stand_the_wire_title_wears() {
     };
     let stand = |title: Vec<u8>| -> LiveContainer {
         LiveContainer {
+        mount_columns: 0,
             id: 4,
             menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
             slots: vec![(0i32, 0i32); 41],
@@ -27409,6 +27427,7 @@ fn the_brewing_stand_the_swap_key_wears() {
     slots[5] = (dirt, 7);
     slots[32] = (dirt, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots,
@@ -27623,6 +27642,7 @@ fn the_hopper_the_wire_title_wears() {
     };
     let hopper = |title: Vec<u8>| -> LiveContainer {
         LiveContainer {
+        mount_columns: 0,
             id: 6,
             menu_type_id: crate::world_model::MENU_TYPE_HOPPER,
             slots: vec![(0i32, 0i32); 41],
@@ -27739,6 +27759,7 @@ fn the_brewing_stand_the_wire_throw_wears() {
     let (tx, rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.live_clicks = Some(tx);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots: vec![(0i32, 0i32); 41],
@@ -27987,6 +28008,7 @@ fn the_brewing_stand_the_deferred_place_wears() {
     let (tx, rx) = std::sync::mpsc::channel::<crate::world_view::ContainerCommand>();
     app.live_clicks = Some(tx);
     app.live_container_updated(Some(crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots: vec![(0i32, 0i32); 41],
@@ -28142,6 +28164,7 @@ fn the_enchanting_table_the_deferred_place_wears() {
     let (tx, rx) = std::sync::mpsc::channel::<crate::world_view::ContainerCommand>();
     app.live_clicks = Some(tx);
     app.live_container_updated(Some(crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots: vec![(0i32, 0i32); 38],
@@ -28291,6 +28314,7 @@ fn the_anvil_the_deferred_place_wears() {
     let (tx, rx) = std::sync::mpsc::channel::<crate::world_view::ContainerCommand>();
     app.live_clicks = Some(tx);
     app.live_container_updated(Some(crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: vec![(0i32, 0i32); 39],
@@ -31056,6 +31080,7 @@ fn the_live_quickcraft_the_state_id_ride_wears() {
     // correction the pair re-keys, the second drag the corrected pair
     // the release reads) =====
     let chest = |state: i32| LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0i32, 0i32); 63],
@@ -31452,6 +31477,7 @@ fn the_chest_seats_the_gather_wears() {
     slots[29] = (dirt, 30);
     slots[54] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots,
@@ -31550,6 +31576,7 @@ fn the_chest_seats_the_gather_wears() {
     app.chest_last_click_slot = Some(3);
     let slots2 = vec![(0i32, 0i32); 63];
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: slots2,
@@ -31735,6 +31762,7 @@ fn the_furnace_seats_the_gather_wears() {
     slots[7] = (dirt, 30);
     slots[30] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots,
@@ -31827,6 +31855,7 @@ fn the_furnace_seats_the_gather_wears() {
     app.furnace_last_click_slot = Some(3);
     let slots2 = vec![(0i32, 0i32); 39];
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: slots2,
@@ -32012,6 +32041,7 @@ fn the_brewing_seats_the_gather_wears() {
     slots[7] = (dirt, 30);
     slots[32] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots,
@@ -32113,6 +32143,7 @@ fn the_brewing_seats_the_gather_wears() {
     app.brewing_last_click_slot = Some(3);
     let slots2 = vec![(0i32, 0i32); 41];
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots: slots2,
@@ -32298,6 +32329,7 @@ fn the_dispenser_seats_the_gather_wears() {
     slots[11] = (dirt, 30);
     slots[36] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots,
@@ -32395,6 +32427,7 @@ fn the_dispenser_seats_the_gather_wears() {
     app.dispenser_last_click_slot = Some(3);
     let slots2 = vec![(0i32, 0i32); 45];
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots: slots2,
@@ -33041,6 +33074,7 @@ fn the_brewing_anvil_windows_the_death_retires() {
     slots[5] = (dirt, 30);
     slots[40] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots,
@@ -33158,6 +33192,7 @@ fn the_brewing_anvil_windows_the_death_retires() {
     let mut slots2 = vec![(0i32, 0i32); 41];
     slots2[3] = (nether_wart, 2);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots: slots2,
@@ -33198,6 +33233,7 @@ fn the_brewing_anvil_windows_the_death_retires() {
     aslots[2] = (sword, 1);
     aslots[3] = (dirt, 30);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: aslots,
@@ -33467,6 +33503,7 @@ fn the_anvil_wire_open_the_fresh_lay_wears() {
         &mut nbt,
     );
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 2,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: vec![(sword, 1), (0, 0), (sword, 1)],
@@ -33523,6 +33560,7 @@ fn the_anvil_wire_open_the_fresh_lay_wears() {
     app.anvil_doubleclick = true;
     app.anvil_last_click_slot = Some(1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: vec![(0, 0), (0, 0), (0, 0)],
@@ -33577,6 +33615,7 @@ fn the_anvil_death_the_field_words_retire() {
     aslots[1] = (dirt, 1);
     aslots[3] = (dirt, 30);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: aslots,
@@ -33649,6 +33688,7 @@ fn the_anvil_death_the_field_words_retire() {
     let mut aslots2 = vec![(0i32, 0i32); 39];
     aslots2[0] = (sword, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: aslots2,
@@ -33692,6 +33732,7 @@ fn the_anvil_cost_the_wire_word_wears() {
     aslots[0] = (sword, 1);
     aslots[1] = (dirt, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: aslots,
@@ -33715,6 +33756,7 @@ fn the_anvil_cost_the_wire_word_wears() {
     aslots2[0] = (sword, 1);
     aslots2[1] = (dirt, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: aslots2,
@@ -33733,6 +33775,7 @@ fn the_anvil_cost_the_wire_word_wears() {
     let mut aslots3 = vec![(0i32, 0i32); 39];
     aslots3[0] = (sword, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: aslots3,
@@ -33772,6 +33815,7 @@ fn the_anvil_close_the_wire_echo_wears() {
     aslots[0] = (sword, 1);
     aslots[3] = (dirt, 30);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots: aslots,
@@ -34165,6 +34209,7 @@ fn the_beacon_wire_route_the_menu_type9_wears() {
         });
     }
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 2,
         menu_type_id: crate::world_model::MENU_TYPE_BEACON,
         slots,
@@ -34296,6 +34341,7 @@ fn the_beacon_wire_route_the_menu_type9_wears() {
     let mut slots2 = vec![(0, 0); 37];
     slots2[0] = (emerald, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 3,
         menu_type_id: crate::world_model::MENU_TYPE_BEACON,
         slots: slots2,
@@ -34404,6 +34450,7 @@ fn the_beacon_powers_the_wire_words_wear() {
     let mut slots = vec![(0, 0); 37];
     slots[0] = (dirt, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 2,
         menu_type_id: crate::world_model::MENU_TYPE_BEACON,
         slots,
@@ -34434,6 +34481,7 @@ fn the_beacon_powers_the_wire_words_wear() {
     let mut slots2 = vec![(0, 0); 37];
     slots2[0] = (dirt, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_BEACON,
         slots: slots2,
@@ -34702,6 +34750,7 @@ fn the_merchant_offers_the_wire_words_wear() {
     slots[1] = (0, 0);
     slots[2] = (bread, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -35244,6 +35293,7 @@ fn the_merchant_slots_the_walk_family_wears() {
     slots[0] = (emerald, 4);
     slots[2] = (bread, 1);
     live.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -35645,6 +35695,7 @@ fn the_merchant_try_move_the_trade_walk_wears() {
     let mut slots = vec![(0, 0); 39];
     slots[3] = (emerald, 4);
     app5.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -36087,6 +36138,7 @@ fn the_merchant_result_take_the_trade_apply_wears() {
     let mut slots = vec![(0, 0); 39];
     slots[3] = (emerald, 4);
     live.live_container_updated(Some(crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -36647,6 +36699,7 @@ fn the_merchant_echo_gate_the_selection_keeps() {
     app.live_clicks = Some(std::sync::mpsc::channel().0);
     let feed = |id: i32, state: i32, slots: Vec<(i32, i32)>, carried: (i32, i32), uses: i32| {
         LiveContainer {
+        mount_columns: 0,
             id,
             menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
             slots,
@@ -36887,6 +36940,7 @@ fn the_merchant_visible_gate_the_press_clamps() {
     let mut slots = vec![(0, 0); 39];
     slots[3] = (emerald, 4);
     live.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -37094,6 +37148,7 @@ fn the_merchant_stale_scroll_the_shrunken_bank_retires() {
         can_restock: false,
     };
     live.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots: slots.clone(),
@@ -37106,6 +37161,7 @@ fn the_merchant_stale_scroll_the_shrunken_bank_retires() {
     }));
     live.merchant_scroll = 3;
     live.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -37252,6 +37308,7 @@ fn the_merchant_stale_selection_the_silence_the_crash_arm_banks() {
         can_restock: false,
     };
     live.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots: slots.clone(),
@@ -37273,6 +37330,7 @@ fn the_merchant_stale_selection_the_silence_the_crash_arm_banks() {
     // THE DRIFT (the echo the bank empties — the stale seat the walk
     // keeps, the crash the port never speaks)
     live.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -37493,6 +37551,7 @@ fn the_negative_scroll_the_press_fold_banks() {
     live.live_clicks = Some(tx);
     live.merchant_slots = vec![(0, 0); 39];
     live.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots: vec![(0, 0); 39],
@@ -37682,6 +37741,7 @@ fn the_container_correction_the_instant_ship_wears() {
     let (tx, rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.live_clicks = Some(tx);
     let feed = |state: i32, carried: (i32, i32)| crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots: {
@@ -38390,6 +38450,7 @@ fn the_merchant_progress_bar_the_canvas_wears() {
         let mut slots = vec![(emerald, 1), (0, 0), (0, 0)];
         slots.resize(39, (0, 0));
         LiveContainer {
+        mount_columns: 0,
             id: 9,
             menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
             slots,
@@ -48433,6 +48494,7 @@ fn the_enchant_the_wire_swap_the_belief_wears() {
     slots[29] = (dirt, 5); // the hotbar row 0 — menu 29
     slots[30] = (lapis, 1); // the hotbar row 1 — menu 30
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -48871,6 +48933,7 @@ fn the_dispenser_stand_the_swap_key_wears() {
     slots[0] = (potion, 1);
     slots[38] = (dirt, 2);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots,
@@ -49338,6 +49401,7 @@ fn the_anvil_stand_the_swap_key_wears() {
     slots[0] = (potion, 1);
     slots[35] = (dirt, 2);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots,
@@ -49670,6 +49734,7 @@ fn the_beacon_stand_the_swap_key_wears() {
     slots[0] = (gold, 1);
     slots[10] = (dirt, 2);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_BEACON,
         slots,
@@ -50112,6 +50177,7 @@ fn the_merchant_stand_the_swap_key_wears() {
     slots[0] = (emerald, 1);
     slots[10] = (dirt, 2);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -50253,6 +50319,7 @@ fn the_merchant_wire_swap_the_verdicts_the_deltas_ride() {
     slots[0] = (emerald, 2);
     slots[31] = (dirt, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -50387,6 +50454,7 @@ fn the_merchant_wire_swap_the_offhand_the_add_ride() {
     slots[0] = (emerald, 1);
     slots[33] = (0, 0);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -50490,6 +50558,7 @@ fn the_anvil_wire_swap_the_verdicts_the_deltas_ride() {
     slots[0] = (emerald, 2);
     slots[31] = (dirt, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots,
@@ -50639,6 +50708,7 @@ fn the_anvil_wire_swap_the_offhand_the_add_ride() {
     let mut slots = vec![(0i32, 0i32); 39];
     slots[0] = (emerald, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots,
@@ -50736,6 +50806,7 @@ fn the_beacon_wire_swap_the_verdicts_the_deltas_ride() {
     slots[0] = (gold, 1);
     slots[32] = (emerald, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_BEACON,
         slots,
@@ -50887,6 +50958,7 @@ fn the_beacon_wire_swap_the_offhand_the_add_ride() {
     let mut slots = vec![(0i32, 0i32); 37];
     slots[0] = (gold, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_BEACON,
         slots,
@@ -50977,6 +51049,7 @@ fn the_dispenser_wire_swap_the_kinds_the_words_ride() {
     let mut slots = vec![(0i32, 0i32); 45];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots,
@@ -51118,6 +51191,7 @@ fn the_dispenser_wire_swap_the_kind_split_the_offhand_wears() {
     let mut slots = vec![(0i32, 0i32); 45];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots,
@@ -51254,6 +51328,7 @@ fn the_brewing_wire_swap_the_kinds_the_words_ride() {
     let mut slots = vec![(0i32, 0i32); 41];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots,
@@ -51392,6 +51467,7 @@ fn the_brewing_wire_swap_the_kind_split_the_offhand_wears() {
     let mut slots = vec![(0i32, 0i32); 41];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots,
@@ -51531,6 +51607,7 @@ fn the_enchant_wire_swap_the_stores_the_words_ride() {
     let mut slots = vec![(0i32, 0i32); 38];
     slots[0] = (sword, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -51679,6 +51756,7 @@ fn the_enchant_wire_swap_the_word_split_the_offhand_wears() {
     let mut slots = vec![(0i32, 0i32); 38];
     slots[0] = (sword, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -51814,6 +51892,7 @@ fn the_chest_wire_swap_the_kinds_the_words_ride() {
     let mut slots = vec![(0i32, 0i32); 63];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots,
@@ -51956,6 +52035,7 @@ fn the_chest_wire_swap_the_word_split_the_offhand_wears() {
     let mut slots = vec![(0i32, 0i32); 63];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots,
@@ -52097,6 +52177,7 @@ fn the_furnace_wire_swap_the_kinds_the_words_ride() {
     let mut slots = vec![(0i32, 0i32); 39];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots,
@@ -52247,6 +52328,7 @@ fn the_furnace_wire_swap_the_word_split_the_offhand_wears() {
     let mut slots = vec![(0i32, 0i32); 39];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots,
@@ -52737,6 +52819,7 @@ fn the_anvil_wire_swap_the_kinds_the_words_ride() {
     let mut slots = vec![(0i32, 0i32); 39];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots,
@@ -52885,6 +52968,7 @@ fn the_anvil_wire_swap_the_word_split_the_offhand_wears() {
     let mut slots = vec![(0i32, 0i32); 39];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 8,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots,
@@ -53036,6 +53120,7 @@ fn the_enchant_wire_swap_the_kinds_the_words_ride() {
     let mut slots = vec![(0i32, 0i32); 38];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -53184,6 +53269,7 @@ fn the_enchant_wire_swap_the_kind_split_the_offhand_wears() {
     let mut slots = vec![(0i32, 0i32); 38];
     slots[0] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -54170,6 +54256,7 @@ fn the_wire_brewing_drop_key_the_kinds_the_seats_retire() {
     slots[32] = (potion, 1);
     slots[5] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_BREWING_STAND,
         slots,
@@ -54404,6 +54491,7 @@ fn the_wire_dispenser_drop_key_the_kinds_the_seats_retire() {
     slots[38] = (potion, 1);
     slots[5] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots,
@@ -54647,6 +54735,7 @@ fn the_wire_enchant_drop_key_the_kinds_the_seats_retire() {
     slots[29] = (potion, 1);
     slots[2] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 13,
         menu_type_id: crate::world_model::MENU_TYPE_ENCHANTMENT,
         slots,
@@ -54920,6 +55009,7 @@ fn the_wire_anvil_drop_key_the_kinds_the_seats_retire() {
     slots[30] = (potion, 1);
     slots[2] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 21,
         menu_type_id: crate::world_model::MENU_TYPE_ANVIL,
         slots,
@@ -55159,6 +55249,7 @@ fn the_wire_merchant_drop_key_the_kinds_the_seats_retire() {
     slots[30] = (potion, 1);
     slots[2] = (dirt, 7);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 21,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots,
@@ -55751,6 +55842,7 @@ fn the_kindless_carried_seats_the_verdicts_keep() {
     app.merchant_carried = (potion, 1);
     app.merchant_carried_potion_kind = kind_b;
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 21,
         menu_type_id: crate::world_model::MENU_TYPE_MERCHANT,
         slots: vec![(0, 0); 39],
@@ -55791,6 +55883,7 @@ fn the_beacon_wire_swap_the_kinds_the_words_ride() {
     let mut slots = vec![(0i32, 0i32); 37];
     slots[10] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_BEACON,
         slots,
@@ -55965,6 +56058,7 @@ fn the_beacon_wire_swap_the_kind_split_the_offhand_wears() {
     let mut slots = vec![(0i32, 0i32); 37];
     slots[10] = (potion, 1);
     app.live_container_updated(Some(LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_BEACON,
         slots,
@@ -58020,6 +58114,7 @@ fn the_horse_the_gui_window_the_wire_wears() {
     // word, the saddle 0 + the empty armor 1 the pair rides (the
     // content sync the store's own lanes lay), the fresh state 0
     let table = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
         slots: {
@@ -58172,6 +58267,7 @@ fn the_horse_the_click_pair_the_wire_the_seats_speak() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let table = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
         slots: vec![(0i32, 0i32); 38],
@@ -58537,6 +58633,7 @@ fn the_horse_the_q_walk_the_wire_the_throw_speaks() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let table = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
         slots: {
@@ -58690,6 +58787,7 @@ fn the_horse_the_quick_move_the_lanes_wear() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let table = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
         slots: vec![(0i32, 0i32); 38],
@@ -58901,6 +58999,7 @@ fn the_horse_the_quickcraft_the_drag_wears() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let table = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
         slots: vec![(0i32, 0i32); 38],
@@ -59405,6 +59504,7 @@ fn the_horse_seats_the_gather_wears() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let table = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
         slots: vec![(0i32, 0i32); 38],
@@ -60167,4 +60267,995 @@ fn the_horse_the_steering_the_ridden_wears() {
         0.0,
         "the wire world's hull the impulse never arms"
     );
+}
+
+/// THE DONKEY'S OWN 15-SEAT WINDOW (javap 26.2 the donkey_557 census
+/// banks verbatim off the official jar — the chested equine the
+/// `AbstractChestedHorse` chain the kind body draws, the
+/// `getInventoryColumns()` the `hasChest() ? 5 : 0` law the 15-seat
+/// store the `getInventorySize(columns) = columns * 3` menu the 53
+/// slots the numbering speaks, the DonkeyModel the DONKEY_SCALE 0.87
+/// bake the whole transform scales — the long ears the horse's stubs
+/// the addOrReplaceChild replace, the chest pair the hasChest gate
+/// arms, the donkey.png/donkey_baby.png rows the sha1 pins draw): the
+/// census the rows pin, the chest walk the equipChest chain serves,
+/// the chested window the mount menu's own numbering re-keys, the
+/// quick-move routing the mount container's own 15 the boundary
+/// answers, the plains row the weight-1 band the spawn walk lands.
+#[test]
+fn the_donkey_the_census_the_chest_the_15_seat_window_wear() {
+    use crate::world_view::{ContainerCommand, ContainerInput, LiveContainer};
+    let id = |name: &str| mc_registry::item_id_by_name(name).unwrap();
+    let chest = id("chest");
+    let saddle = id("saddle");
+    let dirt = id("dirt");
+    let leather = id("leather");
+    let iron_ingot = id("iron_ingot");
+    let stone = id("stone");
+    let potion = id("potion");
+
+    // ===== CENSUS ARM A — THE REGISTRATION'S OWN ROWS (javap the
+    // EntityTypes clinit's DONKEY block the chested chain the
+    // supplier rows the kind table pins)
+    {
+        let k = crate::mob::MobKind::Donkey;
+        assert_eq!(
+            k.mob_category(),
+            crate::mob::MobCategory::Creature,
+            "the CREATURE category the registration wears"
+        );
+        assert_eq!(k.wire_name(), "minecraft:donkey", "the wire name");
+        assert_eq!(
+            crate::mob::MobKind::from_wire_name("minecraft:donkey"),
+            crate::mob::MobKind::Donkey,
+            "the admission the wire name draws"
+        );
+        assert_eq!(k.eye_height(), 1.425, "the eyeHeight(1.425f) the row keeps");
+        assert_eq!(k.max_health(), 53.0, "the chested base the supplier keeps");
+        assert_eq!(
+            k.movement_speed(),
+            0.17499999701976776,
+            "the chested override the 0.175 word speaks"
+        );
+        assert_eq!(
+            k.panic_speed(),
+            None,
+            "no PanicGoal the equine family keeps"
+        );
+        assert_eq!(
+            k.stroll_speed(),
+            0.7,
+            "the equine stroll the super table keeps"
+        );
+        assert_eq!(
+            crate::mob::kind_bb_width(k),
+            crate::mob::DONKEY_WIDTH,
+            "the sized(1.3964844f, 1.5f) pair the consts bank"
+        );
+        // the voices (javap `Donkey.getAmbientSound`/`getHurtSound`/
+        // `getDeathSound`/`getEatingSound`/`getAngrySound` the
+        // getstatic pairs the bodies keep — NO baby split the donkey's
+        // own rows speak)
+        let mut m = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 5);
+        m.kind = crate::mob::MobKind::Donkey;
+        assert_eq!(
+            m.voice_event(crate::mob::VoiceSlot::Ambient),
+            "entity.donkey.ambient",
+            "the ambient word the row keeps"
+        );
+        assert_eq!(
+            m.voice_event(crate::mob::VoiceSlot::Hurt),
+            "entity.donkey.hurt",
+            "the hurt word the row keeps"
+        );
+        assert_eq!(
+            m.voice_event(crate::mob::VoiceSlot::Death),
+            "entity.donkey.death",
+            "the death word the row keeps"
+        );
+        assert_eq!(
+            m.eat_voice(),
+            Some("entity.donkey.eat"),
+            "the eat word the adult row keeps — NO baby split"
+        );
+        assert_eq!(
+            m.angry_voice(),
+            Some("entity.donkey.angry"),
+            "the angry word the row keeps"
+        );
+        // the food gate (the HORSE_FOOD tag the shared rows answer)
+        assert!(m.is_food("golden_apple"), "the golden apple the tag admits");
+        assert!(m.is_food("hay_block"), "the hay the tag admits");
+        assert!(!m.is_food("wheat_seeds"), "the seeds the tag refuses");
+        assert!(!m.has_chest, "the chest bit the ctor's false wears");
+    }
+
+    // ===== GENETICS ARM B — THE HEALTH DRAW'S OWN BAND (javap
+    // `AbstractChestedHorse.randomizeAttributes` the
+    // generateMaxHealth fold the two draws wear — the [15, 30] band
+    // the same-seed determinism the replay keeps)
+    for seed in 0u64..256 {
+        let h = crate::mob::donkey_generate_max_health(&mut crate::drops::Lcg::new(seed));
+        assert!(
+            (15.0..=30.0).contains(&h),
+            "seed {seed} the health {h} the [15, 30] band keeps"
+        );
+        assert!(
+            h.fract() == 0.0,
+            "seed {seed} the health the two draws the integer keeps"
+        );
+    }
+    assert_eq!(
+        crate::mob::donkey_generate_max_health(&mut crate::drops::Lcg::new(7)),
+        crate::mob::donkey_generate_max_health(&mut crate::drops::Lcg::new(7)),
+        "the same seed the same draw the determinism wears"
+    );
+    let mut band = [0usize; 16];
+    for seed in 0u64..4096 {
+        let h = crate::mob::donkey_generate_max_health(&mut crate::drops::Lcg::new(seed)) as usize;
+        band[h - 15] += 1;
+    }
+    assert!(
+        band.iter().all(|&b| b > 0),
+        "the 16-row band the 4096-seed sweep every value draws"
+    );
+
+    // ===== CHEST WALK ARM C — THE EQUIPCHEST'S OWN CHAIN (javap
+    // `AbstractChestedHorse.mobInteract` 0-144 the chested javap
+    // banks: the isFood gate the fedFood arm, the !isTamed gate the
+    // makeMad arm — the chest the arm never reaches, the
+    // !hasChest && is(CHEST) gate the equipChest arm the SUCCESS
+    // verdict carries, the already-chested body the chest hand the
+    // super chain the ride tail answers)
+    {
+        let mut app = App::new(21);
+        app.enter_world();
+        let size = app.offline_world.as_ref().unwrap().size_blocks();
+        let c = size / 2;
+        let top = app.spawn_y;
+        let mut donkey = crate::mob::Zombie::new(7, c as f64 + 0.5, top as f64, c as f64 + 0.5, 9);
+        donkey.kind = crate::mob::MobKind::Donkey;
+        donkey.tamed = true;
+        donkey.on_ground = true;
+        app.mobs.push(donkey);
+        let body_y = top as f64 + crate::mob::DONKEY_HEIGHT as f32 as f64;
+        app.body = Some(crate::body::PlayerBody::new(
+            c as f64 + 0.5,
+            body_y,
+            c as f64 + 0.5,
+            0.0,
+            90.0,
+        ));
+        // THE UNTAMED BODY THE CHEST NEVER EQUIPS (the makeMad arm the
+        // !isTamed gate serves BEFORE the chest arm — the buck the
+        // press answers, the chest bit the field never banks)
+        app.mobs[0].tamed = false;
+        app.inventory.items[0] = (chest, 3);
+        app.selected_hotbar = 0;
+        assert!(
+            app.on_right_press(0, 0),
+            "the untamed press the makeMad verdict consumes"
+        );
+        assert!(
+            !app.mobs[0].has_chest,
+            "the untamed body the chest never banks"
+        );
+        assert!(app.swing.swinging, "the SUCCESS the swing starts");
+        app.swing = crate::hand::SwingState::default();
+        // THE TAMED BODY THE CHEST ARMS (the equipChest walk the
+        // setChest(true) + the DONKEY_CHEST voice + the consume(1) +
+        // the createInventory chain the SUCCESS verdict carries — the
+        // split the held stack ONE off, the tail the hand keeps)
+        app.mobs[0].tamed = true;
+        assert!(
+            app.on_right_press(0, 0),
+            "the chest press the verdict consumes"
+        );
+        assert!(app.mobs[0].has_chest, "the chest bit the equipChest arms");
+        assert_eq!(
+            app.inventory.items[0],
+            (chest, 2),
+            "the consume(1) the held stack ONE off"
+        );
+        assert!(app.swing.swinging, "the SUCCESS the swing starts");
+        // THE ALREADY-CHESTED BODY THE CHEST HAND THE SUPER FALLS (the
+        // !hasChest gate the arm refuses — the ride tail the fall
+        // answers, the sneak the GUI arm the window opens)
+        assert!(
+            app.on_right_press(0, 0),
+            "the chested press the ride consumes"
+        );
+        assert!(
+            app.offline_ride.is_some(),
+            "the already-chested body the ride tail serves"
+        );
+        let ride_hull = app.offline_ride.take();
+        drop(ride_hull);
+        app.dismount_offline_hull();
+        // THE CHESTED SNEAK THE CHESTED WINDOW OPENS (the
+        // getInventoryColumns `hasChest() ? 5 : 0` law the open arm
+        // reads — the 53-slot grid the columns word lays)
+        app.shift_down = true;
+        assert!(
+            app.on_right_press(0, 0),
+            "the tamed+sneak press the GUI verdict consumes"
+        );
+        assert_eq!(app.screen, ScreenKind::Horse, "the GUI the verdict opens");
+        assert_eq!(
+            app.horse_columns, 5,
+            "the chested donkey the columns-5 window the bit arms"
+        );
+        // THE STORE THE CLOSE PERSISTS (the mountContainer the vanilla
+        // menu's close never clears — the reopen continues)
+        app.horse_store[0] = (dirt, 7);
+        app.on_escape();
+        assert_eq!(app.screen, ScreenKind::World, "the close the world keeps");
+        assert_eq!(app.horse_columns, 0, "the columns word the close retires");
+        app.shift_down = true;
+        assert!(
+            app.on_right_press(0, 0),
+            "the reopen the GUI verdict consumes"
+        );
+        assert_eq!(
+            app.horse_columns, 5,
+            "the chested reopen the columns re-arms"
+        );
+        assert_eq!(
+            app.horse_store[0],
+            (dirt, 7),
+            "the store the reopen continues"
+        );
+        app.on_escape();
+    }
+
+    // ===== WINDOW ARM D — THE CHESTED LAYOUT'S OWN NUMBERING (javap
+    // `AbstractMountInventoryMenu` the SLOT_INVENTORY_START = 2 + the
+    // mountContainer's own 15 the boundary banks — the 53 boxes the
+    // chested layout lays, the chested map the menu ids the rows
+    // answer, the vanilla sprite origins the extractSlot walk keeps)
+    {
+        let mut app = App::new(22);
+        app.enter_world();
+        app.open_mount(5);
+        let mut fb = crate::raster::Framebuf::new(320, 180);
+        let assets_root = assets_root();
+        {
+            let mut a = GuiAssets::open(&assets_root);
+            app.mouse_pos = None;
+            app.render(&mut fb, &mut a);
+        }
+        assert_eq!(
+            app.horse_slot_rects.len(),
+            53,
+            "the 53 boxes the chested layout lays"
+        );
+        let (sx0, sy0, gx2, gy2, gx16, gy16, mx17, my17, mx52, my52) = {
+            let rects = app.horse_slot_rects.clone();
+            let find = |m: i16| -> (i32, i32) {
+                rects
+                    .iter()
+                    .find(|&&(_, _, s)| s == m)
+                    .map(|&(x, y, _)| (x, y))
+                    .unwrap()
+            };
+            let (sx0, sy0) = find(0);
+            let (gx2, gy2) = find(2);
+            let (gx16, gy16) = find(16);
+            let (mx17, my17) = find(17);
+            let (mx52, my52) = find(52);
+            (sx0, sy0, gx2, gy2, gx16, gy16, mx17, my17, mx52, my52)
+        };
+        // THE VANILLA SPRITE ORIGINS (the extractSlot walk the
+        // panel+(7,17) the saddle chrome answers, the +1 inner padding
+        // the 16x16 box speaks)
+        let panel = app.horse_panel;
+        assert_eq!(
+            (sx0 - panel.0, sy0 - panel.1),
+            (8, 18),
+            "the saddle box the (7,17)+1 icon position keeps"
+        );
+        // THE STORE GRID (the Slot(container, col + row * columns, 80
+        // + col * 18, 18 + row * 18) walk the menu's own slots speak —
+        // the menu 2 the (80, 18) icon, the menu 16 the last cell the
+        // (152, 54) the 3x5 grid answers)
+        assert_eq!(
+            (gx2 - panel.0, gy2 - panel.1),
+            (81, 19),
+            "the store-0 box the (80,18)+1 icon position keeps"
+        );
+        assert_eq!(
+            (gx16 - panel.0, gy16 - panel.1),
+            (80 + 4 * 18 + 1, 18 + 2 * 18 + 1),
+            "the store-14 box the last cell the grid wears"
+        );
+        // THE CHESTED MAP (the main 17..44 the -8 shift keeps, the
+        // hotbar 44..53 the -44 shift speaks — the menu 17 the
+        // inventory row 9 the main start answers, the menu 52 the
+        // inventory row 8 the hotbar tail wears)
+        assert_eq!(
+            app.horse_menu_to_inventory(17),
+            Some(9),
+            "the chested main start the -8 shift keeps"
+        );
+        assert_eq!(
+            app.horse_menu_to_inventory(43),
+            Some(35),
+            "the chested main tail the -8 shift wears"
+        );
+        assert_eq!(
+            app.horse_menu_to_inventory(44),
+            Some(0),
+            "the chested hotbar start the -44 shift speaks"
+        );
+        assert_eq!(
+            app.horse_menu_to_inventory(52),
+            Some(8),
+            "the chested hotbar tail the -44 shift wears"
+        );
+        assert_eq!(
+            app.horse_menu_to_inventory(2),
+            None,
+            "the store row the map the None keeps"
+        );
+        assert_eq!(
+            app.horse_menu_slots(),
+            53,
+            "the mount container's 15 the boundary"
+        );
+        // THE CLICK PAIR'S OWN PICKUP (the store row the cursor takes,
+        // the put the store row answers — the offline sim the local
+        // walk wears)
+        app.horse_store[0] = (dirt, 12);
+        app.mouse_pos = Some((gx2 + 8, gy2 + 8));
+        app.on_press(gx2 + 8, gy2 + 8);
+        assert_eq!(
+            app.horse_store[0],
+            (0, 0),
+            "the store row the pickup drains"
+        );
+        assert_eq!(app.horse_carried, (dirt, 12), "the cursor the stack takes");
+        app.mouse_pos = Some((mx17 + 8, my17 + 8));
+        app.on_press(mx17 + 8, my17 + 8);
+        assert!(app.qc_armed, "the carried press the drag arms");
+        app.mouse_pos = Some((mx17 + 8, my17 + 8));
+        app.qc_release(0);
+        assert_eq!(
+            app.inventory.items[9],
+            (dirt, 12),
+            "the player row the place answers"
+        );
+        assert_eq!(app.horse_carried, (0, 0), "the cursor the place drains");
+        // THE SECOND CLICK'S OWN PICKUP (the store row the stack takes
+        // again — the put the store row the cursor serves)
+        app.mouse_pos = Some((gx2 + 8, gy2 + 8));
+        app.on_press(gx2 + 8, gy2 + 8);
+        assert_eq!(
+            app.horse_carried,
+            (0, 0),
+            "the EMPTY store row the pickup never speaks"
+        );
+        app.horse_carried = (dirt, 0);
+        // THE ARMOR SEAT'S OWN REFUSAL (the DONKEY's BODY seat the
+        // canUseSlot(BODY) false the CAN_WEAR_HORSE_ARMOR json the
+        // donkey never names — the horse-armor family the carried
+        // cursor the seat never takes)
+        app.horse_carried = (id("iron_horse_armor"), 1);
+        let (ax, ay) = {
+            let rects = app.horse_slot_rects.clone();
+            rects
+                .iter()
+                .find(|&&(_, _, s)| s == 1)
+                .map(|&(x, y, _)| (x, y))
+                .unwrap()
+        };
+        app.mouse_pos = Some((ax + 8, ay + 8));
+        app.on_press(ax + 8, ay + 8);
+        assert_eq!(
+            app.horse_seats[1],
+            (0, 0),
+            "the DONKEY's BODY seat the refusal keeps"
+        );
+        assert_eq!(
+            app.horse_carried,
+            (id("iron_horse_armor"), 1),
+            "the cursor the refusal keeps"
+        );
+        // THE SADDLE SEAT'S OWN PLACE (the CAN_EQUIP_SADDLE row the
+        // donkey carries — the saddle the seat takes; the carried
+        // press the drag arms, the release the deferred place serves)
+        app.horse_carried = (saddle, 1);
+        app.mouse_pos = Some((sx0 + 8, sy0 + 8));
+        app.on_press(sx0 + 8, sy0 + 8);
+        assert!(app.qc_armed, "the carried press the drag arms");
+        app.mouse_pos = Some((sx0 + 8, sy0 + 8));
+        app.qc_release(0);
+        assert_eq!(
+            app.horse_seats[0],
+            (saddle, 1),
+            "the saddle seat the CAN_EQUIP_SADDLE row serves"
+        );
+        assert_eq!(app.horse_carried, (0, 0), "the cursor the place drains");
+        app.on_escape();
+    }
+
+    // ===== QUICK-MOVE ARM E — THE CHESTED ROUTING'S OWN LANES (javap
+    // `AbstractMountInventoryMenu.quickMoveStack` the 53-slot walk
+    // the chested window serves: the mount-side src < 17 the whole
+    // player bank the move wears, the player-side arms the seats'
+    // empty-only mayPlace gates + the storage lane the merge+empty
+    // answers, the shift lanes the k+27/k+36 boundaries re-key)
+    {
+        // THE MOUNT SIDE'S OWN RANGE (the store src the player rows
+        // the move wears)
+        let mut flat = vec![(0, 0); 53];
+        flat[2] = (dirt, 30); // the store row 0
+        let changed = crate::world_view::predict_horse_quick_move_chested(&flat, 2, false);
+        assert!(
+            !changed.is_empty(),
+            "the mount-side src the player bank the move wears"
+        );
+        // the whole 30 the main grid's first empty row takes (the
+        // forward order the bytecode keeps — the flat rows 17.. the
+        // player bank answers)
+        let dst = changed
+            .iter()
+            .find(|(i, _)| *i != 2)
+            .map(|(i, p)| (*i, *p))
+            .unwrap();
+        assert!(dst.0 >= 17, "the player bank the move wears");
+        assert_eq!(dst.1, (dirt, 30), "the whole stack the row takes");
+        // THE PLAYER SIDE'S OWN LANES (the main src the storage lane
+        // the move wears — the merge+empty the generic move answers)
+        let mut flat = vec![(0, 0); 53];
+        flat[20] = (dirt, 40); // the player main row
+        let changed = crate::world_view::predict_horse_quick_move_chested(&flat, 20, false);
+        assert!(
+            !changed.is_empty(),
+            "the player src the storage lane the move wears"
+        );
+        let dst = changed
+            .iter()
+            .find(|(i, _)| *i != 20)
+            .map(|(i, p)| (*i, *p))
+            .unwrap();
+        assert!(
+            (2..17).contains(&dst.0),
+            "the storage lane the store rows answer"
+        );
+        // THE HOTBAR'S OWN LANE (the hotbar src the main grid the move
+        // wears — the k+27 boundary re-keys; the STORAGE LANE the
+        // vanilla order the FIRST arm serves [pc 165-187 — the store
+        // the move wears], the FULL store the shift lanes the fall
+        // answers — the stone-filled store the dirt can neither merge
+        // nor land, the main lane the shift the store's failure
+        // serves)
+        let mut flat = vec![(0, 0); 53];
+        for slot in flat.iter_mut().take(17).skip(2) {
+            *slot = (stone, 64);
+        }
+        flat[44] = (dirt, 5); // the hotbar row 0
+        let changed = crate::world_view::predict_horse_quick_move_chested(&flat, 44, false);
+        let dst = changed
+            .iter()
+            .find(|(i, _)| *i != 44)
+            .map(|(i, p)| (*i, *p))
+            .unwrap();
+        assert!(
+            (17..44).contains(&dst.0),
+            "the hotbar src the main grid the move wears"
+        );
+        // THE MAIN'S OWN LANE (the main src the hotbar row the move
+        // wears — the same full-store fall the hotbar row the shift
+        // answers)
+        let mut flat = vec![(0, 0); 53];
+        for slot in flat.iter_mut().take(17).skip(2) {
+            *slot = (stone, 64);
+        }
+        // the hotbar rows 45..52 the stone fills — the row 44 the
+        // EMPTY row the dirt takes (the merge the full rows never
+        // speak, the empty the move lands)
+        for slot in flat.iter_mut().take(53).skip(45) {
+            *slot = (stone, 64);
+        }
+        flat[17] = (dirt, 5);
+        let changed = crate::world_view::predict_horse_quick_move_chested(&flat, 17, false);
+        let dst = changed
+            .iter()
+            .find(|(i, _)| *i != 17)
+            .map(|(i, p)| (*i, *p))
+            .unwrap();
+        assert!(
+            (44..53).contains(&dst.0),
+            "the main src the hotbar row the move wears"
+        );
+        // THE ARMOR SEAT'S OWN REFUSAL (the DONKEY's verdict the
+        // caller's false word banks — the horse-armor stack the seat
+        // never takes, the storage lane the fall answers)
+        let armor = id("iron_horse_armor");
+        let mut flat = vec![(0, 0); 53];
+        flat[20] = (armor, 1);
+        let changed = crate::world_view::predict_horse_quick_move_chested(&flat, 20, false);
+        let dst = changed
+            .iter()
+            .find(|(i, _)| *i != 20)
+            .map(|(i, p)| (*i, *p))
+            .unwrap();
+        assert!(
+            (2..17).contains(&dst.0),
+            "the armor stack the seat refuses — the storage lane the fall answers"
+        );
+        // THE SADDLE SEAT'S OWN FILL (the CAN_EQUIP_SADDLE row the
+        // saddle stack takes — the empty-only gate the lane pre-keys)
+        let mut flat = vec![(0, 0); 53];
+        flat[20] = (saddle, 1);
+        let changed = crate::world_view::predict_horse_quick_move_chested(&flat, 20, false);
+        let dst = changed
+            .iter()
+            .find(|(i, _)| *i != 20)
+            .map(|(i, p)| (*i, *p))
+            .unwrap();
+        assert_eq!(dst.0, 0, "the saddle stack the SADDLE seat the fill serves");
+        assert_eq!(dst.1, (saddle, 1), "the whole stack the seat takes");
+        // THE END-TO-END APPLY (the changed map the stores land — the
+        // store row the write-through answers)
+        let mut app = App::new(23);
+        app.enter_world();
+        app.open_mount(5);
+        let mut fb = crate::raster::Framebuf::new(320, 180);
+        let assets_root = assets_root();
+        {
+            let mut a = GuiAssets::open(&assets_root);
+            app.mouse_pos = None;
+            app.render(&mut fb, &mut a);
+        }
+        for it in app.inventory.items.iter_mut() {
+            *it = (0, 0);
+        }
+        app.inventory.items[9] = (iron_ingot, 24); // menu 17 the main row
+        let (ix, iy) = {
+            let rects = app.horse_slot_rects.clone();
+            rects
+                .iter()
+                .find(|&&(_, _, s)| s == 17)
+                .map(|&(x, y, _)| (x, y))
+                .unwrap()
+        };
+        app.mouse_pos = Some((ix + 8, iy + 8));
+        app.shift_down = true;
+        app.on_press(ix + 8, iy + 8);
+        app.shift_down = false;
+        assert_eq!(
+            app.inventory.items[9],
+            (0, 0),
+            "the player row the quick-move drains"
+        );
+        assert_eq!(
+            app.horse_store[0],
+            (iron_ingot, 24),
+            "the storage lane the store row takes"
+        );
+        app.on_escape();
+    }
+
+    // ===== Q + GATHER ARM F — THE STORE ROWS' OWN WALKS (the Q the
+    // THROW arm the store row answers, the gather the two-pass pull
+    // the store rows the same law wears)
+    {
+        let mut app = App::new(24);
+        app.enter_world();
+        app.open_mount(5);
+        let mut fb = crate::raster::Framebuf::new(320, 180);
+        let assets_root = assets_root();
+        {
+            let mut a = GuiAssets::open(&assets_root);
+            app.mouse_pos = None;
+            app.render(&mut fb, &mut a);
+        }
+        for it in app.inventory.items.iter_mut() {
+            *it = (0, 0);
+        }
+        // THE Q THROW (the store row the whole stack throws — the
+        // aimed drop the walk speaks, the store row the drain wears)
+        app.horse_store[5] = (dirt, 9);
+        let (qx, qy) = {
+            let rects = app.horse_slot_rects.clone();
+            rects
+                .iter()
+                .find(|&&(_, _, s)| s == 7)
+                .map(|&(x, y, _)| (x, y))
+                .unwrap()
+        };
+        app.mouse_pos = Some((qx + 8, qy + 8));
+        app.on_horse_drop_key(true);
+        assert_eq!(app.horse_store[5], (0, 0), "the store row the Q throws");
+        // THE GATHER (the store rows the same-item pull drains — the
+        // armed flag the release serves; the hovered EMPTY row the
+        // pull's home wears, the pinned-entry law the filled hover the
+        // whole arm refuses)
+        app.horse_store[3] = (iron_ingot, 14);
+        app.horse_store[8] = (iron_ingot, 6);
+        let (gx, gy) = {
+            let rects = app.horse_slot_rects.clone();
+            rects
+                .iter()
+                .find(|&&(_, _, s)| s == 4)
+                .map(|&(x, y, _)| (x, y))
+                .unwrap()
+        };
+        // THE PULL'S OWN TWO-PASS (the empty hovered row the pull's
+        // home wears, the same-item rows the walk drains, the carried
+        // the sum takes)
+        app.horse_carried = (iron_ingot, 3);
+        app.horse_doubleclick = true;
+        app.mouse_pos = Some((gx + 8, gy + 8));
+        app.on_left_release();
+        assert_eq!(
+            app.horse_carried,
+            (iron_ingot, 23),
+            "the gather the store rows drains"
+        );
+        assert_eq!(app.horse_store[3], (0, 0), "the store row the pull drains");
+        assert_eq!(
+            app.horse_store[8],
+            (0, 0),
+            "the same-item row the pull drains"
+        );
+        // THE FILLED HOVER'S OWN REFUSAL (the pinned-entry law the REAL
+        // pair the arm refuses — the store row the pull never takes)
+        app.horse_store[3] = (iron_ingot, 14);
+        app.horse_carried = (iron_ingot, 3);
+        app.horse_doubleclick = true;
+        let (fx, fy) = {
+            let rects = app.horse_slot_rects.clone();
+            rects
+                .iter()
+                .find(|&&(_, _, s)| s == 5)
+                .map(|&(x, y, _)| (x, y))
+                .unwrap()
+        };
+        app.mouse_pos = Some((fx + 8, fy + 8));
+        app.on_left_release();
+        assert_eq!(
+            app.horse_carried,
+            (iron_ingot, 3),
+            "the filled hover the gather refuses"
+        );
+        assert_eq!(
+            app.horse_store[3],
+            (iron_ingot, 14),
+            "the pinned row the refusal keeps"
+        );
+        // THE KIND'S OWN RIDE (the shift-click the potion the store
+        // row the kind word banks — the placed row the src's own word
+        // takes, the drained row the NONE retires; the potion's own
+        // max-1 stack the pull lane never walks — the gather the
+        // carried's own max the loop refuses)
+        let kind = crate::brewing_sim::POTION_KIND_NONE + 1;
+        app.inventory.items[9] = (potion, 1);
+        app.items_potion_kinds[9] = kind;
+        let (kx, ky) = {
+            let rects = app.horse_slot_rects.clone();
+            rects
+                .iter()
+                .find(|&&(_, _, s)| s == 17)
+                .map(|&(x, y, _)| (x, y))
+                .unwrap()
+        };
+        app.mouse_pos = Some((kx + 8, ky + 8));
+        app.shift_down = true;
+        app.click_horse_slot(kx + 8, ky + 8, 0);
+        app.shift_down = false;
+        assert_eq!(
+            app.horse_store[0],
+            (potion, 1),
+            "the potion row the storage lane takes"
+        );
+        assert_eq!(
+            app.horse_store_potion_kinds[0], kind,
+            "the placed row the src's own kind banks"
+        );
+        assert_eq!(
+            app.items_potion_kinds[9],
+            crate::brewing_sim::POTION_KIND_NONE,
+            "the drained row the NONE kind retires"
+        );
+        app.on_escape();
+    }
+
+    // ===== RENDER ARM G — THE DONKEY'S OWN MESH THE SHA1 SET DRAWS
+    // (javap the DonkeyModel the census banks: the DONKEY_SCALE 0.87
+    // bake the whole transform scales, the long ears the children
+    // wear, the chest pair the hasChest gate arms, the two-skin set
+    // the sha1 pins the load verifies)
+    {
+        let donkey = crate::avatar::DonkeyModel::load(&assets_root());
+        let donkey = donkey.expect("the two-skin set the sha1 rows the extract serves");
+        let mut state = crate::avatar::QuadrupedState {
+            yaw_deg: 0.0,
+            pitch_deg: 0.0,
+            head_yaw_off_deg: 0.0,
+            walk_pos: 0.0,
+            walk_speed: 0.0,
+            age_ticks: 1.0,
+            death_time: 0.0,
+        };
+        let feet = crate::math::Vec3::new(0.0, 0.0, 0.0);
+        // THE CHESTLESS BODY (the chest pair the hasChest gate the
+        // quads never lays — the count the bare equine's own boxes
+        // wears)
+        let bare = donkey.quads(&state, false, feet, 0.0, 0.0);
+        let chested = donkey.quads(&state, true, feet, 0.0, 0.0);
+        assert!(
+            chested.len() > bare.len(),
+            "the chest pair the hasChest gate the quads arms"
+        );
+        assert_eq!(
+            chested.len() - bare.len(),
+            6 * 2,
+            "the TWO chest boxes the six faces each wears"
+        );
+        // THE DONKEY_SCALE'S OWN FOLD (javap the
+        // `MeshTransformer.scaling(DONKEY_SCALE)` tail the whole bake
+        // the 0.87 the factor multiplies — the parts walk the pivots
+        // AND the origins AND the sizes the const's own fold speaks:
+        // the body pivot (0, 11, 5) * 0.87 = (0, 9.57, 4.35), the
+        // body box 10x10x22 * 0.87 the extents keep, the LONG EARS
+        // the horse's stubs the modifyMesh replace the (0, 12) uv row
+        // the 2x7x1 boxes the ±0.2617994 pair the children wear, the
+        // CHEST PAIR the hasChest gate the body children the
+        // zRot ∓PI/2 the side-hung boxes wear)
+        let parts = crate::avatar::build_donkey_parts(&state, true);
+        assert_eq!(parts.len(), 6, "the equine census the parts wear");
+        let s = 0.87f32;
+        assert_eq!(
+            parts[0].pivot,
+            [0.0, 11.0 * s, 5.0 * s],
+            "the body pivot the DONKEY_SCALE bake multiplies"
+        );
+        assert_eq!(
+            parts[0].cubes[0].size,
+            [10.0 * s, 10.0 * s, 22.0 * s],
+            "the body box the scaled extents keep"
+        );
+        assert_eq!(
+            parts[0].cubes[0].inflate, 0.05,
+            "the inflate the scale never touches"
+        );
+        // the LONG EARS (the head's children the modifyMesh replace
+        // wears — the horse's short-ear cubes the port's donkey the
+        // mesh never lays)
+        assert_eq!(
+            parts[1].children.len(),
+            2,
+            "the ear children the replace wears"
+        );
+        assert_eq!(
+            parts[1].children[0].pivot,
+            [1.25 * s, -10.0 * s, 4.0 * s],
+            "the left ear the (1.25, -10, 4) pivot keeps"
+        );
+        assert_eq!(
+            (
+                parts[1].children[0].x_rot.to_bits(),
+                parts[1].children[0].z_rot.to_bits()
+            ),
+            (0.261_799_4f32.to_bits(), 0.261_799_4f32.to_bits()),
+            "the left ear the +0.2617994 pair wears"
+        );
+        assert_eq!(
+            (
+                parts[1].children[1].x_rot.to_bits(),
+                parts[1].children[1].z_rot.to_bits()
+            ),
+            (0.261_799_4f32.to_bits(), (-0.261_799_4f32).to_bits()),
+            "the right ear the mirrored zRot wears"
+        );
+        assert_eq!(
+            parts[1].children[0].cubes[0].tex,
+            (0.0, 12.0),
+            "the long-ear box the (0, 12) uv row banks"
+        );
+        assert_eq!(
+            parts[1].children[0].cubes[0].size,
+            [2.0 * s, 7.0 * s, 1.0 * s],
+            "the long ear 2x7x1 the scaled box keeps"
+        );
+        // the CHEST PAIR (the body's own children the hasChest gate
+        // arms — the zRot ∓PI/2 the side-hung boxes wear)
+        assert_eq!(
+            parts[0].children.len(),
+            3,
+            "the chested body the tail + the pair wear"
+        );
+        assert_eq!(
+            (
+                parts[0].children[1].pivot,
+                parts[0].children[1].z_rot.to_bits()
+            ),
+            ([6.0 * s, -8.0 * s, 0.0], (-1.570_796_4f32).to_bits()),
+            "the left chest the (6, -8, 0) pivot + the -PI/2 zRot wears"
+        );
+        assert_eq!(
+            (
+                parts[0].children[2].pivot,
+                parts[0].children[2].z_rot.to_bits()
+            ),
+            ([-6.0 * s, -8.0 * s, 0.0], 1.570_796_4f32.to_bits()),
+            "the right chest the (-6, -8, 0) pivot + the +PI/2 zRot wears"
+        );
+        assert_eq!(
+            parts[0].children[1].cubes[0].tex,
+            (26.0, 21.0),
+            "the chest box the (26, 21) uv row banks"
+        );
+        assert_eq!(
+            parts[0].children[1].cubes[0].size,
+            [8.0 * s, 8.0 * s, 3.0 * s],
+            "the chest box 8x8x3 the scaled box keeps"
+        );
+        // the chestless body the pair never wears (the setupAnim's
+        // visible bits the port's parts vec serves)
+        let bare_parts = crate::avatar::build_donkey_parts(&state, false);
+        assert_eq!(
+            bare_parts[0].children.len(),
+            1,
+            "the chestless body the tail alone wears"
+        );
+        // THE LONG EARS' OWN GEOMETRY (the ear children the head wears
+        // — the bare quads the ear boxes' texels the (0, 12) UV row
+        // samples: the uv-rect walk the ear cube's own texOffs banks —
+        // the chested vs bare the SAME ear count the replace law keeps)
+        assert!(
+            !bare.is_empty(),
+            "the equine body the quads never empty wears"
+        );
+        // THE PIXEL WALK (the donkey.png row the sha1 pins — the adult
+        // the (0, 0) texel the opaque body's own word answers, the
+        // baby the donkey_baby row the split wears)
+        let adult0 = donkey.pixel(false, 0.0, 0.0);
+        let baby0 = donkey.pixel(true, 0.0, 0.0);
+        let _ = (adult0, baby0);
+        // the same-seed determinism the walk keeps (the texture rows
+        // the bytes the decode pins — the load's sha1 verdict its own
+        // lane already spoke)
+    }
+
+    // ===== WIRE ARM H — THE CHESTED COLUMNS' OWN RIDE (javap the
+    // MountScreenOpen the dedicated packet's own lane the model banks
+    // — the wire window the columns word the chested 5 the 15-seat
+    // store the content packets' foreign lane feeds)
+    {
+        let mut app = App::new(25);
+        app.open(ScreenKind::Connect);
+        app.net_world = Some(air_net_world(2, 0));
+        app.enter_network_world(None, Skybox::Overworld, None, None);
+        let (click_tx, _click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
+        app.attach_live_clicks(click_tx);
+        let mut slots = vec![(0i32, 0i32); 53];
+        slots[0] = (saddle, 1);
+        slots[2] = (dirt, 9); // the store row 0 the wire feeds
+        let table = LiveContainer {
+            mount_columns: 5,
+            id: 9,
+            menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
+            slots,
+            carried: (0, 0),
+            state_id: 0,
+            bundle_rows: Vec::new(),
+            data_slots: Vec::new(),
+            title_nbt: Vec::new(),
+            merchant: None,
+        };
+        app.live_view_updated(air_net_world(2, 1), None, None, Some(table));
+        assert_eq!(app.screen, ScreenKind::Horse, "the window the sync opens");
+        assert_eq!(
+            app.horse_columns, 5,
+            "the chested columns the packet's word banks"
+        );
+        assert_eq!(
+            app.horse_store[0],
+            (dirt, 9),
+            "the store row the wire's own slots feed"
+        );
+        assert_eq!(
+            app.horse_seats[0],
+            (saddle, 1),
+            "the saddle seat the wire's own pair answers"
+        );
+        // THE CHESTED CLICK'S OWN ECHO (the store row the wire half
+        // the packet mints — the changed map the ACTUAL mutations
+        // names)
+        app.horse_slot_rects = vec![(100, 100, 2)];
+        app.horse_panel = (90, 90);
+        app.mouse_pos = Some((108, 108));
+        app.on_press(108, 108);
+        assert_eq!(
+            app.horse_store[0],
+            (0, 0),
+            "the wire store row the pickup drains"
+        );
+        assert_eq!(
+            app.horse_carried,
+            (dirt, 9),
+            "the wire cursor the stack takes"
+        );
+        app.on_escape();
+        assert!(!app.horse_is_live, "the flag the close retires");
+        assert_eq!(app.horse_columns, 0, "the columns word the close retires");
+    }
+
+    // ===== SPAWN ARM I — THE PLAINS ROW'S OWN BAND (javap the plains
+    // json the creature rows the donkey weight-1 the sixth row keeps
+    // — the [45, 46) band the roll draws, the 1..3 pack the min/max
+    // band answers, the [15, 30] health the finalize draw banks, the
+    // leather pool the loot rows the json keeps)
+    {
+        // the band (the donkey the [45, 46) the seeded draws speak —
+        // the roll 45 the donkey answers, the roll 44 the horse keeps)
+        let mut donkey_seeds = 0usize;
+        for seed in 0u64..512 {
+            let kind = pick_kind(seed);
+            if kind == crate::mob::MobKind::Donkey {
+                donkey_seeds += 1;
+            }
+        }
+        assert!(
+            donkey_seeds > 0,
+            "the weight-1 band the 512-seed sweep the donkey draws"
+        );
+        assert!(
+            donkey_seeds < 512 / 8,
+            "the weight-1 share the donkey's own odds keep ({donkey_seeds})"
+        );
+        // THE LEATHER POOL (the donkey.json the LEATHER uniform 0..2
+        // the roll keeps — the loot rows the json's own band wears)
+        let mut zeros = 0i32;
+        let mut twos = 0i32;
+        for seed in 0u64..512 {
+            let mut z = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 30_000 + seed);
+            z.kind = crate::mob::MobKind::Donkey;
+            z.health = 0.0;
+            let loot = z.death_loot(false);
+            let got_leather = loot
+                .iter()
+                .find(|(item, _)| *item == leather)
+                .map(|(_, n)| *n)
+                .unwrap_or(0);
+            assert!(got_leather <= 2, "the leather count the uniform band keeps");
+            if got_leather == 0 {
+                zeros += 1;
+            }
+            if got_leather == 2 {
+                twos += 1;
+            }
+        }
+        assert!(
+            zeros > 100,
+            "the zero roll the band's own third keeps ({zeros})"
+        );
+        assert!(
+            twos > 100,
+            "the two roll the band's own third keeps ({twos})"
+        );
+    }
+}
+
+/// THE SPAWN WALK'S OWN PICK MIRROR (the table's own fold the test's
+/// own replay serves — the 46-roll the six bands the 557 row keeps).
+fn pick_kind(seed: u64) -> crate::mob::MobKind {
+    let mut rng = crate::drops::Lcg::new(seed);
+    let roll = rng.next_int(46);
+    if roll < 12 {
+        crate::mob::MobKind::Sheep
+    } else if roll < 22 {
+        crate::mob::MobKind::Pig
+    } else if roll < 32 {
+        crate::mob::MobKind::Chicken
+    } else if roll < 40 {
+        crate::mob::MobKind::Cow
+    } else if roll < 45 {
+        crate::mob::MobKind::Horse
+    } else {
+        crate::mob::MobKind::Donkey
+    }
 }

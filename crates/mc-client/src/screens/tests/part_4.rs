@@ -7151,6 +7151,7 @@ fn the_live_dispenser_window_wears_the_wires_title() {
     // decode answers — the Dropper row the live canvas wears
     // (the offline kind-0 default the honest gap's old law kept)
     let dropper = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots: vec![(0i32, 0i32); 45],
@@ -7253,6 +7254,7 @@ fn the_live_chest_furnace_and_table_windows_wear_the_wires_title() {
     // anvil rename the live canvas wears (the container.chest
     // default the None banks)
     let chest = LiveContainer {
+        mount_columns: 0,
         id: 3,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0i32, 0i32); 63],
@@ -7291,6 +7293,7 @@ fn the_live_chest_furnace_and_table_windows_wear_the_wires_title() {
     // the FURNACE window (the menu type 14 the same lane routes):
     // the translatable the lang row answers
     let furnace = LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: vec![(0i32, 0i32); 39],
@@ -7326,6 +7329,7 @@ fn the_live_chest_furnace_and_table_windows_wear_the_wires_title() {
     // the TABLE window (the crafting menu the 46-slot store
     // speaks): the translatable the Crafting row answers
     let table = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: vec![(0i32, 0i32); 46],
@@ -7425,6 +7429,7 @@ fn the_live_chest_furnace_and_table_windows_wear_the_wires_title() {
 
     // and the lane re-arms: the next window's own name rides in
     let rearm = LiveContainer {
+        mount_columns: 0,
         id: 3,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0i32, 0i32); 63],
@@ -7467,6 +7472,7 @@ fn the_player_s_own_close_kills_the_live_windows_title() {
     // the close walk speaks) kills the title with the window —
     // the offline stand-in's canvas the default row banks
     let chest = LiveContainer {
+        mount_columns: 0,
         id: 2,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0i32, 0i32); 63],
@@ -7499,6 +7505,7 @@ fn the_player_s_own_close_kills_the_live_windows_title() {
     // the FURNACE window the same law wears (the kind's own close
     // walk the chest's shape mirrors)
     let furnace = LiveContainer {
+        mount_columns: 0,
         id: 3,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: vec![(0i32, 0i32); 39],
@@ -7534,6 +7541,7 @@ fn the_player_s_own_close_kills_the_live_windows_title() {
     // the TABLE window the same law wears (the crafting menu's
     // own close the chest's shape mirrors)
     let table = LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: vec![(0i32, 0i32); 46],
@@ -7590,6 +7598,7 @@ fn the_live_container_drives_the_chest_screen() {
     // screen SHOWS over the world, the slots ride the menu's own
     // numbering into the grid and the mirror
     let chest = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: {
@@ -7640,6 +7649,7 @@ fn the_live_container_drives_the_chest_screen() {
     // a NON-chest menu is the honest drop: the store keeps it, the
     // screen machinery does not move (its screen is its own round)
     let hopper = LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: 15,
         slots: vec![],
@@ -7719,6 +7729,7 @@ fn the_wire_dispenser_menu_drives_the_3x3_canvas() {
     // the screen SHOWS over the world, the slots ride the menu's
     // own numbering into the nine and the mirror
     let disp = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots: {
@@ -7778,6 +7789,7 @@ fn the_wire_dispenser_menu_drives_the_3x3_canvas() {
     // a NON-3x3 menu is the honest drop: the store keeps it, the
     // screen machinery does not move
     let hopper = LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: 15,
         slots: vec![],
@@ -7874,6 +7886,7 @@ fn the_wire_dispenser_clicks_speak_the_window() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let disp = LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots: {
@@ -7985,6 +7998,7 @@ fn the_dispenser_right_press_the_split_and_the_one_each_wear() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let disp = LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: crate::world_model::MENU_TYPE_GENERIC_3X3,
         slots: {
@@ -8124,6 +8138,7 @@ fn the_wire_crafting_menu_drives_the_table_screen() {
     // PROJECTION arrives): the screen SHOWS over the world, the
     // slots ride the CraftingMenu's own numbering into the belief
     let table = LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -8191,6 +8206,7 @@ fn the_wire_crafting_menu_drives_the_table_screen() {
     // a NON-wired menu is the honest drop: the store keeps it, the
     // screen machinery does not move
     let hopper = LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: 15,
         slots: vec![],
@@ -8279,6 +8295,7 @@ fn the_wire_furnace_opens_the_progress_words_bank() {
     // store's PROJECTION arrives): the screen SHOWS over the
     // world, the menu's own numbering rides the belief
     let furnace = LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: {
@@ -8351,6 +8368,7 @@ fn the_wire_furnace_opens_the_progress_words_bank() {
     // a NON-wired menu is the honest drop: the store keeps it, the
     // screen machinery does not move
     let hopper = LiveContainer {
+        mount_columns: 0,
         id: 6,
         menu_type_id: 15,
         slots: vec![],
@@ -8420,6 +8438,7 @@ fn the_wire_furnace_the_shift_click_the_deltas_wear() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<crate::world_view::ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let furnace = LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: {
@@ -8517,6 +8536,7 @@ fn the_wire_furnace_drop_key_the_fuel_the_result_and_the_hud_wear() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let furnace = LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: {
@@ -8618,6 +8638,7 @@ fn the_wire_furnace_drop_key_the_gates_and_the_silences_wear() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let furnace = LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: {
@@ -8773,6 +8794,7 @@ fn the_furnace_swap_key_the_table_the_hud_wear() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let furnace = LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: {
@@ -8868,6 +8890,7 @@ fn the_furnace_swap_key_the_split_law_and_the_seat_verdicts_wear() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let furnace = LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: {
@@ -9000,6 +9023,7 @@ fn the_furnace_swap_key_the_gates_and_the_always_packet_wear() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let furnace = LiveContainer {
+        mount_columns: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: {
@@ -9116,6 +9140,7 @@ fn the_wire_table_clicks_speak_the_window() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let table = LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -9253,6 +9278,7 @@ fn the_slot_click_rides_the_send_lane() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: {
@@ -9384,6 +9410,7 @@ fn escape_echoes_the_close_packet() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 2,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(926, 1)],
@@ -9431,6 +9458,7 @@ fn the_prediction_believes_and_the_correction_overrules() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: {
@@ -9501,6 +9529,7 @@ fn the_prediction_believes_and_the_correction_overrules() {
     // THE CORRECTION: the server's authoritative projection replaces
     // the whole belief — slots, cursor, window identity alike
     let truth = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         data_slots: Vec::new(),
@@ -9562,6 +9591,7 @@ fn the_right_press_splits_and_places_one() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 4,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: {
@@ -9663,6 +9693,7 @@ fn the_shift_click_moves_the_whole_stack() {
     let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
     app.attach_live_clicks(click_tx);
     let chest = crate::world_view::LiveContainer {
+        mount_columns: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: {

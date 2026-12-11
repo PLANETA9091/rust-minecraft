@@ -2446,6 +2446,14 @@ pub struct OpenContainerState {
     /// verbatim (the resolution is the synced registry's act; the
     /// parse's doc table names vanilla's built-in order).
     pub menu_type_id: i32,
+    /// THE MOUNT WINDOW'S OWN COLUMNS WORD (javap 26.2
+    /// `MountScreenOpen.inventoryColumns` the dedicated packet's own
+    /// lane the arm banks — the plain horse the base class's
+    /// `iconst_0` answers, the chested donkey the `hasChest() ? 5 : 0`
+    /// law the 15-seat window the `getInventorySize(columns) =
+    /// columns * 3` menu speaks; the non-mount windows the 0 the
+    /// field never reads).
+    pub mount_columns: i32,
     /// The title's network-NBT bytes, retained verbatim (the
     /// text-render round owns the decode; the wire's bytes are the
     /// store's title).
@@ -4432,6 +4440,10 @@ impl WorldModel {
                 self.open_container = Some(OpenContainerState {
                     id: o.container_id,
                     menu_type_id: o.menu_type_id,
+                    // THE NON-MOUNT WINDOWS' OWN ZERO (the generic birth
+                    // the columns word never carries — the field the
+                    // mount lane alone reads)
+                    mount_columns: 0,
                     title_nbt: o.title_nbt,
                     slots: Vec::new(),
                     state_id: 0,
@@ -4470,6 +4482,11 @@ impl WorldModel {
                 self.open_container = Some(OpenContainerState {
                     id: m.container_id,
                     menu_type_id: MENU_TYPE_MOUNT,
+                    // THE COLUMNS WORD'S OWN BANK (the packet's
+                    // inventory_columns rides verbatim — the chested
+                    // donkey's 5 the 15-seat store the grid speaks, the
+                    // plain horse's 0 the equipment-pair screen banks)
+                    mount_columns: m.inventory_columns,
                     title_nbt: Vec::new(),
                     slots: Vec::new(),
                     state_id: 0,

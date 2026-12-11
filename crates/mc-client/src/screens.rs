@@ -2989,6 +2989,10 @@ fn mob_kind_entity_id(kind: crate::mob::MobKind) -> &'static str {
         // table the selector reads — the horse census the wire
         // name speaks)
         crate::mob::MobKind::Horse => "minecraft:horse",
+        // THE DONKEY'S OWN ID (the chested family's own row the same
+        // table the selector reads — the donkey census the wire name
+        // speaks)
+        crate::mob::MobKind::Donkey => "minecraft:donkey",
     }
 }
 
@@ -9083,6 +9087,12 @@ pub struct App {
     /// the horse never renders, the honest missing-asset law the
     /// other bodies keep)
     pub horse_model: Option<crate::avatar::HorseModel>,
+    /// THE DONKEY'S OWN BAKE (javap `DonkeyModel` the 26.2 bytecode
+    /// banks — the DONKEY_SCALE bake the whole transform scales: the
+    /// long ears the horse's stubs the addOrReplaceChild replace, the
+    /// chest pair the hasChest gate arms; `None` = the donkey never
+    /// renders, the honest missing-asset law the other models keep)
+    pub donkey_model: Option<crate::avatar::DonkeyModel>,
     /// THE HORSE MARKINGS LAYER'S OWN BAKE (javap `HorseMarkingLayer`
     /// the 26.2 bytecode banks — the same-model overlay pass the
     /// LOCATION_BY_MARKINGS map serves: the four kinds x the
@@ -9740,6 +9750,33 @@ pub struct App {
     /// re-wears; the fresh window's state 0 the content packets
     /// re-key)
     pub horse_live_window: Option<(i32, i32)>,
+    /// THE MOUNT WINDOW'S OWN COLUMNS WORD (javap 26.2
+    /// `MountScreenOpen.inventoryColumns` the dedicated packet's own
+    /// lane the wire world re-wears — the plain horse the base
+    /// class's `iconst_0` answers, the chested donkey the
+    /// `hasChest() ? 5 : 0` law the 15-seat window the
+    /// `getInventorySize(columns) = columns * 3` menu speaks): the
+    /// offline open the chested donkey's own bit arms, the wire open
+    /// the packet's word the model banks, the close the word retires.
+    /// The 0 the plain 38-slot window the numbering keeps, the 5 the
+    /// chested 53-slot grid the store rows lay.
+    pub horse_columns: i32,
+    /// THE DONKEY'S OWN CHEST STORE (javap
+    /// `AbstractMountInventoryMenu` the mountContainer the 15-slot
+    /// `getInventorySize(5)` birth the chested columns serve — the
+    /// menu 2..17 the store rows the numbering speaks: the 3 rows × 5
+    /// columns the grid lays, the chest_slots sprite the
+    /// panel+(79,17) the 90x54 chrome answers). The store the
+    /// donkey's OWN memory keeps (the close the store the vanilla
+    /// menu's container never clears — the reopen continues); the
+    /// wire window the store rows the content packets feed.
+    pub horse_store: [(i32, i32); 15],
+    /// THE DONKEY STORE'S OWN KIND ROW (the container family's own
+    /// parallel — the store rows the potions the kind word the tint
+    /// lanes read: the moved stack's own word the placed row banks,
+    /// the drained row the NONE retires, the wire feed the kindless
+    /// rows the NONE wall keeps).
+    pub horse_store_potion_kinds: [i32; 15],
     /// THE HORSE SCREEN'S OWN DOUBLE-CLICK FLAG (the same
     /// `AbstractContainerScreen.doubleclick` field the family's own
     /// copies bank — the press walk arms it, the gather the later
@@ -13846,6 +13883,7 @@ impl App {
             wandering_trader_model: None,
             llama_model: None,
             horse_model: None,
+            donkey_model: None,
             horse_markings_model: None,
             sheep_wool_model: None,
             sheep_wool_undercoat_model: None,
@@ -13975,6 +14013,9 @@ impl App {
             horse_seat_potion_kinds: [crate::brewing_sim::POTION_KIND_NONE; 2],
             horse_is_live: false,
             horse_live_window: None,
+            horse_columns: 0,
+            horse_store: [(0, 0); 15],
+            horse_store_potion_kinds: [crate::brewing_sim::POTION_KIND_NONE; 15],
             horse_doubleclick: false,
             horse_last_click_slot: None,
             horse_panel: (0, 0),
@@ -26751,11 +26792,30 @@ impl App {
     /// (the open's own carried), the OWNED VERDICT the open lane's
     /// own precondition banks (the `isTamed() && isOwnedBy(player)`
     /// gate the AbstractHorse mobInteract walk arms — the opened
-    /// screen the own horse the sim speaks).
+    /// screen the own horse the sim speaks). The plain horse the
+    /// columns-0 shape the grid never wears.
     pub fn open_horse(&mut self) {
+        self.open_mount(0);
+    }
+
+    /// THE MOUNT WINDOW'S OWN OPEN WITH COLUMNS (javap 26.2 the
+    /// dedicated walk the chested columns the grid lays — the plain
+    /// horse the base class's `iconst_0` the 38-slot numbering wears,
+    /// the chested donkey the `getInventoryColumns()` the
+    /// `hasChest() ? 5 : 0` law the 15-seat store the
+    /// `getInventorySize(columns) = columns * 3` menu speaks): the
+    /// columns word the window banks, the STORE the donkey's OWN
+    /// memory keeps (the reopen continues — the vanilla menu's close
+    /// the mountContainer never clears), the fresh session's gather
+    /// pair the reset retires. The WIRE open the packet's own word
+    /// rides (the caller's columns the model's own MountScreenOpen
+    /// walk banks) — the wire store the content packets' foreign
+    /// lane feeds (the birth rows the authoritative slots answer).
+    pub fn open_mount(&mut self, columns: i32) {
         self.enter_world();
         self.horse_owned = true;
         self.horse_carried = (0, 0);
+        self.horse_columns = columns;
         // THE FRESH SESSION'S OWN RESET (the stale gather pair the
         // open retires — the chest's own shape the fresh open the
         // whole state re-arms)
@@ -26788,6 +26848,11 @@ impl App {
             self.horse_is_live = false;
             self.horse_live_window = None;
         }
+        // THE COLUMNS WORD'S OWN RETIRE (the chested window's own
+        // word — the close the word retires, the fresh open the
+        // chested donkey's own bit re-arms: the plain horse the
+        // columns-0 shape the numbering keeps)
+        self.horse_columns = 0;
         if self.horse_carried.1 > 0 {
             let (id, count) = self.horse_carried;
             let mut rest = count;
@@ -26843,17 +26908,49 @@ impl App {
     }
 
     /// THE HORSE MENU'S OWN INVENTORY SEAT (the standard rows' own
-    /// map — the menu 2..28 the main grid answers [the store rows
-    /// 9..35 the +7 shift keeps], the 29..37 the hotbar row the -29
-    /// shift speaks; the seats 0/1 the None the horse's own store
-    /// wears).
-    fn horse_menu_to_inventory(menu: usize) -> Option<usize> {
-        if (2..29).contains(&menu) {
+    /// map — the PLAIN window the menu 2..28 the main grid answers
+    /// [the store rows 9..35 the +7 shift keeps], the 29..37 the
+    /// hotbar row the -29 shift speaks; the seats 0/1 the None the
+    /// horse's own store wears). THE CHESTED WINDOW the mount menu's
+    /// own numbering re-keys (javap `AbstractMountInventoryMenu` the
+    /// `SLOT_INVENTORY_START = 2` + the `mountContainer.getContainerSize
+    /// ()` boundary the quickMoveStack walk banks — the chested 15-slot
+    /// store the menu 2..17 the donkey's own rows answer, the player
+    /// rows 17..53 the standard bank wears [the main grid 17..44 the
+    /// -8 shift speaks, the hotbar 44..53 the -44 shift answers], the
+    /// chested seats 0/1 the same None the store rows answer).
+    fn horse_menu_to_inventory(&self, menu: usize) -> Option<usize> {
+        if self.horse_columns > 0 {
+            // THE CHESTED MAP (the mountContainer's own 15 the
+            // boundary banks: the store 2..17 the None the donkey's
+            // own rows answer, the main 17..44 the -8 shift keeps,
+            // the hotbar 44..53 the -44 shift speaks)
+            if (17..44).contains(&menu) {
+                Some(menu - 8)
+            } else if (44..53).contains(&menu) {
+                Some(menu - 44)
+            } else {
+                None
+            }
+        } else if (2..29).contains(&menu) {
             Some(menu + 7)
         } else if (29..38).contains(&menu) {
             Some(menu - 29)
         } else {
             None
+        }
+    }
+
+    /// THE CHESTED WINDOW'S OWN MENU BOUNDARY (javap
+    /// `AbstractMountInventoryMenu.quickMoveStack` pc 43-54 — the `k
+    /// = 2 + mountContainer.getContainerSize()` the mount-side lanes
+    /// the boundary speaks: the plain window the 38 the base bank
+    /// wears, the chested the 2 + 15 = 53 the store rows answer).
+    fn horse_menu_slots(&self) -> usize {
+        if self.horse_columns > 0 {
+            53
+        } else {
+            38
         }
     }
 
@@ -26871,6 +26968,13 @@ impl App {
     /// horse body the vanilla PiP never drew, the port the mesh-less
     /// honesty keeps).
     fn render_horse(&mut self, g: &mut Gui, a: &mut GuiAssets, w: i32, h: i32) {
+        // THE CHESTED WINDOW'S OWN DISPATCH (the donkey's 15-seat
+        // window the vanilla chested walk serves — the plain horse
+        // the columns-0 shape the base render keeps)
+        if self.horse_columns > 0 {
+            self.render_horse_chested(g, a, w, h);
+            return;
+        }
         g.fill(0, 0, w, h, [0.0, 0.0, 0.0, 0.35]);
         let panel = inventory_panel_origin(w, h);
         self.horse_panel = panel;
@@ -27024,10 +27128,16 @@ impl App {
             return; // the press landed between the slots — the null hover
         };
         let slot = slot as usize;
+        // THE CHESTED STORE'S OWN READ (the mount container's own 15
+        // the menu 2..17 the donkey's own rows answer — the stack the
+        // store's own cell reads, the plain window the inventory rows
+        // the mapped cell answers)
         let (id, count) = if slot < 2 {
             self.horse_seats[slot]
+        } else if self.horse_columns > 0 && (2..17).contains(&slot) {
+            self.horse_store[slot - 2]
         } else {
-            match Self::horse_menu_to_inventory(slot) {
+            match self.horse_menu_to_inventory(slot) {
                 Some(row) => self.inventory.items[row],
                 None => (0, 0),
             }
@@ -27041,13 +27151,20 @@ impl App {
         }
         let dropped = if whole_stack { count } else { 1 };
         // THE THROWN SEAT'S OWN WORD (the horse seats the kindless
-        // model the word never lends, the store rows the REAL
-        // inventory the kind bank answers — the same accessor law the
-        // furnace lane keeps)
+        // model the word never lends, the CHESTED STORE rows the
+        // donkey's own kind row the word reads, the store rows the
+        // REAL inventory the kind bank answers — the same accessor law
+        // the furnace lane keeps)
         let thrown_kind = if slot < 2 {
             crate::brewing_sim::POTION_KIND_NONE
+        } else if self.horse_columns > 0 && (2..17).contains(&slot) {
+            if crate::world::brewing_is_potion_kind(id) {
+                self.horse_store_potion_kinds[slot - 2]
+            } else {
+                crate::brewing_sim::POTION_KIND_NONE
+            }
         } else {
-            Self::horse_menu_to_inventory(slot)
+            self.horse_menu_to_inventory(slot)
                 .filter(|&row| crate::world::brewing_is_potion_kind(id))
                 .map(|row| self.items_potion_kinds[row])
                 .unwrap_or(crate::brewing_sim::POTION_KIND_NONE)
@@ -27064,7 +27181,14 @@ impl App {
             if new.1 <= 0 {
                 self.horse_seat_potion_kinds[slot] = crate::brewing_sim::POTION_KIND_NONE;
             }
-        } else if let Some(row) = Self::horse_menu_to_inventory(slot) {
+        } else if self.horse_columns > 0 && (2..17).contains(&slot) {
+            // THE CHESTED STORE'S OWN WRITE (the menu 2..17 the store
+            // rows answer — the drained row the NONE retires)
+            self.horse_store[slot - 2] = new;
+            if new.1 <= 0 {
+                self.horse_store_potion_kinds[slot - 2] = crate::brewing_sim::POTION_KIND_NONE;
+            }
+        } else if let Some(row) = self.horse_menu_to_inventory(slot) {
             // THE STANDARD ROW'S OWN WRITE-THROUGH (the projection the
             // inventory IS — the menu slot the inventory cell answers,
             // the click lane's own law the walk keeps)
@@ -27137,18 +27261,37 @@ impl App {
             // its press's own value, the cursor is NOT the lane). THE
             // MOUNT'S OWN ROUTING the predictor wears (the decoded
             // ranges the quickMoveStack walk speaks — the seats' fill
-            // arms the empty-only mayPlace gate pre-keys)
+            // arms the empty-only mayPlace gate pre-keys; the CHESTED
+            // WINDOW the chested routing the mount container's own 15
+            // the boundary re-keys — the DONKEY's BODY seat the
+            // canUseSlot verdict refuses, the false the armor lane
+            // never arms)
             if self.shift_down {
-                let changed =
-                    crate::world_view::predict_horse_quick_move(&self.horse_menu_flat(), slot);
+                let changed = if self.horse_columns > 0 {
+                    crate::world_view::predict_horse_quick_move_chested(
+                        &self.horse_menu_flat(),
+                        slot,
+                        false,
+                    )
+                } else {
+                    crate::world_view::predict_horse_quick_move(&self.horse_menu_flat(), slot)
+                };
                 self.horse_quick_move_apply(slot, &changed);
                 return;
             }
             let (believed, seat) = self.horse_menu_stack(slot);
-            if seat
+            // THE SEAT'S OWN MAYPLACE GATE (the plain window the seat
+            // pairs the verdict keys; the CHESTED WINDOW the DONKEY's
+            // BODY seat the canUseSlot(BODY) false the refusal keeps —
+            // the horse-armor family the donkey never wears, the
+            // saddle seat the CAN_EQUIP_SADDLE row the same verdict
+            // serves, the STORE rows the plain slots the gate never
+            // reads)
+            let seat_refuses = slot < 2
                 && self.horse_carried.1 > 0
-                && !Self::horse_seat_may_place(slot, self.horse_carried.0)
-            {
+                && !(self.horse_columns > 0 && slot == 1)
+                && !Self::horse_seat_may_place(slot, self.horse_carried.0);
+            if seat_refuses {
                 return; // the foreign stack the seat never takes
             }
             let (new_slot, new_carried) = if button == 0 {
@@ -27177,9 +27320,18 @@ impl App {
             // own twin wears — the prediction the same stores mutates,
             // the packet the command lane carries, the changed map
             // the multi-slot deltas ride, the cursor pair the lane
-            // never touches)
-            let changed =
-                crate::world_view::predict_horse_quick_move(&self.horse_menu_flat(), slot);
+            // never touches; the CHESTED WINDOW the chested routing
+            // the mount container's own 15 the boundary re-keys — the
+            // DONKEY's BODY seat the canUseSlot verdict refuses)
+            let changed = if self.horse_columns > 0 {
+                crate::world_view::predict_horse_quick_move_chested(
+                    &self.horse_menu_flat(),
+                    slot,
+                    false,
+                )
+            } else {
+                crate::world_view::predict_horse_quick_move(&self.horse_menu_flat(), slot)
+            };
             self.horse_quick_move_apply(slot, &changed);
             let _ = sink.send(crate::world_view::ContainerCommand::Click(
                 crate::world_view::ContainerClick {
@@ -27195,10 +27347,15 @@ impl App {
             return;
         }
         let (believed, seat) = self.horse_menu_stack(slot);
-        if seat
+        // THE SEAT'S OWN MAYPLACE GATE (the wire half's own pair — the
+        // same law the offline branch banks: the CHESTED WINDOW the
+        // DONKEY's BODY seat the refusal keeps, the store rows the
+        // gate never reads)
+        let seat_refuses = slot < 2
             && self.horse_carried.1 > 0
-            && !Self::horse_seat_may_place(slot, self.horse_carried.0)
-        {
+            && !(self.horse_columns > 0 && slot == 1)
+            && !Self::horse_seat_may_place(slot, self.horse_carried.0);
+        if seat_refuses {
             return; // the foreign stack the seat never takes
         }
         let (new_slot, new_carried) = if button == 0 {
@@ -27228,8 +27385,13 @@ impl App {
     fn horse_menu_stack(&self, slot: usize) -> ((i32, i32), bool) {
         if slot < 2 {
             (self.horse_seats[slot], true)
+        } else if self.horse_columns > 0 && (2..17).contains(&slot) {
+            // THE CHESTED STORE'S OWN ROW (the mountContainer's own 15
+            // the menu 2..17 the donkey's own rows answer — the stack
+            // the store's own cell reads)
+            (self.horse_store[slot - 2], true)
         } else {
-            match Self::horse_menu_to_inventory(slot) {
+            match self.horse_menu_to_inventory(slot) {
                 Some(row) => (self.inventory.items[row], false),
                 None => ((0, 0), false),
             }
@@ -27246,7 +27408,16 @@ impl App {
             if pair.1 <= 0 {
                 self.horse_seat_potion_kinds[slot] = crate::brewing_sim::POTION_KIND_NONE;
             }
-        } else if let Some(row) = Self::horse_menu_to_inventory(slot) {
+        } else if self.horse_columns > 0 && (2..17).contains(&slot) {
+            // THE CHESTED STORE'S OWN WRITE (the menu 2..17 the store
+            // rows answer — the kind's own ride the 384 law the family
+            // re-wears: the placed stack's word the row banks, the
+            // drained row the NONE retires)
+            self.horse_store[slot - 2] = pair;
+            if pair.1 <= 0 {
+                self.horse_store_potion_kinds[slot - 2] = crate::brewing_sim::POTION_KIND_NONE;
+            }
+        } else if let Some(row) = self.horse_menu_to_inventory(slot) {
             self.inventory.items[row] = pair;
             if pair.1 <= 0 {
                 self.items_potion_kinds[row] = crate::brewing_sim::POTION_KIND_NONE;
@@ -27255,17 +27426,23 @@ impl App {
         }
     }
 
-    /// THE HORSE MENU'S OWN FLAT PROJECTION (the 38-row wire order the
+    /// THE HORSE MENU'S OWN FLAT PROJECTION (the wire order the
     /// quick-move predictor wears — the seats 0/1 the store's own pair
-    /// answers, the standard rows 2..37 the shared bank's mapped seats
+    /// answers, the standard rows the shared bank's mapped seats
     /// speak: the menu id the store row the same mapping the click
-    /// lanes wear).
+    /// lanes wear). THE CHESTED WINDOW the 53-row order the mount
+    /// menu's own numbering wears (the seats 0/1, the store 2..17 the
+    /// donkey's own rows answer, the player rows 17..53 the standard
+    /// bank speaks).
     fn horse_menu_flat(&self) -> Vec<(i32, i32)> {
-        let mut flat = vec![(0, 0); 38];
+        let total = self.horse_menu_slots();
+        let mut flat = vec![(0, 0); total];
         flat[0] = self.horse_seats[0];
         flat[1] = self.horse_seats[1];
-        for m in 2..38usize {
-            if let Some(row) = Self::horse_menu_to_inventory(m) {
+        for m in 2..total {
+            if self.horse_columns > 0 && (2..17).contains(&m) {
+                flat[m] = self.horse_store[m - 2];
+            } else if let Some(row) = self.horse_menu_to_inventory(m) {
                 flat[m] = self.inventory.items[row];
             }
         }
@@ -27284,11 +27461,16 @@ impl App {
             return; // the EMPTY return the failed walk wears
         }
         // THE KIND'S OWN PRE-READS (the src's own word the ride banks
-        // — the seat src the kindless NONE the wall keeps)
-        let src_row = Self::horse_menu_to_inventory(src);
-        let src_kind = src_row.map_or(crate::brewing_sim::POTION_KIND_NONE, |r| {
-            self.items_potion_kinds[r]
-        });
+        // — the seat src the kindless NONE the wall keeps, the
+        // CHESTED STORE src the donkey's own kind row the word reads)
+        let src_row = self.horse_menu_to_inventory(src);
+        let src_kind = if self.horse_columns > 0 && (2..17).contains(&src) {
+            self.horse_store_potion_kinds[src - 2]
+        } else {
+            src_row.map_or(crate::brewing_sim::POTION_KIND_NONE, |r| {
+                self.items_potion_kinds[r]
+            })
+        };
         let old_dests: Vec<(usize, (i32, i32))> = changed
             .iter()
             .filter(|(i, _)| *i != src)
@@ -27301,8 +27483,11 @@ impl App {
             if old.1 <= 0 {
                 // THE EMPTY DST'S OWN KIND BANK (the placed stack's own
                 // word the row banks — the seats the kindless store the
-                // NONE wall keeps)
-                if let Some(row) = Self::horse_menu_to_inventory(*idx) {
+                // NONE wall keeps, the CHESTED STORE row the donkey's
+                // own kind row banks)
+                if self.horse_columns > 0 && (2..17).contains(idx) {
+                    self.horse_store_potion_kinds[idx - 2] = src_kind;
+                } else if let Some(row) = self.horse_menu_to_inventory(*idx) {
                     self.items_potion_kinds[row] = src_kind;
                 }
             }
@@ -27313,7 +27498,9 @@ impl App {
             } else {
                 crate::brewing_sim::POTION_KIND_NONE
             };
-            if let Some(row) = src_row {
+            if self.horse_columns > 0 && (2..17).contains(&src) {
+                self.horse_store_potion_kinds[src - 2] = tail;
+            } else if let Some(row) = src_row {
                 self.items_potion_kinds[row] = tail;
             }
         }
@@ -27342,6 +27529,218 @@ impl App {
         self.horse_carried = if button == 0 { (0, 0) } else { (id, count - 1) };
     }
 
+    /// THE CHESTED WINDOW'S OWN RENDER (javap 26.2
+    /// `AbstractMountInventoryScreen.extractBackground` the chested
+    /// donkey's own walk the donkey_557 census banks — the
+    /// HORSE_INVENTORY_LOCATION background the
+    /// getBackgroundTextureLocation row speaks [textures/gui/container
+    /// /horse.png, the 176x166 region the 256x256 texture keeps], the
+    /// CHEST_SLOTS sprite the `inventoryColumns > 0` gate arms [the
+    /// getChestSlotsSpriteLocation row `container/horse/chest_slots`
+    /// the panel+(79,17) the columns*18 x 54 region answers — the
+    /// 90x54 the five columns the full grid wears], the SADDLE SLOT
+    /// the shouldRenderSaddleSlot gate arms [the extractSlot walk the
+    /// `container/slot` sprite the panel+(7,17) the 18x18 chrome
+    /// answers, the SADDLE_SLOT_SPRITE `container/slot/saddle`
+    /// silhouette the empty seat the menu's own slot sprite speaks],
+    /// the ARMOR SLOT the shouldRenderArmorSlot gate the DONKEY the
+    /// tag's CAN_WEAR_HORSE_ARMOR row never carries — the sprite the
+    /// vanilla never blits: the slot EXISTS the menu's own 53 the
+    /// numbering keeps). THE STORE'S OWN ICONS the menu's own
+    /// numbering wears (the `Slot(container, col + row * columns, 80
+    /// + col * 18, 18 + row * 18)` walk the HorseInventoryMenu ctor
+    /// pc 113-180 banks — the icon positions the +1 inner padding the
+    /// hit boxes speak), the player rows the standard bank mirrors,
+    /// the highlight's back layer the shared law speaks, the carried
+    /// follow. NO mannequin PiP — the mount preview the mesh rounds'
+    /// own honesty keeps).
+    fn render_horse_chested(&mut self, g: &mut Gui, a: &mut GuiAssets, w: i32, h: i32) {
+        g.fill(0, 0, w, h, [0.0, 0.0, 0.0, 0.35]);
+        let panel = inventory_panel_origin(w, h);
+        self.horse_panel = panel;
+        // the hit boxes: the menu's own numbering — the two mount
+        // seats (0 saddle, 1 armor) at the vanilla sprite origins
+        // [(7, 17) / (7, 35) the extractSlot walk banks], the CHESTED
+        // STORE 2..17 the 3x5 grid the menu's own slot walk lays [the
+        // icon at (80 + col * 18, 18 + row * 18) the +1 inner padding
+        // the 18x18 chrome speaks], the player rows 17..53 the
+        // standard bank
+        let seat_origins = [(7, 17), (7, 35)];
+        self.horse_slot_rects = seat_origins
+            .iter()
+            .enumerate()
+            .map(|(k, &(sx, sy))| (panel.0 + sx + 1, panel.1 + sy + 1, k as i16))
+            .chain((0..15usize).map(|i| {
+                let (sx, sy) = horse_store_slot_origin(i);
+                let menu = (2 + i) as i16;
+                (panel.0 + sx + 1, panel.1 + sy + 1, menu)
+            }))
+            .chain((0..36).map(|i| {
+                let (sx, sy) = inventory_slot_origin(panel, i);
+                // the MENU id the store row wears (the chested menu's
+                // own numbering — the hotbar stores 0..8 the menus
+                // 44..52 speak, the main grid 9..35 the menus 17..43
+                // answer)
+                let menu = if i < 9 { 44 + i } else { i + 8 };
+                (sx + 1, sy + 1, menu as i16)
+            }))
+            .collect();
+        // THE HORSE BACKGROUND (the HORSE_INVENTORY_LOCATION blit the
+        // getBackgroundTextureLocation row speaks — the 176x166 region
+        // the horse texture's own layout keeps)
+        g.sprite_file_region(
+            a,
+            "gui/container/horse.png",
+            0,
+            0,
+            176,
+            166,
+            panel.0,
+            panel.1,
+        );
+        // THE CHEST SLOTS' OWN GRID (the getChestSlotsSpriteLocation
+        // blit the `inventoryColumns > 0` gate arms — the 90x54 sprite
+        // the panel+(79,17) the five columns the full grid wears)
+        g.sprite_file_region(
+            a,
+            "gui/sprites/container/horse/chest_slots.png",
+            0,
+            0,
+            90,
+            54,
+            panel.0 + 79,
+            panel.1 + 17,
+        );
+        // THE SADDLE SLOT'S OWN CHROME (the shouldRenderSaddleSlot
+        // extractSlot walk — the `container/slot` sprite the
+        // panel+(7,17) the 18x18 background answers, the saddle
+        // silhouette the empty seat the menu's own slot sprite speaks)
+        g.sprite_file_region(
+            a,
+            "gui/sprites/container/slot.png",
+            0,
+            0,
+            18,
+            18,
+            panel.0 + 7,
+            panel.1 + 17,
+        );
+        if self.horse_seats[0].1 <= 0 {
+            g.sprite_file_region(
+                a,
+                "gui/sprites/container/slot/saddle.png",
+                0,
+                0,
+                16,
+                16,
+                panel.0 + 8,
+                panel.1 + 18,
+            );
+        }
+        // THE ARMOR SLOT THE SPRITE NEVER ARMS (the
+        // shouldRenderArmorSlot gate the DONKEY's tag row never
+        // carries — the canUseSlot(BODY) false the CAN_WEAR_HORSE_ARMOR
+        // json the donkey never names, the sprite the vanilla never
+        // blits: the slot EXISTS the menu's own 53 the numbering
+        // keeps)
+        // THE HIGHLIGHT'S OWN BACK LAYER (the shared law the chest
+        // render banks — the hovered seat's own 24x24 sprite, the
+        // headless scenes track no mouse — the pixel goldens never
+        // see this pass)
+        let highlight_origin = self
+            .mouse_pos
+            .and_then(|(mx, my)| self.horse_highlight_origin(mx, my));
+        if let Some((ox, oy)) = highlight_origin {
+            g.sprite_at_tinted(
+                a,
+                "container/slot_highlight_back",
+                ox - 4,
+                oy - 4,
+                24,
+                24,
+                [1.0, 1.0, 1.0, 1.0],
+            );
+        }
+        // THE SEATS' OWN CONTENTS (the mount inventory's own pair —
+        // the icon/count treatment the container family keeps, the
+        // kindless seats the NONE draw the same pixels the plain icon
+        // wears)
+        for (k, &(id, count)) in self.horse_seats.iter().enumerate() {
+            if count <= 0 {
+                continue;
+            }
+            let (sx, sy) = seat_origins[k];
+            draw_item_icon(g, id, panel.0 + sx + 1, panel.1 + sy + 1);
+            if count > 1 {
+                let s = count.to_string();
+                let tw = g.text_width(&s);
+                g.text(a, panel.0 + sx + 17 - tw, panel.1 + sy + 9, &s, WHITE, true);
+            }
+        }
+        // THE CHESTED STORE'S OWN ROWS (the mountContainer's own 15 —
+        // the icon/count treatment the container family keeps, the
+        // kind row the potion tints read)
+        for i in 0..15usize {
+            let (id, count) = self.horse_store[i];
+            if count <= 0 {
+                continue;
+            }
+            let (sx, sy) = horse_store_slot_origin(i);
+            let kind = if crate::world::brewing_is_potion_kind(id) {
+                self.horse_store_potion_kinds[i]
+            } else {
+                crate::brewing_sim::POTION_KIND_NONE
+            };
+            if kind != crate::brewing_sim::POTION_KIND_NONE {
+                draw_item_icon_kind(g, id, kind, panel.0 + sx + 1, panel.1 + sy + 1);
+            } else {
+                draw_item_icon(g, id, panel.0 + sx + 1, panel.1 + sy + 1);
+            }
+            if count > 1 {
+                let s = count.to_string();
+                let tw = g.text_width(&s);
+                g.text(a, panel.0 + sx + 17 - tw, panel.1 + sy + 9, &s, WHITE, true);
+            }
+        }
+        // THE PLAYER'S OWN STORE (the standard rows the same treatment
+        // the survival grid rides)
+        for i in 0..36 {
+            let (id, count) = self.inventory.items[i];
+            if count <= 0 {
+                continue;
+            }
+            let (sx, sy) = inventory_slot_origin(panel, i);
+            let kind = if crate::world::brewing_is_potion_kind(id) {
+                self.items_potion_kinds[i]
+            } else {
+                crate::brewing_sim::POTION_KIND_NONE
+            };
+            if kind != crate::brewing_sim::POTION_KIND_NONE {
+                draw_item_icon_kind(g, id, kind, sx + 1, sy + 1);
+            } else {
+                draw_item_icon(g, id, sx + 1, sy + 1);
+            }
+            if count > 1 {
+                let s = count.to_string();
+                let tw = g.text_width(&s);
+                g.text(a, sx + 17 - tw, sy + 9, &s, WHITE, true);
+            }
+        }
+        // THE HELD STACK follows the cursor (the vanilla carried
+        // render, AbstractContainerScreen's post-panel pass). The
+        // headless scenes track no mouse — the pixel goldens never
+        // see this pass.
+        if self.horse_carried.1 > 0 {
+            if let Some((mx, my)) = self.mouse_pos {
+                draw_item_icon(g, self.horse_carried.0, mx - 8, my - 8);
+                if self.horse_carried.1 > 1 {
+                    let s = self.horse_carried.1.to_string();
+                    let tw = g.text_width(&s);
+                    g.text(a, mx - 8 + 17 - tw, my - 8 + 9, &s, WHITE, true);
+                }
+            }
+        }
+    }
     /// THE HORSE'S OWN Q WALK (javap 26.2 — the SAME keyPressed
     /// keyDrop arm the container rounds bank, the doClick THROW table
     /// the merchant's wire lane keeps verbatim; the live belief the
@@ -50865,7 +51264,7 @@ impl App {
         // the shared bank's mapped word the menu map speaks, the seats
         // the kindless store the NONE wall keeps
         let seat_kind = if menu >= 2 {
-            Self::horse_menu_to_inventory(menu)
+            self.horse_menu_to_inventory(menu)
                 .and_then(|row| self.items_potion_kinds.get(row).copied())
                 .unwrap_or(crate::brewing_sim::POTION_KIND_NONE)
         } else {
@@ -51736,7 +52135,7 @@ impl App {
             if menu < 2 {
                 return self.horse_seats[menu];
             }
-            return Self::horse_menu_to_inventory(menu)
+            return self.horse_menu_to_inventory(menu)
                 .map(|row| self.inventory.items[row])
                 .unwrap_or((0, 0));
         }
@@ -53306,7 +53705,7 @@ impl App {
             // rows the shared bank's mapped word the menu map speaks,
             // the seats the kindless store the NONE wall keeps
             let seat_kind = if menu >= 2 {
-                Self::horse_menu_to_inventory(menu)
+                self.horse_menu_to_inventory(menu)
                     .and_then(|row| self.items_potion_kinds.get(row).copied())
                     .unwrap_or(crate::brewing_sim::POTION_KIND_NONE)
             } else {
@@ -53377,15 +53776,22 @@ impl App {
             .iter()
             .map(|&m| (m, flat.get(m).copied().unwrap_or((0, 0)).1))
             .collect();
-        let items_kinds = &self.items_potion_kinds;
-        let seat_kinds = |menu: usize| {
-            if menu >= 2 {
-                Self::horse_menu_to_inventory(menu)
-                    .and_then(|row| items_kinds.get(row).copied())
-                    .unwrap_or(crate::brewing_sim::POTION_KIND_NONE)
-            } else {
-                crate::brewing_sim::POTION_KIND_NONE
+        // THE KINDS' OWN PRE-WALK (the closure's borrow the
+        // pre-computed vec retires — the menu ids' kind words the
+        // mapped rows + the CHESTED STORE rows the donkey's own kind
+        // row answers, the borrow the distribute call no longer
+        // contends)
+        let total = self.horse_menu_slots();
+        let mut kinds: Vec<i32> = vec![crate::brewing_sim::POTION_KIND_NONE; total];
+        for m in 2..total {
+            if self.horse_columns > 0 && (2..17).contains(&m) {
+                kinds[m] = self.horse_store_potion_kinds[m - 2];
+            } else if let Some(row) = self.horse_menu_to_inventory(m) {
+                kinds[m] = self.items_potion_kinds[row];
             }
+        }
+        let seat_kinds = |menu: usize| {
+            kinds.get(menu).copied().unwrap_or(crate::brewing_sim::POTION_KIND_NONE)
         };
         wire_horse_quickcraft_distribute(
             sink,
@@ -53403,8 +53809,13 @@ impl App {
         // syncs)
         self.horse_seats[0] = flat[0];
         self.horse_seats[1] = flat[1];
-        for m in 2..38usize {
-            if let Some(row) = Self::horse_menu_to_inventory(m) {
+        // THE CHESTED STORE'S OWN WRITE-BACK (the mount container's
+        // own 15 the menu 2..17 the donkey's own rows answer — the
+        // plain window the inventory rows the mapped cell answers)
+        for m in 2..total {
+            if self.horse_columns > 0 && (2..17).contains(&m) {
+                self.horse_store[m - 2] = flat[m];
+            } else if let Some(row) = self.horse_menu_to_inventory(m) {
                 self.inventory.items[row] = flat[m];
             }
         }
@@ -53414,7 +53825,10 @@ impl App {
         // the mount window tracks)
         for (menu, old_count) in &before {
             if *old_count == 0 {
-                if let Some(row) = Self::horse_menu_to_inventory(*menu) {
+                if self.horse_columns > 0 && (2..17).contains(menu) {
+                    self.horse_store_potion_kinds[*menu - 2] =
+                        crate::brewing_sim::POTION_KIND_NONE;
+                } else if let Some(row) = self.horse_menu_to_inventory(*menu) {
                     self.items_potion_kinds[row] = crate::brewing_sim::POTION_KIND_NONE;
                 }
             }
@@ -53493,7 +53907,16 @@ impl App {
         for (menu_id, pair) in changed {
             if menu_id < 2 {
                 self.horse_seats[menu_id] = pair;
-            } else if let Some(row) = Self::horse_menu_to_inventory(menu_id) {
+            } else if self.horse_columns > 0 && (2..17).contains(&menu_id) {
+                // THE CHESTED STORE'S OWN APPLY (the mount container's
+                // own 15 the menu 2..17 the donkey's own rows answer —
+                // the drained row the NONE kind retires)
+                self.horse_store[menu_id - 2] = pair;
+                if pair.1 == 0 {
+                    self.horse_store_potion_kinds[menu_id - 2] =
+                        crate::brewing_sim::POTION_KIND_NONE;
+                }
+            } else if let Some(row) = self.horse_menu_to_inventory(menu_id) {
                 self.inventory.items[row] = pair;
                 if pair.1 == 0 {
                     // THE DRAINED ROW'S OWN KIND RETIRE (the quick-move
@@ -53542,7 +53965,16 @@ impl App {
         for (menu_id, pair) in &changed {
             if *menu_id < 2 {
                 self.horse_seats[*menu_id] = *pair;
-            } else if let Some(row) = Self::horse_menu_to_inventory(*menu_id) {
+            } else if self.horse_columns > 0 && (2..17).contains(menu_id) {
+                // THE CHESTED STORE'S OWN APPLY (the offline walk's own
+                // lane the wire half re-wears — the drained row the
+                // NONE kind retires)
+                self.horse_store[(*menu_id - 2) as usize] = *pair;
+                if pair.1 == 0 {
+                    self.horse_store_potion_kinds[(*menu_id - 2) as usize] =
+                        crate::brewing_sim::POTION_KIND_NONE;
+                }
+            } else if let Some(row) = self.horse_menu_to_inventory(*menu_id) {
                 self.inventory.items[row] = *pair;
                 if pair.1 == 0 {
                     self.items_potion_kinds[row] = crate::brewing_sim::POTION_KIND_NONE;
@@ -55213,6 +55645,40 @@ impl App {
                         self.swing.start();
                         return true;
                     }
+                    if let crate::mob::MobInteract::ChestEquip = verdict {
+                        // THE DONKEY'S OWN CHEST ARM (javap
+                        // `AbstractChestedHorse.equipChest` pc 0-19 the
+                        // 26.2 bytecode the chested javap banks — the
+                        // `setChest(true)` bit the mob walk banked, the
+                        // `playChestEquipsSound()` the DONKEY_CHEST
+                        // voice the `1.0 + (r - r) * 0.2` pitch fold
+                        // plays, the `stack.consume(1, player)` the
+                        // held stack ONE off, the `createInventory()`'
+                        // the 15-slot store the fresh birth speaks, the
+                        // SUCCESS return the CLIENT swing the verdict
+                        // carries). The chest voice the
+                        // playChestEquipsSound walk speaks —
+                        // entity.donkey.chest the sounds.json row the
+                        // DONKEY_CHEST SoundEvent banks; the consume
+                        // the split's own shape the Saddle arm keeps.
+                        self.sounds
+                            .play_voice(self.frame, "entity.donkey.chest", 1.0, 1.0);
+                        if self.live_held.is_some() {
+                            // THE WIRE'S OWN STORE (the server's consume
+                            // the truth carries)
+                        } else {
+                            let sel = self.selected_hotbar;
+                            let held_count = self.inventory.items[sel].1;
+                            if held_count > 1 {
+                                self.inventory.items[sel].1 = held_count - 1;
+                            } else {
+                                self.inventory.items[sel] = (0, 0);
+                            }
+                            self.hotbar_slots = self.inventory.hotbar();
+                        }
+                        self.swing.start();
+                        return true;
+                    }
                     if let crate::mob::MobInteract::HorseRide = verdict {
                         // THE HORSE'S OWN RIDE WALK (javap
                         // `AbstractHorse.mobInteract` 107-115 — the
@@ -55252,7 +55718,14 @@ impl App {
                         // server's own authority opens, the swing the
                         // SUCCESS verdict starts)
                         if !self.world_is_network {
-                            self.open_horse();
+                            // THE CHESTED DONKEY'S OWN COLUMNS (the
+                            // getInventoryColumns `hasChest() ? 5 : 0`
+                            // law the offline sim's own bit answers —
+                            // the chested donkey the 15-seat window the
+                            // columns word arms, the plain horse the
+                            // columns-0 shape the 38-slot grid keeps)
+                            let columns = if self.mobs[i].has_chest { 5 } else { 0 };
+                            self.open_mount(columns);
                         }
                         self.swing.start();
                         return true;
@@ -74039,12 +74512,12 @@ impl App {
         if let Some(r) = self.net_ride.as_ref() {
             self.net_mobs
                 .iter()
-                .find(|m| m.id == r.vehicle_id && m.kind == crate::mob::MobKind::Horse)
+                .find(|m| m.id == r.vehicle_id && crate::mob::is_jumpable_mount(m.kind))
                 .map(|m| m.id)
         } else if let Some(r) = self.offline_ride.as_ref() {
             self.mobs
                 .iter()
-                .find(|m| m.id == r.vehicle_id && m.kind == crate::mob::MobKind::Horse)
+                .find(|m| m.id == r.vehicle_id && crate::mob::is_jumpable_mount(m.kind))
                 .map(|m| m.id)
         } else {
             None
@@ -76166,18 +76639,24 @@ impl App {
         if self.net_ride.is_some() || self.offline_ride.is_some() {
             return false;
         }
-        let Some(mob) = self
-            .mobs
-            .iter()
-            .find(|m| m.id == id && m.kind == crate::mob::MobKind::Horse)
+        let Some(mob) = self.mobs.iter().find(|m| m.id == id && crate::mob::is_jumpable_mount(m.kind))
         else {
             return false;
         };
         let yaw = mob.yaw;
+        // THE RIDE HEIGHT THE KIND'S OWN BOX SPEAKS (the horse the 1.4
+        // row keeps, the DONKEY the chested family's 1.5 the taller
+        // frame wears — the seat the passenger attachment's own height
+        // the kind's box answers)
+        let ride_height = if mob.kind == crate::mob::MobKind::Donkey {
+            crate::mob::DONKEY_HEIGHT as f32
+        } else {
+            crate::mob::HORSE_HEIGHT as f32
+        };
         self.offline_ride = Some(crate::world_view::OfflineRide {
             vehicle_id: id,
             seat_x: 0.0,
-            ride_height: crate::mob::HORSE_HEIGHT as f32,
+            ride_height,
         });
         if let Some(b) = self.body.as_mut() {
             b.yaw = yaw;
@@ -92247,6 +92726,12 @@ impl App {
                     // against THIS id and revision — the state_id the
                     // fresh window's birth the content packets re-key
                     self.horse_live_window = Some((c.id, c.state_id));
+                    // THE CHESTED COLUMNS' OWN RIDE (the packet's
+                    // inventory_columns the projection carries — the
+                    // plain horse the columns-0 shape the 38-slot
+                    // numbering wears, the chested donkey the 5 the
+                    // 15-seat store the 53-slot grid speaks)
+                    self.horse_columns = c.mount_columns;
                     // the wire's own seats (the store's slot 0/1 the
                     // pair answers) + the honest NONE wall the kind
                     // word never crosses
@@ -92255,8 +92740,17 @@ impl App {
                         *c.slots.get(1).unwrap_or(&(0, 0)),
                     ];
                     self.horse_seat_potion_kinds = [crate::brewing_sim::POTION_KIND_NONE; 2];
+                    // THE CHESTED STORE'S OWN FEED (the wire window the
+                    // store rows 2..17 the content packets' foreign lane
+                    // feeds — the birth rows the authoritative slots
+                    // answer, the kindless rows the NONE wall the wire
+                    // keeps)
+                    for (i, slot) in self.horse_store.iter_mut().enumerate() {
+                        *slot = *c.slots.get(2 + i).unwrap_or(&(0, 0));
+                    }
+                    self.horse_store_potion_kinds = [crate::brewing_sim::POTION_KIND_NONE; 15];
                     if self.screen == ScreenKind::World {
-                        self.open_horse();
+                        self.open_mount(c.mount_columns);
                     }
                     // the AUTHORITATIVE carried lands after the birth
                     // (the open's own fresh cursor the wire's own
@@ -95829,6 +96323,12 @@ impl App {
         if self.horse_model.is_none() {
             self.horse_model = crate::avatar::HorseModel::load(&jar_root);
         }
+        // THE DONKEY'S OWN LAZY LOAD (the two-skin set the same cache
+        // keeps — the load's sha1 verdict its own lane, the failed set
+        // the honest unseen keeps while the horse draws)
+        if self.donkey_model.is_none() {
+            self.donkey_model = crate::avatar::DonkeyModel::load(&jar_root);
+        }
         // THE MARKINGS LAYER'S OWN LAZY LOAD (the eight-row set the
         // same cache keeps — the load's sha1 verdict its own lane, the
         // failed set the honest unseen keeps while the coat draws)
@@ -95961,6 +96461,7 @@ impl App {
         let wandering_trader_model = self.wandering_trader_model.as_ref();
         let llama_model = self.llama_model.as_ref();
         let horse_model = self.horse_model.as_ref();
+        let donkey_model = self.donkey_model.as_ref();
         let horse_markings_model = self.horse_markings_model.as_ref();
         // the variants' honesty is ITS OWN lane: a failed variant skin
         // keeps only that variant's birds unseen, the temperate keeps
@@ -96226,6 +96727,45 @@ impl App {
                     (
                         quads,
                         Box::new(move |u, v| horse.pixel(variant, baby, u, v)),
+                    )
+                }
+                crate::mob::MobKind::Donkey => {
+                    // THE DONKEY'S OWN EQUINE WALK (javap `DonkeyModel`
+                    // the 26.2 bytecode the donkey_557 census banks —
+                    // the AbstractEquineModel mesh the horse's own walk
+                    // shares, the DONKEY_TRANSFORMER the modifyMesh
+                    // walk the long ears the horse's stubs replace +
+                    // the chest pair the body's own children add, the
+                    // `MeshTransformer.scaling(DONKEY_SCALE)` tail the
+                    // whole bake the 0.87 factor multiplies [the
+                    // pivots AND the origins AND the sizes the const's
+                    // own fold speaks, the inflate the scale never
+                    // touches]). The DONKEY'S OWN TEXTURE
+                    // (DonkeyRenderer's adultTexture/babyTexture pair
+                    // — the Type enum's `textures/entity/horse/donkey
+                    // (+_baby).png` rows the getTextureLocation walk
+                    // the isBaby word the pair picks). THE CHEST PAIR
+                    // the hasChest word the quads gate arms (the
+                    // setupAnim's `visible = state.hasChest` bits the
+                    // port's parts vec serves).
+                    let Some(donkey) = donkey_model else {
+                        continue; // the donkey skins failed their sha1 — this body stays unseen
+                    };
+                    let state = crate::avatar::QuadrupedState {
+                        yaw_deg: mob.yaw,
+                        pitch_deg: head_pitch,
+                        head_yaw_off_deg: head_yaw,
+                        walk_pos: mob.walk.position_at(self.partial_tick),
+                        walk_speed: mob.walk.speed_at(self.partial_tick),
+                        age_ticks: mob.age_ticks as f32 + 0.5,
+                        death_time: mob.death_time_at(self.partial_tick),
+                    };
+                    let baby = mob.is_baby();
+                    let has_chest = mob.has_chest;
+                    let quads = donkey.quads(&state, has_chest, feet, cam.yaw, cam.pitch);
+                    (
+                        quads,
+                        Box::new(move |u, v| donkey.pixel(baby, u, v)),
                     )
                 }
                 crate::mob::MobKind::Sheep => {
@@ -97118,6 +97658,15 @@ impl App {
                 crate::mob::MobKind::Horse => (
                     crate::mob::HORSE_WIDTH as f32,
                     crate::mob::HORSE_HEIGHT as f32,
+                ),
+                // THE DONKEY'S OWN SIZED PAIR (javap the EntityTypes
+                // clinit's DONKEY registration pc 1548-1551 — the
+                // sized(1.3964844f, 1.5f) the ldc_w pair the builder
+                // chain speaks, the same consts the box_for arm
+                // banks)
+                crate::mob::MobKind::Donkey => (
+                    crate::mob::DONKEY_WIDTH as f32,
+                    crate::mob::DONKEY_HEIGHT as f32,
                 ),
             };
             let (bbox_w, bbox_h) = if mob.is_baby() {
@@ -104801,7 +105350,10 @@ pub fn lerp_discrete(f: f32, a: i32, b: i32) -> i32 {
 /// control never passes], the aliveness the pig arm's own dying-hull
 /// law shares).
 fn controlled_horse(m: &crate::mob::Zombie, id: i32) -> bool {
-    m.id == id && m.kind == crate::mob::MobKind::Horse && m.saddled && m.health > 0.0
+    m.id == id
+        && crate::mob::is_jumpable_mount(m.kind)
+        && m.saddled
+        && m.health > 0.0
 }
 
 /// THE RIDE-JUMP'S OWN CHARGE LAW (javap `LocalPlayer.aiStep` pcs
@@ -104929,6 +105481,16 @@ pub(crate) fn furnace_arrow_width(data: &[i32; 4]) -> i32 {
 /// cells are the texture's own chrome this round (the store keeps no
 /// armor or crafting state — the honest emptiness the follow-up
 /// names).
+/// THE CHESTED STORE'S OWN SLOT ORIGIN (javap the HorseInventoryMenu
+/// ctor pc 137-180 the `Slot(container, col + row * columns, 80 +
+/// col * 18, 18 + row * 18)` walk banks — the 3 rows x 5 columns the
+/// grid lays, the icon position the menu's own slot numbers speak).
+fn horse_store_slot_origin(store: usize) -> (i32, i32) {
+    let col = (store % 5) as i32;
+    let row = (store / 5) as i32;
+    (80 + col * 18, 18 + row * 18)
+}
+
 fn inventory_slot_origin(panel: (i32, i32), store: usize) -> (i32, i32) {
     let (x, y) = if store < 9 {
         (8 + store as i32 * 18, 142)

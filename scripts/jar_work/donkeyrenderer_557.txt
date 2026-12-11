@@ -1,0 +1,138 @@
+Compiled from "DonkeyRenderer.java"
+public class net.minecraft.client.renderer.entity.DonkeyRenderer<T extends net.minecraft.world.entity.animal.equine.AbstractChestedHorse> extends net.minecraft.client.renderer.entity.AbstractHorseRenderer<T, net.minecraft.client.renderer.entity.state.DonkeyRenderState, net.minecraft.client.model.animal.equine.DonkeyModel> {
+  private final net.minecraft.resources.Identifier adultTexture;
+
+  private final net.minecraft.resources.Identifier babyTexture;
+
+  public net.minecraft.client.renderer.entity.DonkeyRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context, net.minecraft.client.resources.model.EquipmentClientInfo$LayerType, net.minecraft.client.model.geom.ModelLayerLocation, net.minecraft.client.renderer.entity.DonkeyRenderer$Type, net.minecraft.client.renderer.entity.DonkeyRenderer$Type);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #1                  // class net/minecraft/client/model/animal/equine/DonkeyModel
+         5: dup
+         6: aload_1
+         7: aload         4
+         9: getfield      #3                  // Field net/minecraft/client/renderer/entity/DonkeyRenderer$Type.model:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        12: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        15: invokespecial #15                 // Method net/minecraft/client/model/animal/equine/DonkeyModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        18: new           #19                 // class net/minecraft/client/model/animal/equine/BabyDonkeyModel
+        21: dup
+        22: aload_1
+        23: aload         5
+        25: getfield      #3                  // Field net/minecraft/client/renderer/entity/DonkeyRenderer$Type.model:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        28: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        31: invokespecial #21                 // Method net/minecraft/client/model/animal/equine/BabyDonkeyModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        34: invokespecial #22                 // Method net/minecraft/client/renderer/entity/AbstractHorseRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+        37: aload_0
+        38: aload         4
+        40: getfield      #27                 // Field net/minecraft/client/renderer/entity/DonkeyRenderer$Type.texture:Lnet/minecraft/resources/Identifier;
+        43: putfield      #31                 // Field adultTexture:Lnet/minecraft/resources/Identifier;
+        46: aload_0
+        47: aload         5
+        49: getfield      #27                 // Field net/minecraft/client/renderer/entity/DonkeyRenderer$Type.texture:Lnet/minecraft/resources/Identifier;
+        52: putfield      #36                 // Field babyTexture:Lnet/minecraft/resources/Identifier;
+        55: aload_0
+        56: new           #39                 // class net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer
+        59: dup
+        60: aload_0
+        61: aload_1
+        62: invokevirtual #41                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getEquipmentRenderer:()Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+        65: aload_2
+        66: invokedynamic #45,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        71: new           #49                 // class net/minecraft/client/model/animal/equine/EquineSaddleModel
+        74: dup
+        75: aload_1
+        76: aload_3
+        77: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        80: invokespecial #51                 // Method net/minecraft/client/model/animal/equine/EquineSaddleModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        83: aconst_null
+        84: invokespecial #52                 // Method net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Ljava/util/function/Function;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+        87: invokevirtual #55                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+        90: pop
+        91: return
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.DonkeyRenderState);
+    Code:
+         0: aload_1
+         1: getfield      #59                 // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.isBaby:Z
+         4: ifeq          14
+         7: aload_0
+         8: getfield      #36                 // Field babyTexture:Lnet/minecraft/resources/Identifier;
+        11: goto          18
+        14: aload_0
+        15: getfield      #31                 // Field adultTexture:Lnet/minecraft/resources/Identifier;
+        18: areturn
+
+  public net.minecraft.client.renderer.entity.state.DonkeyRenderState createRenderState();
+    Code:
+         0: new           #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         3: dup
+         4: invokespecial #65                 // Method net/minecraft/client/renderer/entity/state/DonkeyRenderState."<init>":()V
+         7: areturn
+
+  public void extractRenderState(T, net.minecraft.client.renderer.entity.state.DonkeyRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: fload_3
+         4: invokespecial #68                 // Method net/minecraft/client/renderer/entity/AbstractHorseRenderer.extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractHorse;Lnet/minecraft/client/renderer/entity/state/EquineRenderState;F)V
+         7: aload_2
+         8: aload_1
+         9: invokevirtual #72                 // Method net/minecraft/world/entity/animal/equine/AbstractChestedHorse.hasChest:()Z
+        12: putfield      #78                 // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.hasChest:Z
+        15: return
+
+  public void extractRenderState(net.minecraft.world.entity.animal.equine.AbstractHorse, net.minecraft.client.renderer.entity.state.EquineRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #73                 // class net/minecraft/world/entity/animal/equine/AbstractChestedHorse
+         5: aload_2
+         6: checkcast     #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         9: fload_3
+        10: invokevirtual #80                 // Method extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+        13: return
+
+  public void extractRenderState(net.minecraft.world.entity.LivingEntity, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #73                 // class net/minecraft/world/entity/animal/equine/AbstractChestedHorse
+         5: aload_2
+         6: checkcast     #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         9: fload_3
+        10: invokevirtual #80                 // Method extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+        13: return
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.LivingEntityRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         5: invokevirtual #83                 // Method getTextureLocation:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/resources/Identifier;
+         8: areturn
+
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #73                 // class net/minecraft/world/entity/animal/equine/AbstractChestedHorse
+         5: aload_2
+         6: checkcast     #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         9: fload_3
+        10: invokevirtual #80                 // Method extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+        13: return
+
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+    Code:
+         0: aload_0
+         1: invokevirtual #87                 // Method createRenderState:()Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+         4: areturn
+
+  private static net.minecraft.world.item.ItemStack lambda$new$0(net.minecraft.client.renderer.entity.state.DonkeyRenderState);
+    Code:
+         0: aload_0
+         1: getfield      #91                 // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.saddle:Lnet/minecraft/world/item/ItemStack;
+         4: areturn
+}

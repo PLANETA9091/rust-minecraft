@@ -1235,6 +1235,22 @@ pub enum MobInteract {
     /// window the later round arms, the trader's openTradingScreen
     /// tail the Talk verdict's same skip the precedent keeps).
     OpenInventory,
+    /// THE DONKEY'S OWN CHEST-ARM (javap
+    /// `AbstractChestedHorse.mobInteract` pc 127-137 the 26.2
+    /// bytecode the chested javap banks — the `!hasChest() &&
+    /// stack.is(Items.CHEST)` gate the tamed+unchested body arms,
+    /// the `equipChest(player, stack)` walk pc 304-317 the private
+    /// body serves: `setChest(true)` the bit arms [pc 0-2], the
+    /// `playChestEquipsSound()` the DONKEY_CHEST voice the pitch
+    /// `1.0 + (r - r) * 0.2` fold plays [pc 5-30], the
+    /// `stack.consume(1, player)` the held stack ONE off [pc 9-14],
+    /// the `createInventory()` the 15-slot store the fresh birth
+    /// speaks [pc 15-18], the SUCCESS return the CLIENT swing the
+    /// verdict carries [pc 134-137]). The consumed stack the
+    /// caller's inventory walk speaks (the repo's item lane the
+    /// Feed verdict's same shape keeps); the chest sound word the
+    /// caller's voice lane plays.
+    ChestEquip,
 }
 
 impl MobInteract {
@@ -1430,6 +1446,41 @@ pub enum MobKind {
     /// seven-coat set the sha1 pins draws, the wire name the
     /// drawn-name honesty the admission rides.
     Horse,
+    /// THE DONKEY'S OWN KIND (javap 26.2 `Donkey extends
+    /// AbstractChestedHorse` the equine chain the llama_480 census
+    /// banks — AbstractChestedHorse → AbstractHorse → Animal the
+    /// supplier rows the chested overrides speak:
+    /// `createBaseChestedHorseAttributes` the base chain rides — the
+    /// `createBaseHorseAttributes` MAX_HEALTH 53.0 the base keeps,
+    /// the `add(MOVEMENT_SPEED, 0.17499999701976776)` the chested
+    /// override replaces, the `add(JUMP_STRENGTH, 0.5)` the FIXED
+    /// jump the chested row banks — the randomizeAttributes the
+    /// health draw ALONE re-arms: `generateMaxHealth(rng::nextInt)`
+    /// the `15.0 + nextInt(8) + nextInt(9)` fold the bytecode keeps,
+    /// the [15, 30] band the two draws wear, the jump the walk never
+    /// touches). The registration the EntityTypes clinit's DONKEY
+    /// block arms (the sized(1.3964844f, 1.5f, 1.425f) triple the
+    /// equine box + the sight line the pc 1548-1557 the ldcs speak,
+    /// the CREATURE category the same registration wears, the plains
+    /// json's weight-1 min-1 max-3 row the sixth creature row keeps),
+    /// the `AbstractChestedHorse.isFood` gate the HORSE_FOOD tag the
+    /// shared rows answer, the registerGoals the equine stroll 0.7
+    /// the super's goal table banks (no override the donkey's own
+    /// classfile speaks — no PanicGoal the equine family's honest
+    /// absence keeps). The CHEST the class's own arms the window
+    /// serves: the `equipChest` walk the `setChest(true)` + the
+    /// DONKEY_CHEST voice + the consume(1) + the createInventory
+    /// chain the mobInteract's pc 127-137 banks, the
+    /// `getInventoryColumns()` the `hasChest() ? 5 : 0` law the
+    /// 15-seat window the getInventorySize(columns) = columns * 3
+    /// menu the 53 slots the numbering speaks. The donkey's own MESH
+    /// the DonkeyModel the DONKEY_SCALE 0.87 the bake the whole
+    /// transform scales — the long ears the horse's stubs the
+    /// addOrReplaceChild replace, the chest pair the hasChest gate
+    /// alone arms — the donkey.png/donkey_baby.png rows the sha1
+    /// pins draw, the wire name the drawn-name honesty the admission
+    /// rides.
+    Donkey,
 }
 
 /// THE MOB CATEGORY'S OWN CENSUS SLICE (javap the 26.2 jar the
@@ -1519,6 +1570,12 @@ impl MobKind {
             // getstatic the builder's of() call reads, the equine
             // family the same word the spawn cap answers)
             MobKind::Horse => MobCategory::Creature,
+            // THE DONKEY'S OWN ROW (javap the EntityTypes clinit's
+            // DONKEY registration pc 1542 — the CREATURE category the
+            // of(factory, MobCategory.CREATURE) call speaks, the
+            // plains json's creature row the same cap the friendly
+            // lane answers)
+            MobKind::Donkey => MobCategory::Creature,
         }
     }
 }
@@ -1571,6 +1628,13 @@ impl MobKind {
             // fallback wore, the equine body the seven-coat set the
             // sha1 the census pins now draws)
             MobKind::Horse
+        } else if name == "minecraft:donkey" {
+            // THE DONKEY'S OWN ADMISSION (the Add Entity name the
+            // wire's `minecraft:donkey` word the chested body the
+            // merge renders — the DonkeyModel the DONKEY_SCALE bake
+            // the sha1 the census pins draws, the chest pair the
+            // hasChest word the later rounds re-wear)
+            MobKind::Donkey
         } else {
             MobKind::Zombie
         }
@@ -1599,6 +1663,7 @@ impl MobKind {
             MobKind::WanderingTrader => "minecraft:wandering_trader",
             MobKind::TraderLlama => "minecraft:trader_llama",
             MobKind::Horse => "minecraft:horse",
+            MobKind::Donkey => "minecraft:donkey",
         }
     }
 
@@ -1698,6 +1763,11 @@ impl MobKind {
             // builder chain keeps, the equine sight line the explicit
             // fold answers)
             MobKind::Horse => 1.1299999952316284,
+            // THE DONKEY'S OWN SIGHT LINE (javap the EntityTypes
+            // clinit's DONKEY registration pc 1557 — the eyeHeight
+            // (1.425f) the third ldc_w the sized triple keeps, the
+            // equine sight line the explicit fold answers)
+            MobKind::Donkey => 1.425,
         }
     }
 
@@ -1768,6 +1838,20 @@ impl MobKind {
             // band the two draws wear], the spawned horse's health
             // the finalize walk the spawn lane banks
             MobKind::Horse => 53.0,
+            // THE DONKEY'S OWN REGISTERED BASE (javap the 26.2
+            // supplier chain the chested javap banks —
+            // `createBaseChestedHorseAttributes` the base chain rides:
+            // the `createBaseHorseAttributes` MAX_HEALTH 53.0 the
+            // base keeps, the chested builder the MAX_HEALTH add
+            // never re-arms). The INSTANCE the chested randomize walk
+            // overrides — `AbstractChestedHorse.randomizeAttributes`
+            // the `setBaseValue(generateMaxHealth(rng::nextInt))` walk
+            // speaks [15.0 + nextInt(8) + nextInt(9) — the [15, 30]
+            // band the two draws wear], the spawned donkey's health
+            // the finalize walk the spawn lane banks — the jump the
+            // walk never touches (the FIXED 0.5 the chested row
+            // keeps)
+            MobKind::Donkey => 53.0,
         }
     }
 
@@ -1825,6 +1909,12 @@ impl MobKind {
             // gates, no PanicGoal the horse's own table ever speaks —
             // the None the equine's honest lane keeps)
             MobKind::Horse => None,
+            // THE DONKEY'S OWN PANIC ABSENCE (the donkey's own
+            // classfile the registerGoals override never carries —
+            // the AbstractHorse super's goal table the same absence
+            // the equine family keeps, the None the honest lane
+            // wears)
+            MobKind::Donkey => None,
         }
     }
 
@@ -1881,6 +1971,14 @@ impl MobKind {
             // chested override replaces rides FIRST, the horse's own
             // supplier the base add speaks)
             MobKind::Horse => 0.22499999403953552,
+            // THE DONKEY'S OWN CHESTED OVERRIDE (javap
+            // `AbstractChestedHorse.createBaseChestedHorseAttributes`
+            // pc 3-9 the chested javap banks — the base chain rides,
+            // the `add(Attributes.MOVEMENT_SPEED, 0.17499999701976776)`
+            // the ldc2_w the SAME builder re-adds — the later add the
+            // value REPLACES, the donkey's own 0.175 word the supplier
+            // registers)
+            MobKind::Donkey => 0.17499999701976776,
         }
     }
 
@@ -1940,6 +2038,12 @@ impl MobKind {
             // the AbstractHorse registerGoals keeps, the equine family
             // the same word the plain walk wears)
             MobKind::Horse => 0.7,
+            // THE DONKEY'S OWN STROLL (javap the equine super's goal
+            // table the same census banks — the donkey's own classfile
+            // the registerGoals override never carries, the
+            // WaterAvoidingRandomStrollGoal(this, 0.7d) the prio-7
+            // walk the AbstractHorse table keeps)
+            MobKind::Donkey => 0.7,
         }
     }
 
@@ -2059,6 +2163,16 @@ impl MobKind {
             (MobKind::Horse, VoiceSlot::Ambient) => "entity.horse.ambient",
             (MobKind::Horse, VoiceSlot::Hurt) => "entity.horse.hurt",
             (MobKind::Horse, VoiceSlot::Death) => "entity.horse.death",
+            // THE DONKEY'S OWN ROWS (javap `Donkey.getAmbientSound` /
+            // `getHurtSound` / `getDeathSound` the 26.2 bytecode the
+            // donkey_557.txt banks — the DONKEY_AMBIENT/DONKEY_HURT/
+            // DONKEY_DEATH SoundEvents the getstatic pair the bodies
+            // keep, the `entity.donkey.*` ids the sounds.json rows
+            // wear — NO baby split the donkey's own rows speak, the
+            // baby the same words the horse's baby pair never shares)
+            (MobKind::Donkey, VoiceSlot::Ambient) => "entity.donkey.ambient",
+            (MobKind::Donkey, VoiceSlot::Hurt) => "entity.donkey.hurt",
+            (MobKind::Donkey, VoiceSlot::Death) => "entity.donkey.death",
         }
     }
 
@@ -2169,6 +2283,19 @@ impl MobKind {
             // Entity.playStepSound(pos, state) base impl the block
             // walk keeps
             MobKind::Horse => {
+                use mc_registry::generated::block_sounds as bs;
+                let idx = bs::sound_index(under?)?;
+                let (volume, pitch) =
+                    crate::sound::Lane::Step.fold(bs::SOUND_VOLUME[idx], bs::SOUND_PITCH[idx]);
+                Some((crate::sound::Lane::Step.event_of(idx), volume, pitch))
+            }
+            // THE DONKEY'S BASE LAW — the playStepSound override the
+            // Donkey classfile never carries (javap the 26.2 classfile
+            // the method table names it not — the equine the base walk
+            // the horse's own absence keeps), the
+            // Entity.playStepSound(pos, state) base impl the block
+            // walk keeps
+            MobKind::Donkey => {
                 use mc_registry::generated::block_sounds as bs;
                 let idx = bs::sound_index(under?)?;
                 let (volume, pitch) =
@@ -2448,6 +2575,48 @@ pub const TRADER_LLAMA_HEIGHT: f64 = 1.8700000047683716;
 /// table's arms read).
 pub const HORSE_WIDTH: f64 = 1.3964844;
 pub const HORSE_HEIGHT: f64 = 1.4;
+
+/// THE DONKEY'S OWN BOX (javap the EntityTypes clinit's DONKEY
+/// registration pc 1548-1551 — the sized(1.3964844f, 1.5f) the
+/// ldc_w pair the builder chain speaks, the equine box the same
+/// width the taller frame the kind table's arms read).
+pub const DONKEY_WIDTH: f64 = 1.3964844;
+pub const DONKEY_HEIGHT: f64 = 1.5;
+
+/// THE DONKEY'S OWN FIXED JUMP (javap
+/// `AbstractChestedHorse.createBaseChestedHorseAttributes` pc 12-18
+/// the chested javap banks — the `add(JUMP_STRENGTH, 0.5)` the
+/// ldc2_w the builder chain keeps: the chested family the FIXED
+/// 0.5 the row registers, the randomizeAttributes the health draw
+/// ALONE re-arms — the jump the walk never touches, the horse's
+/// own [0.4..1.0] genetics the family's contrast keeps).
+pub const DONKEY_JUMP_STRENGTH: f32 = 0.5;
+
+/// THE DONKEY'S OWN HEALTH GENETICS (javap
+/// `AbstractChestedHorse.randomizeAttributes` 0-25 the chested
+/// javap banks — the `generateMaxHealth(rng::nextInt)` the
+/// invokedynamic lambda the `RandomSource::nextInt` method-ref the
+/// bootstrap rows speak, the static fold the bytecode keeps:
+/// `15.0f + op.applyAsInt(8) + op.applyAsInt(9)` — the [15, 30]
+/// band the two draws wear, the setBaseValue the attribute banks).
+/// The chested randomize the health draw ALONE serves — the jump
+/// the FIXED 0.5 the supplier row keeps, no speed draw the walk
+/// speaks).
+pub fn donkey_generate_max_health(rng: &mut Lcg) -> f32 {
+    15.0 + rng.next_int(8) as f32 + rng.next_int(9) as f32
+}
+
+/// THE JUMPABLE MOUNT'S OWN FAMILY (javap 26.2 the rideable family
+/// the AbstractHorse chain speaks — the `PlayerRideableJumping` the
+/// AbstractHorse implements the horse AND the chested family the
+/// donkey the same interfaces wear: the tickRidden/getRiddenInput
+/// steering the super's walk serves, the jump the getJumpPower fold
+/// the chested row's FIXED 0.5 the donkey answers, the saddle the
+/// CAN_EQUIP_SADDLE tag both kinds carry — the controlled predicate
+/// and the ride lanes the family's own gate reads).
+pub fn is_jumpable_mount(kind: MobKind) -> bool {
+    matches!(kind, MobKind::Horse | MobKind::Donkey)
+}
 
 /// THE TRADER LLAMA'S OWN DESPAWN SEED (javap `TraderLlama.<init>`
 /// pc 6-9 the llama_480 census banks — the `despawnDelay = 47999`
@@ -5691,6 +5860,18 @@ pub struct Zombie {
     /// id the pair's rope reads; the ctor's None the honest un-leashed
     /// body keeps, the rope render the future lane may wear)
     pub leashed_to: Option<i32>,
+    /// THE DONKEY'S OWN CHEST BIT (javap
+    /// `AbstractChestedHorse.DATA_ID_CHEST` the 26.2 bytecode banks
+    /// — the BOOLEAN serializer the defineId walk keeps, the
+    /// `define(DATA_ID_CHEST, false)` the defineSynchedData's own
+    /// default wears): the `hasChest()` read the getInventoryColumns
+    /// law the 15-seat window the equipChest walk's `setChest(true)`
+    /// arms, the chest render the DonkeyModel's chest pair the bit
+    /// gates, the dropEquipment the `spawnAtLocation(CHEST) +
+    /// setChest(false)` tail the death walk serves; the ctor's false
+    /// the vanilla client's own local default wears — the wire's
+    /// own mobs the bit the flags word the later round arms.
+    pub has_chest: bool,
     /// THE ROPE'S OWN SWING STORE (javap `Leashable$LeashData
     /// .angularMomentum:D` the leash_tick_482 census banks — the
     /// torque the checkElasticInteractions walk banks, the yaw the
@@ -6119,6 +6300,7 @@ impl Zombie {
             horse_markings: 0,
             temper: 0,
             leashed_to: None,
+            has_chest: false,
             leash_angular_momentum: 0.0,
             eat_animation_tick: 0,
             effects: crate::effects::EffectsStore::new(),
@@ -6272,6 +6454,12 @@ impl Zombie {
             // pair the builder chain speaks, the equine box the HORSE_
             // consts bank)
             MobKind::Horse => (HORSE_WIDTH, HORSE_HEIGHT),
+            // THE DONKEY'S OWN SIZED LAW (javap the EntityTypes
+            // clinit's DONKEY registration pc 1548-1551 — the
+            // sized(1.3964844f, 1.5f) the ldc_w pair the builder
+            // chain speaks, the equine box the DONKEY_ consts bank,
+            // the chested family the taller frame the 1.5 row wears)
+            MobKind::Donkey => (DONKEY_WIDTH, DONKEY_HEIGHT),
         };
         // THE BABY'S OWN DIMENSIONS (javap `Sheep.getDefaultDimensions`
         // the isBaby arm the dump names — the half-sized box the baby
@@ -9057,6 +9245,13 @@ impl Zombie {
             } else {
                 "entity.horse.eat"
             }),
+            // THE DONKEY'S OWN EAT WORD (javap `Donkey.getEatingSound`
+            // the 26.2 bytecode the donkey_557.txt banks — the
+            // DONKEY_EAT SoundEvent the getstatic pair the body keeps,
+            // the `entity.donkey.eat` id the sounds.json row wears —
+            // NO baby split the donkey's own row speaks, the baby the
+            // same word the horse's baby pair never shares)
+            MobKind::Donkey => Some("entity.donkey.eat"),
             // the Sheep/Cow the base's own empty playEatingSound law
             // speaks — no eat row the sound sets name
             _ => None,
@@ -9080,6 +9275,12 @@ impl Zombie {
             } else {
                 "entity.horse.angry"
             }),
+            // THE DONKEY'S OWN ANGRY WORD (javap
+            // `Donkey.getAngrySound` the 26.2 bytecode banks — the
+            // DONKEY_ANGRY SoundEvent the getstatic pair the body
+            // keeps, the `entity.donkey.angry` id the sounds.json row
+            // wears — NO baby split the donkey's own row speaks)
+            MobKind::Donkey => Some("entity.donkey.angry"),
             _ => None,
         }
     }
@@ -9163,6 +9364,68 @@ impl Zombie {
                         // the makeMad walk speaks)
                         if !self.tamed {
                             return MobInteract::MakeMad;
+                        }
+                    }
+                }
+                self.horse_super_chain(held_item, sneak)
+            }
+            // THE DONKEY'S OWN INTERACT WALK (javap
+            // `AbstractChestedHorse.mobInteract` 0-144 the 26.2
+            // bytecode the chested javap banks — the CHESTED override
+            // the Donkey's own classfile never re-speaks, the chain
+            // the fold keeps): the pre-check `loc3 = !(isBaby() ||
+            // (isTamed() && sneak))` pc 0-26 arms, the super fall
+            // `isVehicle() || loc3 || (isBaby() && holding
+            // GOLDEN_DANDELION)` pc 27-61 the AbstractHorse chain the
+            // helper answers; the CHESTED OWN arms pc 62-144 the
+            // fall-through body keeps — the isFood gate the fedFood
+            // arm, the `!isTamed()` gate the makeMad arm, the
+            // `!hasChest() && is(Items.CHEST)` gate the equipChest arm
+            // [pc 127-137 — the setChest(true) + the
+            // playChestEquipsSound + the consume(1) + the
+            // createInventory chain the verdict carries], the miss the
+            // super chain the tail serves (the tamed+sneak body the
+            // GUI arm the helper re-arms, the ride tail the fall
+            // answers). THE ORDER the chested chain's own law speaks —
+            // the makeMad arm BEFORE the chest arm (the untamed body
+            // the chest never equips, the buck the press answers), the
+            // chest arm BEFORE the super fall (the tamed+unchested
+            // chest hand the window the arm serves). THE LOC3 THE
+            // CHESTED POLARITY WEARS (javap pc 0-26 the `iconst_1` the
+            // !isBaby && isTamed && isSecondaryUseActive triple the
+            // AND chain speaks — the INVERSE of the Horse override's
+            // own pre-check: the chested own arms the NOT-(tamed+sneak)
+            // body serves, the tamed non-sneak chest hand the equip
+            // walk the no-sneak press answers).
+            _ if self.kind == MobKind::Donkey => {
+                let loc3 = !self.is_baby() && self.tamed && sneak;
+                let baby = self.is_baby();
+                let to_super = self.passenger.is_some()
+                    || loc3
+                    || (baby && held_item == "golden_dandelion");
+                if !to_super {
+                    // THE CHESTED OWN ARMS (pc 62-144 — the non-empty
+                    // stack the pc 69-74 gate reads)
+                    if !held_item.is_empty() {
+                        // THE FED-FOOD ARM (pc 77-93 — the isFood
+                        // gate the HORSE_FOOD tag arms)
+                        if self.is_food(held_item) {
+                            return self.fed_food(held_item);
+                        }
+                        // THE BUCK ARM (pc 94-108 — the !isTamed gate
+                        // the makeMad walk speaks)
+                        if !self.tamed {
+                            return MobInteract::MakeMad;
+                        }
+                        // THE CHEST ARM (pc 109-137 — the !hasChest()
+                        // && is(Items.CHEST) gate the equipChest walk
+                        // arms: the setChest(true) bit the field banks,
+                        // the DONKEY_CHEST voice the caller plays, the
+                        // consume(1) the held stack the caller spends,
+                        // the 15-slot store the window serves)
+                        if !self.has_chest && held_item == "chest" {
+                            self.has_chest = true;
+                            return MobInteract::ChestEquip;
                         }
                     }
                 }
@@ -9699,6 +9962,12 @@ impl Zombie {
             // sugar/hay_block/apple/carrot feeds the tag the walk
             // admits)
             MobKind::Horse => HORSE_FOOD.contains(&held_item),
+            // THE DONKEY'S OWN FOOD GATE (javap
+            // `AbstractChestedHorse` the isFood override never carries
+            // — the AbstractHorse super's gate the HORSE_FOOD tag the
+            // shared rows answer, the donkey the same eight rows the
+            // horse's own lane wears)
+            MobKind::Donkey => HORSE_FOOD.contains(&held_item),
         }
     }
 
@@ -9924,6 +10193,16 @@ impl Zombie {
             // vanilla's own tag walk the lock the horse's body never
             // takes)
             MobKind::Horse => {
+                held_item == "golden_dandelion" && self.age < 0 && self.age_lock_particle_timer == 0
+            }
+            // THE DONKEY'S OWN ALWAYS-PASS (javap the jar's own
+            // cannot_be_age_locked.json the values speak —
+            // zombie_horse/skeleton_horse/villager the trio the tag
+            // names, the DONKEY the json never carries: the equine the
+            // zoo's kinds the same always-pass rides, the gate the
+            // vanilla's own tag walk the lock the donkey's body never
+            // takes)
+            MobKind::Donkey => {
                 held_item == "golden_dandelion" && self.age < 0 && self.age_lock_particle_timer == 0
             }
         }
@@ -10307,6 +10586,21 @@ impl Zombie {
                 // data/minecraft/loot_table/entities/horse.json the
                 // verbatim read — POOL 1 the LEATHER uniform 0..2 the
                 // set_count's own band the roll keeps, the looting
+                // ench_count_increase the client's enchant lane never
+                // arms)
+                let count = self.rng.next_int_inclusive(0, 2);
+                if count > 0 {
+                    if let Some(item) = wire_id("leather") {
+                        out.push((item, count));
+                    }
+                }
+            }
+            MobKind::Donkey => {
+                // THE DONKEY'S OWN POOL (the jar's
+                // data/minecraft/loot_table/entities/donkey.json the
+                // verbatim read — POOL 1 the LEATHER uniform 0..2 the
+                // set_count's own band the roll keeps, the horse's own
+                // shape the same rows wear, the looting
                 // ench_count_increase the client's enchant lane never
                 // arms)
                 let count = self.rng.next_int_inclusive(0, 2);
@@ -10802,19 +11096,20 @@ pub const CREATURE_PACK_MAX: i32 = 4;
 pub const CREATURE_CLUSTER_SIZE: i32 = 4;
 
 /// THE BIOME'S OWN WEIGHTED ROWS (the plains `MobSpawnSettings` the
-/// classic table keeps: sheep 12, pig 10, chicken 10, cow 8, horse 5
-/// — the chicken row the drawn set the dev rounds carried, THE HORSE
-/// ROW the 26.2 jar's own
+/// classic table keeps: sheep 12, pig 10, chicken 10, cow 8, horse 5,
+/// donkey 1 — the chicken row the drawn set the dev rounds carried,
+/// THE HORSE ROW the 26.2 jar's own
 /// `data/minecraft/worldgen/biome/plains.json` creature spawner the
-/// weight-5 band speaks [the `{"minecraft:horse", weight 5,
-/// minCount 2, maxCount 6}` row the json's own list order wears —
-/// the donkey weight-1 row the unadmitted kind the registry never
-/// carries the honest absence drops, the admitted five the sum 45
-/// the roll draws]; the weighted pick the cumulative fold speaks, the
-/// vanilla list order the ranges' own walk keeps — sheep, pig,
-/// chicken, cow, horse, the nextInt(45) the total the sum speaks).
+/// weight-5 band speaks, THE DONKEY ROW the weight-1 band the same
+/// json's sixth creature row keeps [the `{"minecraft:donkey",
+/// weight 1, minCount 1, maxCount 3}` row the json's own list order
+/// wears — the DONKEY ADMISSION the kind the registry now carries,
+/// the admitted six the sum 46 the roll draws]; the weighted pick
+/// the cumulative fold speaks, the vanilla list order the ranges'
+/// own walk keeps — sheep, pig, chicken, cow, horse, donkey, the
+/// nextInt(46) the total the sum speaks).
 fn pick_creature_kind(rng: &mut Lcg) -> MobKind {
-    let roll = rng.next_int(45);
+    let roll = rng.next_int(46);
     if roll < 12 {
         MobKind::Sheep
     } else if roll < 22 {
@@ -10823,8 +11118,10 @@ fn pick_creature_kind(rng: &mut Lcg) -> MobKind {
         MobKind::Chicken
     } else if roll < 40 {
         MobKind::Cow
-    } else {
+    } else if roll < 45 {
         MobKind::Horse
+    } else {
+        MobKind::Donkey
     }
 }
 
@@ -10946,9 +11243,11 @@ pub fn try_spawn_creatures(
     // - minCount)` the drawn walk speaks: the four classic rows the
     // 4..4 band the constants keep, THE HORSE'S OWN 2..6 BAND the
     // plains json's row wears — the herd the bigger pack the band
-    // draws, the +nextInt(5) the five-wide spread answers)
+    // draws, the +nextInt(5) the five-wide spread answers, THE
+    // DONKEY'S OWN 1..3 BAND the sixth row's min/max the trio speaks)
     let (pack_min, pack_max) = match kind {
         MobKind::Horse => (2, 6),
+        MobKind::Donkey => (1, 3),
         _ => (CREATURE_PACK_MIN, CREATURE_PACK_MAX),
     };
     let attempts = pack_min + rng.next_int((1 + pack_max - pack_min) as u64);
@@ -11043,6 +11342,22 @@ pub fn try_spawn_creatures(
                 // banks: the per-body [0.4..1.0] draw the ride-jump's
                 // getJumpPower fold reads)
                 m.jump_strength = horse_generate_jump_strength(rng);
+            }
+            // THE DONKEY'S OWN FINALIZE (javap the chested chain the
+            // spawn walk serves — NO group data the chested class's
+            // own finalize arms [the AbstractHorse super's null-data
+            // arm the fresh spawn keeps], the randomizeAttributes the
+            // health draw ALONE re-arms: the [15, 30] band the
+            // `generateMaxHealth(rng::nextInt)` two-draw fold the
+            // donkey_generate_max_health walk serves, the
+            // setBaseValue the attribute banks [the per-body draw the
+            // health the m.health word reads]; the JUMP the FIXED 0.5
+            // the DONKEY_JUMP_STRENGTH const the chested row keeps —
+            // no jump draw the walk spends, the chest bit the FALSE
+            // default the equipChest walk the later arm serves)
+            if kind == MobKind::Donkey {
+                m.health = donkey_generate_max_health(rng);
+                m.jump_strength = DONKEY_JUMP_STRENGTH;
             }
             // THE GROUP DATA'S OWN ARM (finalizeSpawn 15-66): the SIZE
             // gate the first member never rolls — groupSize 0 the ifle
@@ -11286,6 +11601,7 @@ pub fn kind_bb_width(kind: MobKind) -> f64 {
         MobKind::WanderingTrader => WANDERING_TRADER_WIDTH,
         MobKind::TraderLlama => TRADER_LLAMA_WIDTH,
         MobKind::Horse => HORSE_WIDTH,
+        MobKind::Donkey => DONKEY_WIDTH,
     }
 }
 
@@ -19279,9 +19595,10 @@ mod tests {
             (3, 2),
             "the group arm the variant draw skips"
         );
-        // THE TABLE'S OWN HORSE ROW (the [40, 45) band the five kinds
-        // the 512-seed sweep every row draws)
-        let mut seen = [false; 5];
+        // THE TABLE'S OWN HORSE ROW (the [40, 45) band the SIX kinds
+        // the 512-seed sweep every row draws — the DONKEY'S OWN [45,
+        // 46) band the sixth row the 557 round admits)
+        let mut seen = [false; 6];
         for seed in 0u64..512 {
             let kind = pick_creature_kind(&mut Lcg::new(seed));
             match kind {
@@ -19290,12 +19607,13 @@ mod tests {
                 MobKind::Chicken => seen[2] = true,
                 MobKind::Cow => seen[3] = true,
                 MobKind::Horse => seen[4] = true,
+                MobKind::Donkey => seen[5] = true,
                 _ => panic!("the {:?} kind the creature table never admits", kind),
             }
         }
         assert!(
             seen.iter().all(|&s| s),
-            "the five rows the 512-seed sweep every kind draws"
+            "the six rows the 512-seed sweep every kind draws"
         );
         // THE WALK'S OWN HERD (the plains grass the creature lane
         // lands — the horse seed the herd the 2..6 band the pack
@@ -21793,6 +22111,7 @@ mod tests {
             MobKind::WanderingTrader => (WANDERING_TRADER_WIDTH, WANDERING_TRADER_HEIGHT),
             MobKind::TraderLlama => (TRADER_LLAMA_WIDTH, TRADER_LLAMA_HEIGHT),
             MobKind::Horse => (HORSE_WIDTH, HORSE_HEIGHT),
+            MobKind::Donkey => (DONKEY_WIDTH, DONKEY_HEIGHT),
         };
         for (k, m) in mobs.iter().enumerate() {
             let (w, h) = dims(m.kind);
@@ -21865,9 +22184,10 @@ mod tests {
         let dist = SPAWN_MIN_DIST + probe.next_f64() * (SPAWN_MAX_DIST - SPAWN_MIN_DIST);
         let ax = (32.0 + ang.cos() * dist).floor() as i32;
         let az = (32.0 + ang.sin() * dist).floor() as i32;
-        // THE KIND'S OWN ROLL (the dev-240 table the 45 the admitted
-        // rows speak — the mirror the fold re-wears)
-        let roll = probe.next_int(45);
+        // THE KIND'S OWN ROLL (the 557 table the 46 the admitted rows
+        // speak — the mirror the fold re-wears: the donkey band the
+        // [45, 46) the sixth row answers)
+        let roll = probe.next_int(46);
         let kind = if roll < 12 {
             MobKind::Sheep
         } else if roll < 22 {
@@ -21876,15 +22196,18 @@ mod tests {
             MobKind::Chicken
         } else if roll < 40 {
             MobKind::Cow
-        } else {
+        } else if roll < 45 {
             MobKind::Horse
+        } else {
+            MobKind::Donkey
         };
         // THE PACK'S OWN BOUND (the horse's 2..6 the row speaks, the
-        // four the 4..4 band the constants keep)
-        let (pmin, pmax) = if kind == MobKind::Horse {
-            (2, 6)
-        } else {
-            (CREATURE_PACK_MIN, CREATURE_PACK_MAX)
+        // DONKEY'S OWN 1..3 the sixth row's min/max keeps, the four
+        // the 4..4 band the constants wear)
+        let (pmin, pmax) = match kind {
+            MobKind::Horse => (2, 6),
+            MobKind::Donkey => (1, 3),
+            _ => (CREATURE_PACK_MIN, CREATURE_PACK_MAX),
         };
         let attempts = pmin + probe.next_int((1 + pmax - pmin) as u64);
         let mut yaws: Vec<f32> = Vec::new();
@@ -21919,6 +22242,14 @@ mod tests {
                         herd = Some(probe.next_int(7) as u8);
                     }
                     let _spots = probe.next_int(5);
+                }
+                // THE DONKEY'S OWN FINALIZE DRAW (the 557 walk the
+                // member wears — the health the [15, 30] band the TWO
+                // draws the generateMaxHealth fold spends, the jump
+                // the FIXED 0.5 the draw never spends)
+                if kind == MobKind::Donkey {
+                    let _health = probe.next_int(8);
+                    let _health2 = probe.next_int(9);
                 }
                 // THE SHEEP'S OWN COLOR DRAW (the walk the member
                 // wears — the mirror the REAL fn re-calls, the stream
@@ -26181,7 +26512,8 @@ mod tests {
     #[test]
     fn the_plains_weights_the_chicken_band_carries() {
         let n = 4000u32;
-        let (mut sheep, mut pig, mut chicken, mut cow, mut horse) = (0i32, 0i32, 0i32, 0i32, 0i32);
+        let (mut sheep, mut pig, mut chicken, mut cow, mut horse, mut donkey) =
+            (0i32, 0i32, 0i32, 0i32, 0i32, 0i32);
         for seed in 0..n {
             let mut rng = Lcg::new(seed as u64);
             match pick_creature_kind(&mut rng) {
@@ -26190,42 +26522,50 @@ mod tests {
                 MobKind::Chicken => chicken += 1,
                 MobKind::Cow => cow += 1,
                 MobKind::Horse => horse += 1,
+                MobKind::Donkey => donkey += 1,
                 other => panic!("the creature lane the zombie never draws: {other:?}"),
             }
         }
-        // the bands the weights speak: 12/45, 10/45, 10/45, 8/45,
-        // 5/45 — the horse's own weight-5 band the dev-240 row wears,
+        // the bands the weights speak: 12/46, 10/46, 10/46, 8/46,
+        // 5/46, 1/46 — the horse's own weight-5 band the dev-240 row
+        // wears, THE DONKEY'S OWN weight-1 band the 557 row answers,
         // +-400 the random walk's tolerance the other tests keep
         for (name, band, lo, hi) in [
             (
                 "sheep",
                 sheep,
-                (n * 12 / 45) as i32 - 400,
-                (n * 12 / 45) as i32 + 400,
+                (n * 12 / 46) as i32 - 400,
+                (n * 12 / 46) as i32 + 400,
             ),
             (
                 "pig",
                 pig,
-                (n * 10 / 45) as i32 - 400,
-                (n * 10 / 45) as i32 + 400,
+                (n * 10 / 46) as i32 - 400,
+                (n * 10 / 46) as i32 + 400,
             ),
             (
                 "chicken",
                 chicken,
-                (n * 10 / 45) as i32 - 400,
-                (n * 10 / 45) as i32 + 400,
+                (n * 10 / 46) as i32 - 400,
+                (n * 10 / 46) as i32 + 400,
             ),
             (
                 "cow",
                 cow,
-                (n * 8 / 45) as i32 - 400,
-                (n * 8 / 45) as i32 + 400,
+                (n * 8 / 46) as i32 - 400,
+                (n * 8 / 46) as i32 + 400,
             ),
             (
                 "horse",
                 horse,
-                (n * 5 / 45) as i32 - 400,
-                (n * 5 / 45) as i32 + 400,
+                (n * 5 / 46) as i32 - 400,
+                (n * 5 / 46) as i32 + 400,
+            ),
+            (
+                "donkey",
+                donkey,
+                (n * 1 / 46) as i32 - 60,
+                (n * 1 / 46) as i32 + 160,
             ),
         ] {
             assert!(

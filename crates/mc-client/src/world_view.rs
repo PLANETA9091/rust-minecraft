@@ -2435,6 +2435,14 @@ pub struct LiveContainer {
     /// (the click packet's stateId lane; the server uses it to spot a
     /// stale client and correct it).
     pub state_id: i32,
+    /// THE MOUNT WINDOW'S OWN COLUMNS WORD (javap 26.2
+    /// `MountScreenOpen.inventoryColumns` the dedicated packet's own
+    /// lane the model's MountScreenOpen arm banks — the plain horse
+    /// the base class's `iconst_0` answers, the chested donkey the
+    /// `hasChest() ? 5 : 0` law the 15-seat window the
+    /// `getInventorySize(columns) = columns * 3` menu speaks). The
+    /// non-mount windows the 0 the field never reads.
+    pub mount_columns: i32,
     /// THE MENU'S OWN DATA SLOTS (the Set Data packet's projection —
     /// the furnace progress family's store): the id-indexed words the
     /// store banks (the furnace's four: lit remaining, lit total,
@@ -4413,6 +4421,105 @@ pub fn predict_horse_quick_move(slots: &[(i32, i32)], src: usize) -> Vec<(usize,
     changed
 }
 
+/// THE CHESTED MOUNT'S OWN QUICK-MOVE ROUTING (javap 26.2
+/// `AbstractMountInventoryMenu.quickMoveStack` the 53-slot chested
+/// walk the donkey window serves — the same fold the plain predictor
+/// keeps, the MOUNT CONTAINER'S OWN 15 the boundary re-keys): the
+/// `k = 2 + mountContainer.getContainerSize()` = 17 the boundary
+/// banks [pc 43-54], the mount-side src < 17 the whole player bank
+/// the move wears [pc 56-84 — the 17..53 rows the forward order
+/// keeps], the player-side arms the same precedence the plain walk
+/// speaks: the ARMOR SEAT the empty-only mayPlace gate pre-keys [pc
+/// 85-124 — the DONKEY the canUseSlot(BODY) false the tag's
+/// CAN_WEAR_HORSE_ARMOR row the body never carries — the caller's
+/// armor_may_place word the gate rides, the FALSE the donkey's own
+/// verdict the lane never arms], the SADDLE SEAT the same gate [pc
+/// 125-164], the STORAGE LANE the mountContainer's own rows the
+/// move wears [pc 165-187 — the 2..17 rows the merge+empty the
+/// generic move answers, NO empty-only gate the storage lane keeps],
+/// the shift lanes the k+27/k+36 boundaries re-key [pc 190-267 — the
+/// hotbar 44..53 the main 17..44 the move wears, the main the
+/// hotbar row the reverse answers]. The EMPTY return the failed walk
+/// wears; the cursor is NOT the quick-move's lane.
+pub fn predict_horse_quick_move_chested(
+    slots: &[(i32, i32)],
+    src: usize,
+    armor_may_place: bool,
+) -> Vec<(usize, (i32, i32))> {
+    let src_item = slots.get(src).copied().unwrap_or((0, 0));
+    if src_item.1 <= 0 {
+        return Vec::new(); // the hasItem gate — nothing to move
+    }
+    let mut rows = slots.to_vec();
+    let mut remaining = src_item.1;
+    let mut changed: Vec<(usize, (i32, i32))> = Vec::new();
+    let moved = if src < 17 {
+        // THE MOUNT SIDE'S OWN RANGE (pc 56-84 — the whole player bank
+        // the move wears, the forward order the bytecode keeps)
+        furnace_move_item_stack_to(&mut rows, src, &mut remaining, &mut changed, 17, 53, false)
+    } else if armor_may_place && rows.get(1).map_or(false, |s| s.1 <= 0) {
+        // THE ARMOR SEAT'S OWN FILL (pc 85-124 — the empty-only
+        // mayPlace gate pre-keys; the DONKEY's own verdict the
+        // caller's word banks — the false the lane never arms)
+        furnace_move_item_stack_to(&mut rows, src, &mut remaining, &mut changed, 1, 2, false)
+    } else if rows.get(0).map_or(false, |s| s.1 <= 0) && horse_seat_may_place(0, src_item.0) {
+        // THE SADDLE SEAT'S OWN FILL (pc 125-164 — the second attempt
+        // the same gate wears)
+        furnace_move_item_stack_to(&mut rows, src, &mut remaining, &mut changed, 0, 1, false)
+    } else {
+        // THE STORAGE LANE'S OWN MOVE (pc 165-187 — the mountContainer
+        // the 2..17 rows the merge+empty the generic move answers)
+        furnace_move_item_stack_to(&mut rows, src, &mut remaining, &mut changed, 2, 17, false)
+    };
+    if moved {
+        // the quickMoveStack's own SUCCESS arm — the same tail the
+        // plain walk keeps
+        return finish_quick_move(rows, src, src_item, remaining, changed);
+    }
+    // THE SHIFT LANES (pc 190-267 — the k+27/k+36 boundaries the
+    // re-keys wear: the hotbar 44..53 the main 17..44 the move wears,
+    // the main the hotbar row the reverse answers)
+    let mut remaining = src_item.1;
+    let mut rows = slots.to_vec();
+    let mut changed: Vec<(usize, (i32, i32))> = Vec::new();
+    let moved = if (44..53).contains(&src) {
+        // THE HOTBAR'S OWN LANE (pc 208-237 — the main grid the move
+        // wears)
+        furnace_move_item_stack_to(&mut rows, src, &mut remaining, &mut changed, 17, 44, false)
+    } else if (17..44).contains(&src) {
+        // THE MAIN GRID'S OWN LANE (pc 238-267 — the hotbar row the
+        // move wears)
+        furnace_move_item_stack_to(&mut rows, src, &mut remaining, &mut changed, 44, 53, false)
+    } else {
+        false
+    };
+    if !moved {
+        return Vec::new(); // the EMPTY return the failed walk wears
+    }
+    finish_quick_move(rows, src, src_item, remaining, changed)
+}
+
+/// THE QUICK-MOVE'S OWN TAIL (the src's own drained remainder the
+/// changed map's front seat wears — the plain walk's own fold the
+/// chested re-wears).
+fn finish_quick_move(
+    rows: Vec<(i32, i32)>,
+    src: usize,
+    src_item: (i32, i32),
+    remaining: i32,
+    mut changed: Vec<(usize, (i32, i32))>,
+) -> Vec<(usize, (i32, i32))> {
+    let _ = rows;
+    let src_new = if remaining > 0 {
+        (src_item.0, remaining)
+    } else {
+        (0, 0)
+    };
+    if src_new != src_item {
+        changed.insert(0, (src, src_new));
+    }
+    changed
+}
 /// The component patch's OWN bundle rows (the set-slot sync's
 /// projection, shared by both container lanes): the slots whose
 /// component patch carries the `bundle_contents` value — the slot's
@@ -4456,6 +4563,14 @@ pub(crate) fn open_container_view(model: &WorldModel) -> Option<LiveContainer> {
     // keyed with the entries' (id, count) pairs, the wire order kept.
     let bundle_rows = bundle_rows_of(&oc.slots);
     Some(LiveContainer {
+        // THE MOUNT COLUMNS' OWN RIDE (the store's own word the
+        // projection carries — the MountScreenOpen birth the model
+        // banks, the non-mount windows the 0 the field never reads)
+        mount_columns: if oc.menu_type_id == crate::world_model::MENU_TYPE_MOUNT {
+            oc.mount_columns
+        } else {
+            0
+        },
         id: oc.id,
         menu_type_id: oc.menu_type_id,
         slots: oc.slots.iter().map(|s| (s.item_id, s.count)).collect(),

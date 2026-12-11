@@ -5462,10 +5462,22 @@ fn the_egg_the_throw_the_arc_the_hit_wears() {
     for _ in 0..40 {
         app.update();
     }
+    // THE HATCHED COHORT (the eggs' own chicks the throw arc the
+    // player's own cell lands — the creature beat's own packs the
+    // SPAWN_MIN_DIST ring the 24-block floor keeps, the distance
+    // filter the hatched cohort the arc's own distance answers)
+    let (bx, bz) = app
+        .body
+        .as_ref()
+        .map(|b| (b.x, b.z))
+        .unwrap_or((0.0, 0.0));
     let chicks: Vec<&crate::mob::Zombie> = app
         .mobs
         .iter()
-        .filter(|m| m.kind == crate::mob::MobKind::Chicken)
+        .filter(|m| {
+            m.kind == crate::mob::MobKind::Chicken
+                && (m.x - bx) * (m.x - bx) + (m.z - bz) * (m.z - bz) < 64.0
+        })
         .collect();
     assert!(
         chicks.iter().all(|m| m.age < 0),

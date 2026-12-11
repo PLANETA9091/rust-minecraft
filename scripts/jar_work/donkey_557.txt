@@ -1,0 +1,95 @@
+Compiled from "Donkey.java"
+public class net.minecraft.world.entity.animal.equine.Donkey extends net.minecraft.world.entity.animal.equine.AbstractChestedHorse {
+  public net.minecraft.world.entity.animal.equine.Donkey(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.equine.Donkey>, net.minecraft.world.level.Level);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #1                  // Method net/minecraft/world/entity/animal/equine/AbstractChestedHorse."<init>":(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V
+         6: return
+
+  protected net.minecraft.sounds.SoundEvent getAmbientSound();
+    Code:
+         0: getstatic     #7                  // Field net/minecraft/sounds/SoundEvents.DONKEY_AMBIENT:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  protected net.minecraft.sounds.SoundEvent getAngrySound();
+    Code:
+         0: getstatic     #13                 // Field net/minecraft/sounds/SoundEvents.DONKEY_ANGRY:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  protected net.minecraft.sounds.SoundEvent getDeathSound();
+    Code:
+         0: getstatic     #16                 // Field net/minecraft/sounds/SoundEvents.DONKEY_DEATH:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  protected net.minecraft.sounds.SoundEvent getEatingSound();
+    Code:
+         0: getstatic     #19                 // Field net/minecraft/sounds/SoundEvents.DONKEY_EAT:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource);
+    Code:
+         0: getstatic     #22                 // Field net/minecraft/sounds/SoundEvents.DONKEY_HURT:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  public boolean canMate(net.minecraft.world.entity.animal.Animal);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: if_acmpne     7
+         5: iconst_0
+         6: ireturn
+         7: aload_1
+         8: instanceof    #25                 // class net/minecraft/world/entity/animal/equine/Donkey
+        11: ifne          21
+        14: aload_1
+        15: instanceof    #27                 // class net/minecraft/world/entity/animal/equine/Horse
+        18: ifeq          44
+        21: aload_0
+        22: invokevirtual #29                 // Method canParent:()Z
+        25: ifeq          42
+        28: aload_1
+        29: checkcast     #33                 // class net/minecraft/world/entity/animal/equine/AbstractHorse
+        32: invokevirtual #35                 // Method net/minecraft/world/entity/animal/equine/AbstractHorse.canParent:()Z
+        35: ifeq          42
+        38: iconst_1
+        39: goto          43
+        42: iconst_0
+        43: ireturn
+        44: iconst_0
+        45: ireturn
+
+  protected void playJumpSound();
+    Code:
+         0: aload_0
+         1: getstatic     #36                 // Field net/minecraft/sounds/SoundEvents.DONKEY_JUMP:Lnet/minecraft/sounds/SoundEvent;
+         4: ldc           #39                 // float 0.4f
+         6: fconst_1
+         7: invokevirtual #40                 // Method playSound:(Lnet/minecraft/sounds/SoundEvent;FF)V
+        10: return
+
+  public net.minecraft.world.entity.AgeableMob getBreedOffspring(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.AgeableMob);
+    Code:
+         0: aload_2
+         1: instanceof    #27                 // class net/minecraft/world/entity/animal/equine/Horse
+         4: ifeq          13
+         7: getstatic     #44                 // Field net/minecraft/world/entity/EntityTypes.MULE:Lnet/minecraft/world/entity/EntityType;
+        10: goto          16
+        13: getstatic     #50                 // Field net/minecraft/world/entity/EntityTypes.DONKEY:Lnet/minecraft/world/entity/EntityType;
+        16: astore_3
+        17: aload_3
+        18: aload_1
+        19: getstatic     #53                 // Field net/minecraft/world/entity/EntitySpawnReason.BREEDING:Lnet/minecraft/world/entity/EntitySpawnReason;
+        22: invokevirtual #59                 // Method net/minecraft/world/entity/EntityType.create:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/EntitySpawnReason;)Lnet/minecraft/world/entity/Entity;
+        25: checkcast     #33                 // class net/minecraft/world/entity/animal/equine/AbstractHorse
+        28: astore        4
+        30: aload         4
+        32: ifnull        42
+        35: aload_0
+        36: aload_2
+        37: aload         4
+        39: invokevirtual #65                 // Method setOffspringAttributes:(Lnet/minecraft/world/entity/AgeableMob;Lnet/minecraft/world/entity/animal/equine/AbstractHorse;)V
+        42: aload         4
+        44: areturn
+}
