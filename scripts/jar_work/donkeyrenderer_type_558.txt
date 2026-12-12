@@ -1,0 +1,109 @@
+Compiled from "DonkeyRenderer.java"
+public final class net.minecraft.client.renderer.entity.DonkeyRenderer$Type extends java.lang.Enum<net.minecraft.client.renderer.entity.DonkeyRenderer$Type> {
+  public static final net.minecraft.client.renderer.entity.DonkeyRenderer$Type DONKEY;
+
+  public static final net.minecraft.client.renderer.entity.DonkeyRenderer$Type DONKEY_BABY;
+
+  public static final net.minecraft.client.renderer.entity.DonkeyRenderer$Type MULE;
+
+  public static final net.minecraft.client.renderer.entity.DonkeyRenderer$Type MULE_BABY;
+
+  private final net.minecraft.resources.Identifier texture;
+
+  private final net.minecraft.client.model.geom.ModelLayerLocation model;
+
+  private static final net.minecraft.client.renderer.entity.DonkeyRenderer$Type[] $VALUES;
+
+  public static net.minecraft.client.renderer.entity.DonkeyRenderer$Type[] values();
+    Code:
+         0: getstatic     #16                 // Field $VALUES:[Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+         3: invokevirtual #20                 // Method "[Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;".clone:()Ljava/lang/Object;
+         6: checkcast     #21                 // class "[Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;"
+         9: areturn
+
+  public static net.minecraft.client.renderer.entity.DonkeyRenderer$Type valueOf(java.lang.String);
+    Code:
+         0: ldc           #1                  // class net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+         2: aload_0
+         3: invokestatic  #25                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+         6: checkcast     #1                  // class net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+         9: areturn
+
+  private net.minecraft.client.renderer.entity.DonkeyRenderer$Type(net.minecraft.resources.Identifier, net.minecraft.client.model.geom.ModelLayerLocation);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokespecial #31                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+         6: aload_0
+         7: aload_3
+         8: putfield      #35                 // Field texture:Lnet/minecraft/resources/Identifier;
+        11: aload_0
+        12: aload         4
+        14: putfield      #39                 // Field model:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        17: return
+
+  private static net.minecraft.client.renderer.entity.DonkeyRenderer$Type[] $values();
+    Code:
+         0: iconst_4
+         1: anewarray     #1                  // class net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+         4: dup
+         5: iconst_0
+         6: getstatic     #3                  // Field DONKEY:Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+         9: aastore
+        10: dup
+        11: iconst_1
+        12: getstatic     #7                  // Field DONKEY_BABY:Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+        15: aastore
+        16: dup
+        17: iconst_2
+        18: getstatic     #10                 // Field MULE:Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+        21: aastore
+        22: dup
+        23: iconst_3
+        24: getstatic     #13                 // Field MULE_BABY:Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+        27: aastore
+        28: areturn
+
+  static {};
+    Code:
+         0: new           #1                  // class net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+         3: dup
+         4: ldc           #43                 // String DONKEY
+         6: iconst_0
+         7: ldc           #44                 // String textures/entity/horse/donkey.png
+         9: invokestatic  #46                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        12: getstatic     #52                 // Field net/minecraft/client/model/geom/ModelLayers.DONKEY:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        15: invokespecial #56                 // Method "<init>":(Ljava/lang/String;ILnet/minecraft/resources/Identifier;Lnet/minecraft/client/model/geom/ModelLayerLocation;)V
+        18: putstatic     #3                  // Field DONKEY:Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+        21: new           #1                  // class net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+        24: dup
+        25: ldc           #59                 // String DONKEY_BABY
+        27: iconst_1
+        28: ldc           #60                 // String textures/entity/horse/donkey_baby.png
+        30: invokestatic  #46                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        33: getstatic     #62                 // Field net/minecraft/client/model/geom/ModelLayers.DONKEY_BABY:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        36: invokespecial #56                 // Method "<init>":(Ljava/lang/String;ILnet/minecraft/resources/Identifier;Lnet/minecraft/client/model/geom/ModelLayerLocation;)V
+        39: putstatic     #7                  // Field DONKEY_BABY:Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+        42: new           #1                  // class net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+        45: dup
+        46: ldc           #64                 // String MULE
+        48: iconst_2
+        49: ldc           #65                 // String textures/entity/horse/mule.png
+        51: invokestatic  #46                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        54: getstatic     #67                 // Field net/minecraft/client/model/geom/ModelLayers.MULE:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        57: invokespecial #56                 // Method "<init>":(Ljava/lang/String;ILnet/minecraft/resources/Identifier;Lnet/minecraft/client/model/geom/ModelLayerLocation;)V
+        60: putstatic     #10                 // Field MULE:Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+        63: new           #1                  // class net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+        66: dup
+        67: ldc           #69                 // String MULE_BABY
+        69: iconst_3
+        70: ldc           #70                 // String textures/entity/horse/mule_baby.png
+        72: invokestatic  #46                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        75: getstatic     #72                 // Field net/minecraft/client/model/geom/ModelLayers.MULE_BABY:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        78: invokespecial #56                 // Method "<init>":(Ljava/lang/String;ILnet/minecraft/resources/Identifier;Lnet/minecraft/client/model/geom/ModelLayerLocation;)V
+        81: putstatic     #13                 // Field MULE_BABY:Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+        84: invokestatic  #74                 // Method $values:()[Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+        87: putstatic     #16                 // Field $VALUES:[Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+        90: return
+}

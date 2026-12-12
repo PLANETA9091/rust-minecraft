@@ -61240,6 +61240,370 @@ fn the_donkey_the_census_the_chest_the_15_seat_window_wear() {
     }
 }
 
+/// THE MULE'S OWN SIBLING TEST (javap 26.2 the mule_558.txt the
+/// `Mule extends AbstractChestedHorse` chain the chested sibling's
+/// own rows bank — the EntityTypes clinit's MULE registration pc
+/// 3998-4047 the taller frame the sized(1.3964844f, 1.6f) pair the
+/// eyeHeight(1.52f) the explicit fold answers, the Mule classfile's
+/// own MULE_* getstatics the voices speak, the chested super's own
+/// attributes the base chain keeps, the DonkeyModel's MULE_SCALE
+/// 0.92f bake the whole transform scales — the mule.png/mule_baby.png
+/// rows the DonkeyRenderer$Type's own MULE ctors the sha1 pins draw):
+/// the census the rows pin, the chest walk the equipChest chain the
+/// same verdict serves, the 0.92 mesh the scaled numbers pin, the
+/// bred-only body the natural spawn walk never draws.
+#[test]
+fn the_mule_the_sibling_the_092_ride_wears() {
+    let id = |name: &str| mc_registry::item_id_by_name(name).unwrap();
+    let chest = id("chest");
+    let leather = id("leather");
+
+    // ===== CENSUS ARM A — THE REGISTRATION'S OWN ROWS (javap the
+    // EntityTypes clinit's MULE block pc 3998-4047 the
+    // entitytypes_558.txt banks — the CREATURE category the builder
+    // of call speaks, the taller frame the sized pair keeps, the
+    // chested super's own rows the attributes wear)
+    {
+        let k = crate::mob::MobKind::Mule;
+        assert_eq!(
+            k.mob_category(),
+            crate::mob::MobCategory::Creature,
+            "the CREATURE category the registration wears"
+        );
+        assert_eq!(k.wire_name(), "minecraft:mule", "the wire name");
+        assert_eq!(
+            crate::mob::MobKind::from_wire_name("minecraft:mule"),
+            crate::mob::MobKind::Mule,
+            "the admission the wire name draws"
+        );
+        assert_eq!(k.eye_height(), 1.52, "the eyeHeight(1.52f) the row keeps");
+        assert_eq!(k.max_health(), 53.0, "the chested base the supplier keeps");
+        assert_eq!(
+            k.movement_speed(),
+            0.17499999701976776,
+            "the chested override the 0.175 word speaks"
+        );
+        assert_eq!(
+            k.panic_speed(),
+            None,
+            "no PanicGoal the Mule classfile's own absence keeps"
+        );
+        assert_eq!(
+            k.stroll_speed(),
+            0.7,
+            "the equine stroll the super table keeps"
+        );
+        assert_eq!(
+            crate::mob::kind_bb_width(k),
+            crate::mob::MULE_WIDTH,
+            "the sized(1.3964844f, 1.6f) pair the consts bank"
+        );
+        assert_eq!(
+            crate::mob::MULE_WIDTH,
+            crate::mob::DONKEY_WIDTH,
+            "the SAME width the equine box keeps"
+        );
+        assert!(
+            crate::mob::MULE_HEIGHT > crate::mob::DONKEY_HEIGHT,
+            "the taller frame the donkey's 1.5 the contrast keeps"
+        );
+        assert!(
+            crate::mob::is_jumpable_mount(k),
+            "the jumpable family the chested sibling joins"
+        );
+        // the voices (javap `Mule.getAmbientSound`/`getHurtSound`/
+        // `getDeathSound`/`getEatingSound`/`getAngrySound` the
+        // getstatic pairs the mule_558.txt banks — NO baby split the
+        // mule's own rows speak)
+        let mut m = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 5);
+        m.kind = crate::mob::MobKind::Mule;
+        assert_eq!(
+            m.voice_event(crate::mob::VoiceSlot::Ambient),
+            "entity.mule.ambient",
+            "the ambient word the row keeps"
+        );
+        assert_eq!(
+            m.voice_event(crate::mob::VoiceSlot::Hurt),
+            "entity.mule.hurt",
+            "the hurt word the row keeps"
+        );
+        assert_eq!(
+            m.voice_event(crate::mob::VoiceSlot::Death),
+            "entity.mule.death",
+            "the death word the row keeps"
+        );
+        assert_eq!(
+            m.eat_voice(),
+            Some("entity.mule.eat"),
+            "the eat word the MULE_EAT getstatic keeps"
+        );
+        assert_eq!(
+            m.angry_voice(),
+            Some("entity.mule.angry"),
+            "the angry word the MULE_ANGRY getstatic keeps"
+        );
+        // the food gate (the HORSE_FOOD tag the chested super's own
+        // walk the Mule classfile never re-speaks)
+        assert!(m.is_food("golden_apple"), "the golden apple the tag admits");
+        assert!(m.is_food("hay_block"), "the hay the tag admits");
+        assert!(!m.is_food("wheat_seeds"), "the seeds the tag refuses");
+        assert!(!m.has_chest, "the chest bit the ctor's false wears");
+    }
+
+    // ===== BREED-ONLY ARM B — THE NATURAL SPAWN'S OWN ABSENCE (the
+    // plains json the mule's own row never names — the bred-only
+    // body the natural spawn walk never draws, the 46-roll the six
+    // bands the mule's own row the absence keeps)
+    for seed in 0u64..4096 {
+        assert_ne!(
+            pick_kind(seed),
+            crate::mob::MobKind::Mule,
+            "seed {seed} the bred-only body the spawn walk never draws"
+        );
+    }
+
+    // ===== CHEST WALK ARM C — THE EQUIPCHEST'S OWN CHAIN (javap
+    // `AbstractChestedHorse.mobInteract` 0-144 the chested chain the
+    // Mule classfile the override never re-speaks — the same
+    // makeMad-before-chest order the untamed body the chest never
+    // equips, the tamed body the equipChest walk the SUCCESS verdict
+    // carries, the chested sneak the columns-5 window the bit arms)
+    {
+        let mut app = App::new(27);
+        app.enter_world();
+        let size = app.offline_world.as_ref().unwrap().size_blocks();
+        let c = size / 2;
+        let top = app.spawn_y;
+        let mut mule = crate::mob::Zombie::new(9, c as f64 + 0.5, top as f64, c as f64 + 0.5, 11);
+        mule.kind = crate::mob::MobKind::Mule;
+        mule.tamed = true;
+        mule.on_ground = true;
+        app.mobs.push(mule);
+        let body_y = top as f64 + crate::mob::MULE_HEIGHT as f32 as f64;
+        app.body = Some(crate::body::PlayerBody::new(
+            c as f64 + 0.5,
+            body_y,
+            c as f64 + 0.5,
+            0.0,
+            90.0,
+        ));
+        // THE UNTAMED BODY THE CHEST NEVER EQUIPS (the makeMad arm the
+        // !isTamed gate serves BEFORE the chest arm — the buck the
+        // press answers, the chest bit the field never banks)
+        app.mobs[0].tamed = false;
+        app.inventory.items[0] = (chest, 3);
+        app.selected_hotbar = 0;
+        assert!(
+            app.on_right_press(0, 0),
+            "the untamed press the makeMad verdict consumes"
+        );
+        assert!(
+            !app.mobs[0].has_chest,
+            "the untamed body the chest never banks"
+        );
+        assert!(app.swing.swinging, "the SUCCESS the swing starts");
+        app.swing = crate::hand::SwingState::default();
+        // THE TAMED BODY THE CHEST ARMS (the equipChest walk the
+        // setChest(true) + the MULE_CHEST voice the kind's own row
+        // plays + the consume(1) + the createInventory chain the
+        // SUCCESS verdict carries — the split the held stack ONE off,
+        // the tail the hand keeps)
+        app.mobs[0].tamed = true;
+        assert!(
+            app.on_right_press(0, 0),
+            "the chest press the verdict consumes"
+        );
+        assert!(app.mobs[0].has_chest, "the chest bit the equipChest arms");
+        assert_eq!(
+            app.inventory.items[0],
+            (chest, 2),
+            "the consume(1) the held stack ONE off"
+        );
+        assert!(app.swing.swinging, "the SUCCESS the swing starts");
+        // THE CHESTED SNEAK THE CHESTED WINDOW OPENS (the
+        // getInventoryColumns `hasChest() ? 5 : 0` law the open arm
+        // reads — the 53-slot grid the columns word lays)
+        app.shift_down = true;
+        assert!(
+            app.on_right_press(0, 0),
+            "the tamed+sneak press the GUI verdict consumes"
+        );
+        assert_eq!(app.screen, ScreenKind::Horse, "the GUI the verdict opens");
+        assert_eq!(
+            app.horse_columns, 5,
+            "the chested mule the columns-5 window the bit arms"
+        );
+        app.on_escape();
+    }
+
+    // ===== MESH ARM D — THE 0.92 BAKE'S OWN NUMBERS (javap the
+    // DonkeyModel's MULE_SCALE 0.92f the ConstantValue the -v dump
+    // banks — the SAME createBodyLayer walk the scaling transformer
+    // the whole mesh answers: the pivots AND the origins AND the
+    // sizes the 0.92 factor multiplies, the inflate the scale never
+    // touches, the DONKEY_TRANSFORMER the same ears + the chest pair
+    // the modifyMesh wears)
+    {
+        let mut state = crate::avatar::QuadrupedState {
+            yaw_deg: 0.0,
+            pitch_deg: 0.0,
+            head_yaw_off_deg: 0.0,
+            walk_pos: 0.0,
+            walk_speed: 0.0,
+            age_ticks: 1.0,
+            death_time: 0.0,
+        };
+        let parts = crate::avatar::build_donkey_parts_scaled(&state, true, 0.92);
+        let s = 0.92f32;
+        assert_eq!(parts.len(), 6, "the equine census the parts wear");
+        assert_eq!(
+            parts[0].pivot,
+            [0.0, 11.0 * s, 5.0 * s],
+            "the body pivot the MULE_SCALE bake multiplies"
+        );
+        assert_eq!(
+            parts[0].cubes[0].size,
+            [10.0 * s, 10.0 * s, 22.0 * s],
+            "the body box the scaled extents keep"
+        );
+        assert_eq!(
+            parts[0].cubes[0].inflate, 0.05,
+            "the inflate the scale never touches"
+        );
+        // the SIBLING'S OWN CONTRAST (the donkey's 0.87 the same walk
+        // the smaller fold answers — the two bakes the SAME part
+        // census wear, the pivots the factor the words split)
+        let donkey_parts = crate::avatar::build_donkey_parts(&state, true);
+        assert_eq!(
+            parts.len(),
+            donkey_parts.len(),
+            "the same part census the two bakes wear"
+        );
+        assert!(
+            parts[0].pivot[1] > donkey_parts[0].pivot[1],
+            "the 0.92 body rides the taller bake — the 0.87 the sibling's own fold keeps"
+        );
+        // the LONG EARS (the head's children the same replace wears)
+        assert_eq!(
+            parts[1].children.len(),
+            2,
+            "the ear children the replace wears"
+        );
+        assert_eq!(
+            parts[1].children[0].pivot,
+            [1.25 * s, -10.0 * s, 4.0 * s],
+            "the left ear the scaled pivot keeps"
+        );
+        assert_eq!(
+            parts[1].children[0].cubes[0].size,
+            [2.0 * s, 7.0 * s, 1.0 * s],
+            "the long ear 2x7x1 the scaled box keeps"
+        );
+        // the CHEST PAIR (the body's own children the hasChest gate
+        // arms — the zRot ∓PI/2 the side-hung boxes wear)
+        assert_eq!(
+            parts[0].children.len(),
+            3,
+            "the chested body the tail + the pair wear"
+        );
+        assert_eq!(
+            parts[0].children[1].cubes[0].tex,
+            (26.0, 21.0),
+            "the chest box the (26, 21) uv row banks"
+        );
+        assert_eq!(
+            parts[0].children[1].cubes[0].size,
+            [8.0 * s, 8.0 * s, 3.0 * s],
+            "the chest box 8x8x3 the scaled box keeps"
+        );
+        // the chestless body the pair never wears
+        state.age_ticks = 1.0;
+        let bare_parts = crate::avatar::build_donkey_parts_scaled(&state, false, 0.92);
+        assert_eq!(
+            bare_parts[0].children.len(),
+            1,
+            "the chestless body the tail alone wears"
+        );
+    }
+
+    // ===== RENDER ARM E — THE MULE'S OWN SKINS THE SHA1 SET DRAWS
+    // (javap the DonkeyRenderer$Type's own MULE ctors the clinit pc
+    // 42-84 banks — the mule.png/mule_baby.png rows the sha1 pins the
+    // load verifies, the chest pair the quads count arms, the pixel
+    // rows the adult/baby pair the words split)
+    {
+        let mule = crate::avatar::MuleModel::load(&assets_root());
+        let mule = mule.expect("the two-skin set the sha1 rows the extract serves");
+        let state = crate::avatar::QuadrupedState {
+            yaw_deg: 0.0,
+            pitch_deg: 0.0,
+            head_yaw_off_deg: 0.0,
+            walk_pos: 0.0,
+            walk_speed: 0.0,
+            age_ticks: 1.0,
+            death_time: 0.0,
+        };
+        let feet = crate::math::Vec3::new(0.0, 0.0, 0.0);
+        let bare = mule.quads(&state, false, feet, 0.0, 0.0);
+        let chested = mule.quads(&state, true, feet, 0.0, 0.0);
+        assert!(
+            chested.len() > bare.len(),
+            "the chest pair the hasChest gate the quads arms"
+        );
+        assert_eq!(
+            chested.len() - bare.len(),
+            6 * 2,
+            "the TWO chest boxes the six faces each wears"
+        );
+        // the adult/baby pixel rows (the MULE row the adult's own
+        // words keep, the MULE_BABY row the split wears — the two
+        // skins the distinct bytes the (0, 0) texel answers, the
+        // opaque body's own word the alpha carries)
+        let adult0 = mule.pixel(false, 0.0, 0.0);
+        let baby0 = mule.pixel(true, 0.0, 0.0);
+        assert!(
+            adult0 != [0, 0, 0, 0] || baby0 != [0, 0, 0, 0],
+            "the (0, 0) texel the decoded rows keep"
+        );
+    }
+
+    // ===== LOOT ARM F — THE MULE.JSON'S OWN POOL (the jar's
+    // data/minecraft/loot_table/entities/mule.json the verbatim read
+    // — the LEATHER uniform 0..2 the roll keeps, the donkey's own
+    // shape the same rows wear)
+    {
+        let mut zeros = 0i32;
+        let mut twos = 0i32;
+        for seed in 0u64..512 {
+            let mut z = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 40_000 + seed);
+            z.kind = crate::mob::MobKind::Mule;
+            z.health = 0.0;
+            let loot = z.death_loot(false);
+            let got_leather = loot
+                .iter()
+                .find(|(item, _)| *item == leather)
+                .map(|(_, n)| *n)
+                .unwrap_or(0);
+            assert!(got_leather <= 2, "the leather count the uniform band keeps");
+            if got_leather == 0 {
+                zeros += 1;
+            }
+            if got_leather == 2 {
+                twos += 1;
+            }
+        }
+        assert!(
+            zeros > 100,
+            "the zero roll the band's own third keeps ({zeros})"
+        );
+        assert!(
+            twos > 100,
+            "the two roll the band's own third keeps ({twos})"
+        );
+        let _ = chest; // the chest id the chest walk's own press wore
+    }
+}
+
 /// THE SPAWN WALK'S OWN PICK MIRROR (the table's own fold the test's
 /// own replay serves — the 46-roll the six bands the 557 row keeps).
 fn pick_kind(seed: u64) -> crate::mob::MobKind {

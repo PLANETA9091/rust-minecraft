@@ -1481,6 +1481,56 @@ pub enum MobKind {
     /// pins draw, the wire name the drawn-name honesty the admission
     /// rides.
     Donkey,
+    /// THE MULE'S OWN KIND (javap 26.2 `Mule extends
+    /// AbstractChestedHorse` the equine chain the donkey_557 census
+    /// banks — the chested sibling the same chain the mule's own
+    /// classfile 2933 bytes the voices the breed tail alone speaks:
+    /// `createBaseChestedHorseAttributes` the base chain rides — the
+    /// `createBaseHorseAttributes` MAX_HEALTH 53.0 the base keeps,
+    /// the `add(MOVEMENT_SPEED, 0.17499999701976776)` the chested
+    /// override replaces, the `add(JUMP_STRENGTH, 0.5)` the FIXED
+    /// jump the chested row banks — the randomizeAttributes the
+    /// chested super's own walk the health draw ALONE re-arms: the
+    /// Mule classfile the override never re-speaks, the
+    /// `generateMaxHealth(rng::nextInt)` fold the [15, 30] band the
+    /// two draws wear, the jump the walk never touches). The
+    /// registration the EntityTypes clinit's MULE block arms (pc
+    /// 3998-4047 the entitytypes_558.txt banks — the
+    /// sized(1.3964844f, 1.6f) pair the taller frame the donkey's
+    /// 1.5 the contrast keeps, the eyeHeight(1.52f) the explicit
+    /// fold answers, the passengerAttachments([1.2125f]) the seat
+    /// height the builder banks, the clientTrackingRange(8) the
+    /// donkey's own range the builder keeps, the CREATURE category
+    /// the same registration wears — NO plains row the mule's own
+    /// body the spawn json never names: the mule the BRED-ONLY
+    /// body the natural spawn walk never draws). The voices the
+    /// Mule classfile's own getstatics speak — the
+    /// MULE_AMBIENT/MULE_HURT/MULE_DEATH/MULE_EAT/MULE_ANGRY
+    /// SoundEvents the getters return, the `entity.mule.*` ids the
+    /// sounds.json rows bank — the `playJumpSound` the MULE_JUMP
+    /// `playSound(0.4f, 1.0f)` fold the jump arm banks, the
+    /// `playChestEquipsSound` the MULE_CHEST voice the
+    /// `1.0 + (r - r) * 0.2` pitch walk the chest arm serves, the
+    /// `getBreedOffspring` the EntityTypes.MULE the breeding tail
+    /// creates. The CHEST the chested super's own arms the window
+    /// serves (the same equipChest walk the setChest(true) + the
+    /// MULE_CHEST voice + the consume(1) + the createInventory
+    /// chain the mobInteract pc 127-137 banks — the Mule classfile
+    /// the override never re-speaks, the chested chain the super's
+    /// own rows the mule's body wears), the
+    /// `getInventoryColumns()` the `hasChest() ? 5 : 0` law the
+    /// 15-seat window the same numbering speaks. The mule's own
+    /// MESH the DonkeyModel the MULE_SCALE 0.92f the bake the
+    /// whole transform scales — the SAME createBodyLayer walk the
+    /// 0.92 factor multiplies (the pivots AND the origins AND the
+    /// sizes the const's own fold speaks, the inflate the scale
+    /// never touches), the chest pair + the long ears the same
+    /// DONKEY_TRANSFORMER the modifyMesh walk wears — the
+    /// mule.png/mule_baby.png rows the DonkeyRenderer$Type's own
+    /// MULE/MULE_BABY ctors bank (the clinit pc 42-84 the
+    /// donkeyrenderer_type_558.txt speaks), the sha1 pins draw,
+    /// the wire name the drawn-name honesty the admission rides.
+    Mule,
 }
 
 /// THE MOB CATEGORY'S OWN CENSUS SLICE (javap the 26.2 jar the
@@ -1554,6 +1604,19 @@ impl MobKind {
             MobKind::Pig | MobKind::Cow | MobKind::Sheep | MobKind::Chicken | MobKind::Wolf => {
                 MobCategory::Creature
             }
+            // THE MULE'S OWN CREATURE WORD (javap the EntityTypes
+            // clinit's MULE registration pc 4006-4009 the
+            // entitytypes_558.txt banks — the `MobCategory.CREATURE`
+            // arg the `EntityType$Builder.of` call the mule row
+            // speaks, the bred-only body the natural spawn walk
+            // never draws the category row the census keeps)
+            MobKind::Mule => MobCategory::Creature,
+            // THE MULE'S OWN CREATURE WORD (javap the EntityTypes
+            // clinit's MULE registration pc 4006-4009 the
+            // entitytypes_558.txt banks — the `MobCategory.CREATURE`
+            // arg the `EntityType$Builder.of` call the mule row
+            // speaks, the bred-only body the natural spawn walk
+            // never draws the category row the census keeps)
             // THE WANDERER'S OWN CREATURE WORD (the villager family
             // the registration arms — the AbstractVillager chain the
             // CREATURE category keeps, the wanderer the same word
@@ -1635,6 +1698,13 @@ impl MobKind {
             // the sha1 the census pins draws, the chest pair the
             // hasChest word the later rounds re-wear)
             MobKind::Donkey
+        } else if name == "minecraft:mule" {
+            // THE MULE'S OWN ADMISSION (the Add Entity name the
+            // wire's `minecraft:mule` word the chested sibling the
+            // merge renders — the DonkeyModel the MULE_SCALE 0.92
+            // bake the sha1 the census pins draws, the chest pair
+            // the hasChest word the same gate arms)
+            MobKind::Mule
         } else {
             MobKind::Zombie
         }
@@ -1664,6 +1734,10 @@ impl MobKind {
             MobKind::TraderLlama => "minecraft:trader_llama",
             MobKind::Horse => "minecraft:horse",
             MobKind::Donkey => "minecraft:donkey",
+            // THE MULE'S OWN ID (the chested sibling's own row the
+            // same table the selector reads — the mule census the
+            // wire name speaks)
+            MobKind::Mule => "minecraft:mule",
         }
     }
 
@@ -1768,6 +1842,12 @@ impl MobKind {
             // (1.425f) the third ldc_w the sized triple keeps, the
             // equine sight line the explicit fold answers)
             MobKind::Donkey => 1.425,
+            // THE MULE'S OWN SIGHT LINE (javap the EntityTypes
+            // clinit's MULE registration pc 4021-4024 the
+            // entitytypes_558.txt banks — the eyeHeight(1.52f) the
+            // ldc_w the builder chain keeps, the taller frame the
+            // 1.6 height the sight line the explicit fold answers)
+            MobKind::Mule => 1.52,
         }
     }
 
@@ -1852,6 +1932,13 @@ impl MobKind {
             // walk never touches (the FIXED 0.5 the chested row
             // keeps)
             MobKind::Donkey => 53.0,
+            // THE MULE'S OWN BASE (javap `Mule extends
+            // AbstractChestedHorse` the mule_558.txt banks — the
+            // chested super's createBaseChestedHorseAttributes the
+            // MAX_HEALTH add never re-arms, the AbstractHorse base
+            // the 53.0 the same row keeps, the chested randomize
+            // the health draw ALONE re-arms)
+            MobKind::Mule => 53.0,
         }
     }
 
@@ -1915,6 +2002,13 @@ impl MobKind {
             // the equine family keeps, the None the honest lane
             // wears)
             MobKind::Donkey => None,
+            // THE MULE'S OWN PANIC ABSENCE (javap `Mule extends
+            // AbstractChestedHorse` the mule_558.txt banks — the
+            // Mule classfile the registerGoals override never
+            // carries, the AbstractHorse super's goal table the
+            // same absence the equine family keeps, the None the
+            // honest lane wears)
+            MobKind::Mule => None,
         }
     }
 
@@ -1979,6 +2073,14 @@ impl MobKind {
             // value REPLACES, the donkey's own 0.175 word the supplier
             // registers)
             MobKind::Donkey => 0.17499999701976776,
+            // THE MULE'S OWN CHESTED SPEED (javap `Mule extends
+            // AbstractChestedHorse` the mule_558.txt banks — the
+            // chested super's createBaseChestedHorseAttributes the
+            // `add(Attributes.MOVEMENT_SPEED, 0.17499999701976776)`
+            // the SAME builder re-adds — the later add the value
+            // REPLACES, the mule's own 0.175 word the supplier
+            // registers)
+            MobKind::Mule => 0.17499999701976776,
         }
     }
 
@@ -2044,6 +2146,12 @@ impl MobKind {
             // WaterAvoidingRandomStrollGoal(this, 0.7d) the prio-7
             // walk the AbstractHorse table keeps)
             MobKind::Donkey => 0.7,
+            // THE MULE'S OWN STROLL (javap the equine super's goal
+            // table the same census banks — the Mule classfile the
+            // registerGoals override never carries, the
+            // WaterAvoidingRandomStrollGoal(this, 0.7d) the prio-7
+            // walk the AbstractHorse table keeps)
+            MobKind::Mule => 0.7,
         }
     }
 
@@ -2173,6 +2281,15 @@ impl MobKind {
             (MobKind::Donkey, VoiceSlot::Ambient) => "entity.donkey.ambient",
             (MobKind::Donkey, VoiceSlot::Hurt) => "entity.donkey.hurt",
             (MobKind::Donkey, VoiceSlot::Death) => "entity.donkey.death",
+            // THE MULE'S OWN ROWS (javap `Mule.getAmbientSound` /
+            // `getHurtSound` / `getDeathSound` the 26.2 bytecode the
+            // mule_558.txt banks — the MULE_AMBIENT/MULE_HURT/
+            // MULE_DEATH SoundEvents the getstatic pair the bodies
+            // keep, the `entity.mule.*` ids the sounds.json rows
+            // wear — NO baby split the mule's own rows speak)
+            (MobKind::Mule, VoiceSlot::Ambient) => "entity.mule.ambient",
+            (MobKind::Mule, VoiceSlot::Hurt) => "entity.mule.hurt",
+            (MobKind::Mule, VoiceSlot::Death) => "entity.mule.death",
         }
     }
 
@@ -2296,6 +2413,20 @@ impl MobKind {
             // Entity.playStepSound(pos, state) base impl the block
             // walk keeps
             MobKind::Donkey => {
+                use mc_registry::generated::block_sounds as bs;
+                let idx = bs::sound_index(under?)?;
+                let (volume, pitch) =
+                    crate::sound::Lane::Step.fold(bs::SOUND_VOLUME[idx], bs::SOUND_PITCH[idx]);
+                Some((crate::sound::Lane::Step.event_of(idx), volume, pitch))
+            }
+            // THE MULE'S BASE LAW — the playStepSound override the
+            // Mule classfile never carries (javap `Mule extends
+            // AbstractChestedHorse` the mule_558.txt banks — the
+            // method table the override never names, the equine the
+            // base walk the same absence keeps, the
+            // Entity.playStepSound(pos, state) base impl the block
+            // walk keeps)
+            MobKind::Mule => {
                 use mc_registry::generated::block_sounds as bs;
                 let idx = bs::sound_index(under?)?;
                 let (volume, pitch) =
@@ -2592,6 +2723,15 @@ pub const DONKEY_HEIGHT: f64 = 1.5;
 /// own [0.4..1.0] genetics the family's contrast keeps).
 pub const DONKEY_JUMP_STRENGTH: f32 = 0.5;
 
+/// THE MULE'S OWN BOX (javap the EntityTypes clinit's MULE
+/// registration pc 4012-4018 the entitytypes_558.txt banks — the
+/// sized(1.3964844f, 1.6f) pair the ldc_w pair the builder chain
+/// speaks: the SAME width the equine box keeps, the TALLER frame
+/// the donkey's 1.5 the contrast wears — the kind table's arms
+/// read).
+pub const MULE_WIDTH: f64 = 1.3964844;
+pub const MULE_HEIGHT: f64 = 1.6;
+
 /// THE DONKEY'S OWN HEALTH GENETICS (javap
 /// `AbstractChestedHorse.randomizeAttributes` 0-25 the chested
 /// javap banks — the `generateMaxHealth(rng::nextInt)` the
@@ -2615,7 +2755,7 @@ pub fn donkey_generate_max_health(rng: &mut Lcg) -> f32 {
 /// CAN_EQUIP_SADDLE tag both kinds carry — the controlled predicate
 /// and the ride lanes the family's own gate reads).
 pub fn is_jumpable_mount(kind: MobKind) -> bool {
-    matches!(kind, MobKind::Horse | MobKind::Donkey)
+    matches!(kind, MobKind::Horse | MobKind::Donkey | MobKind::Mule)
 }
 
 /// THE TRADER LLAMA'S OWN DESPAWN SEED (javap `TraderLlama.<init>`
@@ -6460,6 +6600,12 @@ impl Zombie {
             // chain speaks, the equine box the DONKEY_ consts bank,
             // the chested family the taller frame the 1.5 row wears)
             MobKind::Donkey => (DONKEY_WIDTH, DONKEY_HEIGHT),
+            // THE MULE'S OWN SIZED LAW (javap the EntityTypes
+            // clinit's MULE registration pc 4012-4018 — the
+            // sized(1.3964844f, 1.6f) the ldc_w pair the builder
+            // chain speaks, the equine box the MULE_ consts bank,
+            // the taller frame the 1.6 row wears)
+            MobKind::Mule => (MULE_WIDTH, MULE_HEIGHT),
         };
         // THE BABY'S OWN DIMENSIONS (javap `Sheep.getDefaultDimensions`
         // the isBaby arm the dump names — the half-sized box the baby
@@ -9252,6 +9398,12 @@ impl Zombie {
             // NO baby split the donkey's own row speaks, the baby the
             // same word the horse's baby pair never shares)
             MobKind::Donkey => Some("entity.donkey.eat"),
+            // THE MULE'S OWN EAT WORD (javap `Mule.getEatingSound`
+            // the 26.2 bytecode the mule_558.txt banks — the
+            // MULE_EAT SoundEvent the getstatic pair the body keeps,
+            // the `entity.mule.eat` id the sounds.json row wears —
+            // NO baby split the mule's own row speaks)
+            MobKind::Mule => Some("entity.mule.eat"),
             // the Sheep/Cow the base's own empty playEatingSound law
             // speaks — no eat row the sound sets name
             _ => None,
@@ -9281,6 +9433,12 @@ impl Zombie {
             // keeps, the `entity.donkey.angry` id the sounds.json row
             // wears — NO baby split the donkey's own row speaks)
             MobKind::Donkey => Some("entity.donkey.angry"),
+            // THE MULE'S OWN ANGRY WORD (javap `Mule.getAngrySound`
+            // the 26.2 bytecode the mule_558.txt banks — the
+            // MULE_ANGRY SoundEvent the getstatic pair the body
+            // keeps, the `entity.mule.angry` id the sounds.json row
+            // wears — NO baby split the mule's own row speaks)
+            MobKind::Mule => Some("entity.mule.angry"),
             _ => None,
         }
     }
@@ -9369,11 +9527,14 @@ impl Zombie {
                 }
                 self.horse_super_chain(held_item, sneak)
             }
-            // THE DONKEY'S OWN INTERACT WALK (javap
+            // THE CHESTED FAMILY'S OWN INTERACT WALK (javap
             // `AbstractChestedHorse.mobInteract` 0-144 the 26.2
             // bytecode the chested javap banks — the CHESTED override
-            // the Donkey's own classfile never re-speaks, the chain
-            // the fold keeps): the pre-check `loc3 = !(isBaby() ||
+            // the Donkey's AND the Mule's own classfiles never
+            // re-speak, the chain the fold keeps — the Mule extends
+            // AbstractChestedHorse the mule_558.txt banks, the
+            // chested chain the super's own rows the mule's body
+            // wears): the pre-check `loc3 = !(isBaby() ||
             // (isTamed() && sneak))` pc 0-26 arms, the super fall
             // `isVehicle() || loc3 || (isBaby() && holding
             // GOLDEN_DANDELION)` pc 27-61 the AbstractHorse chain the
@@ -9397,7 +9558,7 @@ impl Zombie {
             // own pre-check: the chested own arms the NOT-(tamed+sneak)
             // body serves, the tamed non-sneak chest hand the equip
             // walk the no-sneak press answers).
-            _ if self.kind == MobKind::Donkey => {
+            _ if self.kind == MobKind::Donkey || self.kind == MobKind::Mule => {
                 let loc3 = !self.is_baby() && self.tamed && sneak;
                 let baby = self.is_baby();
                 let to_super = self.passenger.is_some()
@@ -9968,6 +10129,11 @@ impl Zombie {
             // shared rows answer, the donkey the same eight rows the
             // horse's own lane wears)
             MobKind::Donkey => HORSE_FOOD.contains(&held_item),
+            // THE MULE'S OWN FOOD GATE (javap `AbstractChestedHorse
+            // .isFood` the chested super's own walk the Mule classfile
+            // never re-speaks — the HORSE_FOOD tag the shared rows
+            // answer, the mule the same golden rows the press feeds)
+            MobKind::Mule => HORSE_FOOD.contains(&held_item),
         }
     }
 
@@ -10203,6 +10369,16 @@ impl Zombie {
             // vanilla's own tag walk the lock the donkey's body never
             // takes)
             MobKind::Donkey => {
+                held_item == "golden_dandelion" && self.age < 0 && self.age_lock_particle_timer == 0
+            }
+            // THE MULE'S OWN ALWAYS-PASS (javap the jar's own
+            // cannot_be_age_locked.json the values speak —
+            // zombie_horse/skeleton_horse/villager the trio the tag
+            // names, the MULE the json never carries: the equine the
+            // zoo's kinds the same always-pass rides, the gate the
+            // vanilla's own tag walk the lock the mule's body never
+            // takes)
+            MobKind::Mule => {
                 held_item == "golden_dandelion" && self.age < 0 && self.age_lock_particle_timer == 0
             }
         }
@@ -10601,6 +10777,21 @@ impl Zombie {
                 // verbatim read — POOL 1 the LEATHER uniform 0..2 the
                 // set_count's own band the roll keeps, the horse's own
                 // shape the same rows wear, the looting
+                // ench_count_increase the client's enchant lane never
+                // arms)
+                let count = self.rng.next_int_inclusive(0, 2);
+                if count > 0 {
+                    if let Some(item) = wire_id("leather") {
+                        out.push((item, count));
+                    }
+                }
+            }
+            MobKind::Mule => {
+                // THE MULE'S OWN POOL (the jar's
+                // data/minecraft/loot_table/entities/mule.json the
+                // verbatim read — POOL 1 the LEATHER uniform 0..2 the
+                // set_count's own band the roll keeps, the donkey's
+                // own shape the same rows wear, the looting
                 // ench_count_increase the client's enchant lane never
                 // arms)
                 let count = self.rng.next_int_inclusive(0, 2);
@@ -11602,6 +11793,7 @@ pub fn kind_bb_width(kind: MobKind) -> f64 {
         MobKind::TraderLlama => TRADER_LLAMA_WIDTH,
         MobKind::Horse => HORSE_WIDTH,
         MobKind::Donkey => DONKEY_WIDTH,
+        MobKind::Mule => MULE_WIDTH,
     }
 }
 
@@ -22112,6 +22304,7 @@ mod tests {
             MobKind::TraderLlama => (TRADER_LLAMA_WIDTH, TRADER_LLAMA_HEIGHT),
             MobKind::Horse => (HORSE_WIDTH, HORSE_HEIGHT),
             MobKind::Donkey => (DONKEY_WIDTH, DONKEY_HEIGHT),
+            MobKind::Mule => (MULE_WIDTH, MULE_HEIGHT),
         };
         for (k, m) in mobs.iter().enumerate() {
             let (w, h) = dims(m.kind);

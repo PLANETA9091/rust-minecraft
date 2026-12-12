@@ -2993,6 +2993,10 @@ fn mob_kind_entity_id(kind: crate::mob::MobKind) -> &'static str {
         // table the selector reads — the donkey census the wire name
         // speaks)
         crate::mob::MobKind::Donkey => "minecraft:donkey",
+        // THE MULE'S OWN ID (the chested sibling's own row the same
+        // table the selector reads — the mule census the wire name
+        // speaks)
+        crate::mob::MobKind::Mule => "minecraft:mule",
     }
 }
 
@@ -9093,6 +9097,15 @@ pub struct App {
     /// chest pair the hasChest gate arms; `None` = the donkey never
     /// renders, the honest missing-asset law the other models keep)
     pub donkey_model: Option<crate::avatar::DonkeyModel>,
+    /// THE MULE'S OWN BAKE (javap `DonkeyModel` the MULE_SCALE 0.92f
+    /// the ConstantValue the -v dump banks — the SAME createBodyLayer
+    /// walk the 0.92 factor multiplies: the long ears the same
+    /// replace wears, the chest pair the same gate arms; the
+    /// DonkeyRenderer$Type's own MULE/MULE_BABY rows the
+    /// mule.png/mule_baby.png pair the clinit banks; `None` = the
+    /// mule never renders, the honest missing-asset law the other
+    /// models keep)
+    pub mule_model: Option<crate::avatar::MuleModel>,
     /// THE HORSE MARKINGS LAYER'S OWN BAKE (javap `HorseMarkingLayer`
     /// the 26.2 bytecode banks — the same-model overlay pass the
     /// LOCATION_BY_MARKINGS map serves: the four kinds x the
@@ -13884,6 +13897,7 @@ impl App {
             llama_model: None,
             horse_model: None,
             donkey_model: None,
+            mule_model: None,
             horse_markings_model: None,
             sheep_wool_model: None,
             sheep_wool_undercoat_model: None,
@@ -55653,16 +55667,27 @@ impl App {
                         // `playChestEquipsSound()` the DONKEY_CHEST
                         // voice the `1.0 + (r - r) * 0.2` pitch fold
                         // plays, the `stack.consume(1, player)` the
-                        // held stack ONE off, the `createInventory()`'
+                        // held stack ONE off, the `createInventory()`
                         // the 15-slot store the fresh birth speaks, the
                         // SUCCESS return the CLIENT swing the verdict
                         // carries). The chest voice the
-                        // playChestEquipsSound walk speaks —
-                        // entity.donkey.chest the sounds.json row the
-                        // DONKEY_CHEST SoundEvent banks; the consume
+                        // playChestEquipsSound walk speaks, the consume
                         // the split's own shape the Saddle arm keeps.
+                        // THE VOICE THE KIND'S OWN ROW SPEAKS (javap
+                        // `AbstractChestedHorse.playChestEquipsSound` the
+                        // chested super the DONKEY's own override the
+                        // DONKEY_CHEST getstatic serves, the Mule's own
+                        // override the MULE_CHEST getstatic the
+                        // mule_558.txt banks — the `entity.donkey.chest`
+                        // / `entity.mule.chest` ids the sounds.json rows
+                        // wear, the kind's own word the chest arm plays)
+                        let chest_word = if self.mobs[i].kind == crate::mob::MobKind::Mule {
+                            "entity.mule.chest"
+                        } else {
+                            "entity.donkey.chest"
+                        };
                         self.sounds
-                            .play_voice(self.frame, "entity.donkey.chest", 1.0, 1.0);
+                            .play_voice(self.frame, chest_word, 1.0, 1.0);
                         if self.live_held.is_some() {
                             // THE WIRE'S OWN STORE (the server's consume
                             // the truth carries)
@@ -96329,6 +96354,12 @@ impl App {
         if self.donkey_model.is_none() {
             self.donkey_model = crate::avatar::DonkeyModel::load(&jar_root);
         }
+        // THE MULE'S OWN LAZY LOAD (the two-skin set the same cache
+        // keeps — the load's sha1 verdict its own lane, the failed set
+        // the honest unseen keeps while the donkey draws)
+        if self.mule_model.is_none() {
+            self.mule_model = crate::avatar::MuleModel::load(&jar_root);
+        }
         // THE MARKINGS LAYER'S OWN LAZY LOAD (the eight-row set the
         // same cache keeps — the load's sha1 verdict its own lane, the
         // failed set the honest unseen keeps while the coat draws)
@@ -96462,6 +96493,7 @@ impl App {
         let llama_model = self.llama_model.as_ref();
         let horse_model = self.horse_model.as_ref();
         let donkey_model = self.donkey_model.as_ref();
+        let mule_model = self.mule_model.as_ref();
         let horse_markings_model = self.horse_markings_model.as_ref();
         // the variants' honesty is ITS OWN lane: a failed variant skin
         // keeps only that variant's birds unseen, the temperate keeps
@@ -96766,6 +96798,45 @@ impl App {
                     (
                         quads,
                         Box::new(move |u, v| donkey.pixel(baby, u, v)),
+                    )
+                }
+                crate::mob::MobKind::Mule => {
+                    // THE MULE'S OWN EQUINE WALK (javap `DonkeyModel`
+                    // the MULE_SCALE 0.92f the ConstantValue the -v
+                    // dump banks — the SAME createBodyLayer walk the
+                    // DONKEY_TRANSFORMER the modifyMesh wears, the
+                    // `MeshTransformer.scaling(MULE_SCALE)` tail the
+                    // whole bake the 0.92 factor multiplies [the
+                    // pivots AND the origins AND the sizes the const's
+                    // own fold speaks, the inflate the scale never
+                    // touches — the donkey's 0.87 the sibling's own
+                    // contrast keeps]). THE MULE'S OWN TEXTURE
+                    // (DonkeyRenderer's adultTexture/babyTexture pair
+                    // — the Type enum's own MULE/MULE_BABY rows the
+                    // `textures/entity/horse/mule(+_baby).png` the
+                    // clinit pc 42-84 the donkeyrenderer_type_558.txt
+                    // banks, the getTextureLocation walk the isBaby
+                    // word the pair picks). THE CHEST PAIR the
+                    // hasChest word the quads gate arms (the same
+                    // setupAnim bits the port's parts vec serves).
+                    let Some(mule) = mule_model else {
+                        continue; // the mule skins failed their sha1 — this body stays unseen
+                    };
+                    let state = crate::avatar::QuadrupedState {
+                        yaw_deg: mob.yaw,
+                        pitch_deg: head_pitch,
+                        head_yaw_off_deg: head_yaw,
+                        walk_pos: mob.walk.position_at(self.partial_tick),
+                        walk_speed: mob.walk.speed_at(self.partial_tick),
+                        age_ticks: mob.age_ticks as f32 + 0.5,
+                        death_time: mob.death_time_at(self.partial_tick),
+                    };
+                    let baby = mob.is_baby();
+                    let has_chest = mob.has_chest;
+                    let quads = mule.quads(&state, has_chest, feet, cam.yaw, cam.pitch);
+                    (
+                        quads,
+                        Box::new(move |u, v| mule.pixel(baby, u, v)),
                     )
                 }
                 crate::mob::MobKind::Sheep => {
@@ -97667,6 +97738,15 @@ impl App {
                 crate::mob::MobKind::Donkey => (
                     crate::mob::DONKEY_WIDTH as f32,
                     crate::mob::DONKEY_HEIGHT as f32,
+                ),
+                // THE MULE'S OWN SIZED LAW (javap the EntityTypes
+                // clinit's MULE registration pc 4012-4018 — the
+                // sized(1.3964844f, 1.6f) the ldc_w pair the builder
+                // chain speaks, the same consts the box_for arm
+                // banks)
+                crate::mob::MobKind::Mule => (
+                    crate::mob::MULE_WIDTH as f32,
+                    crate::mob::MULE_HEIGHT as f32,
                 ),
             };
             let (bbox_w, bbox_h) = if mob.is_baby() {

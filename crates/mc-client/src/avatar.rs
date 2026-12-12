@@ -3264,6 +3264,17 @@ const DONKEY_RUNTIME_PATHS: [&str; 2] = ["entity/horse/donkey.png", "entity/hors
 /// names — the mule the later round wears.
 const DONKEY_SCALE: f32 = 0.87;
 
+/// THE MULE'S OWN BAKE SCALE (javap `DonkeyModel.MULE_SCALE` the
+/// ConstantValue float 0.92f the -v dump banks — the SAME
+/// `createBodyLayer(float)` tail the `MeshTransformer.scaling(f)`
+/// apply the whole bake answers: the ModelLayers.MULE bake the
+/// createBodyLayer(MULE_SCALE) call serves [the DonkeyRenderer$Type's
+/// MULE row the ModelLayers.MULE the clinit banks], the pivots AND
+/// the cube origins AND the cube sizes the factor multiplies — the
+/// donkey's 0.87 the sibling's own contrast keeps — the
+/// CubeDeformation inflation the scale never touches).
+const MULE_SCALE: f32 = 0.92;
+
 /// The donkey's equine model — the 26.2 `DonkeyModel.createBodyLayer`'s
 /// own numbers, bytecode-proven off the official jar (scripts/
 /// jar_work/donkeymodel_557.txt the census banks): the
@@ -3391,6 +3402,141 @@ impl DonkeyModel {
 /// state.hasChest` bits the port's parts vec serves — the chestless
 /// body the pair never wears).
 pub(crate) fn build_donkey_parts(state: &QuadrupedState, has_chest: bool) -> Vec<Part> {
+    build_donkey_parts_scaled(state, has_chest, DONKEY_SCALE)
+}
+
+/// THE MULE SKIN TEXTURES' OWN SHA1S (the 26.2 jar's verbatim bytes,
+/// hashed by scripts over the extracted `entity/horse/mule*.png`
+/// rows) — the DonkeyRenderer$Type enum the clinit's OWN MULE ctors
+/// bank (pc 42-60 the MULE row the `textures/entity/horse/mule.png`
+/// Identifier serves, pc 63-84 the MULE_BABY row the
+/// `textures/entity/horse/mule_baby.png` the same walk banks — the
+/// getTextureLocation walk the isBaby word the pair picks). The load
+/// gate every other model speaks: a drifted extract keeps the mule
+/// unseen, the honest missing-asset law.
+const MULE_PNG_SHA1S: [&str; 2] = [
+    "02b74977582f918c3d38d0330a55f9cc22d926db", // adult (the MULE row)
+    "27927eae6717d413b2a6101a3507654cc26db500", // baby (the MULE_BABY row)
+];
+
+/// THE MULE SKIN TEXTURES' OWN RUNTIME PATHS (the
+/// DonkeyRenderer$Type's `textures/entity/horse/mule*.png` rows the
+/// enum's own MULE ctors keep — the bare jar layout the load root
+/// reads).
+const MULE_RUNTIME_PATHS: [&str; 2] = ["entity/horse/mule.png", "entity/horse/mule_baby.png"];
+
+/// The mule's equine model — the 26.2 `DonkeyModel.createBodyLayer`
+/// bake AT THE MULE_SCALE the ModelLayers.MULE layer serves (the
+/// SAME DONKEY_TRANSFORMER the modifyMesh walk the long ears + the
+/// chest pair wears, the `MeshTransformer.scaling(MULE_SCALE)` tail
+/// the whole bake the 0.92 factor multiplies — the pivots AND the
+/// origins AND the sizes the const's own fold speaks, the inflate
+/// the scale never touches): the mule the chested sibling the
+/// donkey's own mesh the 0.92 re-bake wears. The skins the
+/// DonkeyRenderer$Type's own MULE rows the sha1 pins verify — one
+/// drifted row the honest None the unseen keeps.
+pub struct MuleModel {
+    /// the adult + the baby skins the is_baby split wears (the
+    /// DonkeyRenderer's adultTexture/babyTexture pair the Type enum
+    /// banks)
+    adult: Vec<u8>,
+    baby: Vec<u8>,
+}
+
+impl MuleModel {
+    /// Load + sha1-verify both skins (the pair the renderer wears —
+    /// one missing row the None keeps, the mule never renders).
+    /// `None` = the mule never renders (the same honesty the other
+    /// paths speak: the renderer must not lie about its data).
+    pub fn load(root: &Path) -> Option<MuleModel> {
+        let mut skins: [Vec<u8>; 2] = Default::default();
+        for (i, (path, sha1)) in MULE_RUNTIME_PATHS
+            .iter()
+            .zip(MULE_PNG_SHA1S.iter())
+            .enumerate()
+        {
+            let bytes = std::fs::read(root.join(path)).ok()?;
+            let digest = sha1::Sha1::digest(&bytes);
+            if hex::encode(digest) != *sha1 {
+                return None;
+            }
+            let (w, h, rgba) = decode_rgba(&bytes).ok()?;
+            if w != 64 || h != 64 || rgba.len() != 64 * 64 * 4 {
+                return None;
+            }
+            skins[i] = rgba;
+        }
+        Some(MuleModel {
+            adult: std::mem::take(&mut skins[0]),
+            baby: std::mem::take(&mut skins[1]),
+        })
+    }
+
+    /// The skin's pixel at (u, v) — the RGBA row-major words, v down
+    /// (the 64x64 layout's own stride the load verified; u/v clamp to
+    /// the 64 the square layout keeps). The baby the mule_baby row
+    /// the is_baby split answers (the getTextureLocation walk the
+    /// DonkeyRenderState.isBaby word serves).
+    pub fn pixel(&self, baby: bool, u: f32, v: f32) -> [u8; 4] {
+        let tex = if baby { &self.baby } else { &self.adult };
+        let (uu, vv) = (u.clamp(0.0, 63.999_9), v.clamp(0.0, 63.999_9));
+        let x = uu as usize;
+        let y = vv as usize;
+        let o = (y * 64 + x) * 4;
+        [tex[o], tex[o + 1], tex[o + 2], tex[o + 3]]
+    }
+
+    /// THE POSED RENDER: the world-space textured quads of the mule
+    /// at `state` — the SAME entity chain fold the donkey speaks
+    /// (one law, every living model), the equine's own parts beneath
+    /// AT THE MULE_SCALE (the chest pair the has_chest gate alone
+    /// arms — the setupAnim's own visible bits the port's parts vec
+    /// serves).
+    pub fn quads(
+        &self,
+        state: &QuadrupedState,
+        has_chest: bool,
+        feet: Vec3,
+        cam_yaw: f32,
+        cam_pitch: f32,
+    ) -> Vec<AvatarQuad> {
+        let parts = build_donkey_parts_scaled(state, has_chest, MULE_SCALE);
+        let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
+        let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 10);
+        let ident = Mat4::IDENT;
+        for part in &parts {
+            collect_part(
+                part,
+                &ident,
+                &fold_point,
+                &fold_normal,
+                cam_yaw,
+                cam_pitch,
+                &mut out,
+            );
+        }
+        out
+    }
+}
+
+/// The chested equine's parts AT THE BAKE'S OWN SCALE — the donkey's
+/// 0.87 AND the mule's 0.92 the same walk the bake factor picks (the
+/// `createBodyLayer(float)` tail the scaling transformer the whole
+/// mesh answers): the horse's own walk the DONKEY_TRANSFORMER bake
+/// re-wears: the SAME head clamp/pitch/bob fold, the SAME leg
+/// diagonal + tail drift the AbstractEquineModel setupAnim speaks
+/// (the donkey's AND the mule's own classfiles the override never
+/// carry — the chest bits the pair's visible flags alone arm). The
+/// factor every pivot AND origin AND size multiplies (the
+/// MeshTransformer.scaling law the census banks); the chest pair the
+/// has_chest gate alone lays (the setupAnim's `visible =
+/// state.hasChest` bits the port's parts vec serves — the chestless
+/// body the pair never wears).
+pub(crate) fn build_donkey_parts_scaled(
+    state: &QuadrupedState,
+    has_chest: bool,
+    s: f32,
+) -> Vec<Part> {
     let pos = state.walk_pos;
     let speed = state.walk_speed;
     // THE HEAD'S OWN WALK (the clamp + the pitch rad + the bob — the
@@ -3413,9 +3559,10 @@ pub(crate) fn build_donkey_parts(state: &QuadrupedState, has_chest: bool) -> Vec
     let tail_x = 0.523_598_8 + speed * 0.75;
     let tail_drift_y = speed * age_scale;
     let tail_drift_z = speed * 2.0 * age_scale;
-    // THE DONKEY_SCALE'S OWN FOLD (the MeshTransformer.scaling law —
-    // the const the every pivot AND origin AND size multiplies)
-    let s = DONKEY_SCALE;
+    // THE BAKE FACTOR'S OWN FOLD (the MeshTransformer.scaling law —
+    // the caller's own bake factor the every pivot AND origin AND
+    // size multiplies — the donkey's 0.87 AND the mule's 0.92 the
+    // same walk the const's own fold speaks)
     let leg_cube = Cube {
         tex: (48.0, 21.0),
         origin: [-3.0 * s, -1.01 * s, -1.0 * s],

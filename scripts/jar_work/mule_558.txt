@@ -1,0 +1,72 @@
+Compiled from "Mule.java"
+public class net.minecraft.world.entity.animal.equine.Mule extends net.minecraft.world.entity.animal.equine.AbstractChestedHorse {
+  public net.minecraft.world.entity.animal.equine.Mule(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.equine.Mule>, net.minecraft.world.level.Level);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #1                  // Method net/minecraft/world/entity/animal/equine/AbstractChestedHorse."<init>":(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V
+         6: return
+
+  protected net.minecraft.sounds.SoundEvent getAmbientSound();
+    Code:
+         0: getstatic     #7                  // Field net/minecraft/sounds/SoundEvents.MULE_AMBIENT:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  protected net.minecraft.sounds.SoundEvent getAngrySound();
+    Code:
+         0: getstatic     #13                 // Field net/minecraft/sounds/SoundEvents.MULE_ANGRY:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  protected net.minecraft.sounds.SoundEvent getDeathSound();
+    Code:
+         0: getstatic     #16                 // Field net/minecraft/sounds/SoundEvents.MULE_DEATH:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  protected net.minecraft.sounds.SoundEvent getEatingSound();
+    Code:
+         0: getstatic     #19                 // Field net/minecraft/sounds/SoundEvents.MULE_EAT:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource);
+    Code:
+         0: getstatic     #22                 // Field net/minecraft/sounds/SoundEvents.MULE_HURT:Lnet/minecraft/sounds/SoundEvent;
+         3: areturn
+
+  protected void playJumpSound();
+    Code:
+         0: aload_0
+         1: getstatic     #25                 // Field net/minecraft/sounds/SoundEvents.MULE_JUMP:Lnet/minecraft/sounds/SoundEvent;
+         4: ldc           #28                 // float 0.4f
+         6: fconst_1
+         7: invokevirtual #29                 // Method playSound:(Lnet/minecraft/sounds/SoundEvent;FF)V
+        10: return
+
+  protected void playChestEquipsSound();
+    Code:
+         0: aload_0
+         1: getstatic     #35                 // Field net/minecraft/sounds/SoundEvents.MULE_CHEST:Lnet/minecraft/sounds/SoundEvent;
+         4: fconst_1
+         5: aload_0
+         6: getfield      #38                 // Field random:Lnet/minecraft/util/RandomSource;
+         9: invokeinterface #42,  1           // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        14: aload_0
+        15: getfield      #38                 // Field random:Lnet/minecraft/util/RandomSource;
+        18: invokeinterface #42,  1           // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        23: fsub
+        24: ldc           #48                 // float 0.2f
+        26: fmul
+        27: fconst_1
+        28: fadd
+        29: invokevirtual #29                 // Method playSound:(Lnet/minecraft/sounds/SoundEvent;FF)V
+        32: return
+
+  public net.minecraft.world.entity.AgeableMob getBreedOffspring(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.AgeableMob);
+    Code:
+         0: getstatic     #49                 // Field net/minecraft/world/entity/EntityTypes.MULE:Lnet/minecraft/world/entity/EntityType;
+         3: aload_1
+         4: getstatic     #55                 // Field net/minecraft/world/entity/EntitySpawnReason.BREEDING:Lnet/minecraft/world/entity/EntitySpawnReason;
+         7: invokevirtual #61                 // Method net/minecraft/world/entity/EntityType.create:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/EntitySpawnReason;)Lnet/minecraft/world/entity/Entity;
+        10: checkcast     #67                 // class net/minecraft/world/entity/AgeableMob
+        13: areturn
+}
