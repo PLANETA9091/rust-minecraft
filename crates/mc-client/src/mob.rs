@@ -10785,6 +10785,40 @@ impl Zombie {
                         out.push((item, count));
                     }
                 }
+                // THE CHESTED FAMILY'S OWN DEATH CHEST (javap 26.2 the
+                // walk the chested chain banks — the
+                // LivingEntity.dropAllDeathLoot pc 35-37 the
+                // dropEquipment call AFTER the loot table's own walk
+                // orders, the AbstractChestedHorse.dropEquipment pc
+                // 5-26 the super's inventory walk FIRST serves, the
+                // `hasChest()` gate the tail answers: the
+                // `spawnAtLocation(level, Blocks.CHEST)` the chest
+                // ITEM the death spawns [the block's own item form
+                // the wire's `minecraft:chest` id the push carries],
+                // the `setChest(false)` the bit the death un-arms —
+                // the corpse's chest render the pair gate the bit's
+                // own vanish speaks, the fresh body the bit never
+                // carries). The INVENTORY'S OWN SPILL the super's
+                // walk serves (javap AbstractHorse.dropEquipment pc
+                // 5-68 — the `inventory != null` gate the every-slot
+                // `getItem(i)` loop arms, the non-empty stack the
+                // spawnAtLocation the contents the death spills, the
+                // PREVENT_EQUIPMENT-DROP enchant the client's
+                // no-component lane never arms) — the client's own
+                // store the SCREEN's memory keeps (the horse_store
+                // the window's seats the binding lane never keys
+                // per-entity), the spill the binding round's own
+                // NEXT wears. The saddle's own slot the same walk
+                // serves — the client's per-mob saddle bit the
+                // horse's equip lane never banks (the screen seat
+                // the store keeps), the spill the same future lane
+                // wears.
+                if self.has_chest {
+                    if let Some(chest) = wire_id("chest") {
+                        out.push((chest, 1));
+                    }
+                    self.has_chest = false;
+                }
             }
             MobKind::Mule => {
                 // THE MULE'S OWN POOL (the jar's
@@ -10799,6 +10833,18 @@ impl Zombie {
                     if let Some(item) = wire_id("leather") {
                         out.push((item, count));
                     }
+                }
+                // THE CHESTED FAMILY'S OWN DEATH CHEST (the donkey's
+                // own walk the sibling re-wears — the
+                // AbstractChestedHorse.dropEquipment the chain the
+                // Mule classfile never re-speaks, the chested super's
+                // own tail the mule's death the same chest the spawn
+                // + the un-arm serves)
+                if self.has_chest {
+                    if let Some(chest) = wire_id("chest") {
+                        out.push((chest, 1));
+                    }
+                    self.has_chest = false;
                 }
             }
         }

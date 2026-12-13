@@ -61604,6 +61604,141 @@ fn the_mule_the_sibling_the_092_ride_wears() {
     }
 }
 
+/// THE DEATH'S OWN CHEST TAIL (javap 26.2 the walk the chested
+/// family's death banks — the LivingEntity.dropAllDeathLoot pc 35-37
+/// the dropEquipment call AFTER the loot table's own walk orders, the
+/// AbstractChestedHorse.dropEquipment pc 5-26 the `hasChest()` gate
+/// the tail serves: the `spawnAtLocation(level, Blocks.CHEST)` the
+/// chest ITEM the death spawns, the `setChest(false)` the bit the
+/// death un-arms — the corpse the fresh body's own chestless shape
+/// wears, the reopen the bit never carries). The chestless hull the
+/// gate never enters, the horse's own pool arm the chest never
+/// drops, and the leather the loot table's own rows the chest's
+/// spawn PRECEDES (the pc order the vec's own indices speak).
+#[test]
+fn the_chested_horse_the_death_the_chest_spawns() {
+    let chest = crate::mob::wire_id("chest").expect("the chest rides the wire");
+    let leather = crate::mob::wire_id("leather").expect("the leather rides the wire");
+
+    // THE CHESTED DONKEY: the leather the pool rolls, the chest the
+    // dropEquipment tail spawns, the bit the death un-arms
+    let mut donkey = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 77);
+    donkey.kind = crate::mob::MobKind::Donkey;
+    donkey.has_chest = true;
+    donkey.health = 0.0;
+    let loot = donkey.death_loot(false);
+    let chest_count = loot
+        .iter()
+        .filter(|(item, _)| *item == chest)
+        .map(|(_, n)| *n)
+        .sum::<i32>();
+    assert_eq!(chest_count, 1, "the chest item the tail spawns");
+    assert!(
+        !donkey.has_chest,
+        "the setChest(false) the bit the death un-arms"
+    );
+    // THE ORDER (the pc walk the vec's own indices speak — the
+    // leather the loot table's rows the chest's spawn precedes, the
+    // seeds the leather roll lands the pin wears)
+    if let (Some(lerp), Some(chest_pos)) = (
+        loot.iter().position(|(item, _)| *item == leather),
+        loot.iter().position(|(item, _)| *item == chest),
+    ) {
+        assert!(
+            lerp < chest_pos,
+            "the leather the table's walk the chest's spawn precedes"
+        );
+    }
+
+    // THE CHESTLESS DONKEY: the gate the death never enters, the
+    // chest the loot never names, the bit the false keeps
+    let mut bare = crate::mob::Zombie::new(2, 0.0, 0.0, 0.0, 78);
+    bare.kind = crate::mob::MobKind::Donkey;
+    bare.health = 0.0;
+    let loot = bare.death_loot(false);
+    assert!(
+        loot.iter().all(|(item, _)| *item != chest),
+        "the chestless hull the chest never drops"
+    );
+    assert!(!bare.has_chest, "the bit the false the walk keeps");
+
+    // THE CHESTED MULE: the sibling the same walk re-wears — the
+    // chest the spawn, the bit the un-arm, the leather the pool
+    let mut mule = crate::mob::Zombie::new(3, 0.0, 0.0, 0.0, 79);
+    mule.kind = crate::mob::MobKind::Mule;
+    mule.has_chest = true;
+    mule.health = 0.0;
+    let loot = mule.death_loot(true);
+    assert_eq!(
+        loot.iter()
+            .filter(|(item, _)| *item == chest)
+            .map(|(_, n)| *n)
+            .sum::<i32>(),
+        1,
+        "the mule's death the chest the same tail spawns"
+    );
+    assert!(!mule.has_chest, "the sibling's bit the same un-arm wears");
+
+    // THE ALIVE HULL the honest gate the walk never enters (the
+    // caller only calls the death crossing — the health gate the
+    // belt keeps): the chested body's early read the loot never
+    // spends
+    let mut alive = crate::mob::Zombie::new(4, 0.0, 0.0, 0.0, 80);
+    alive.kind = crate::mob::MobKind::Donkey;
+    alive.has_chest = true;
+    assert!(
+        alive.death_loot(false).is_empty(),
+        "the alive hull the walk never enters"
+    );
+    assert!(
+        alive.has_chest,
+        "the alive body's bit the un-arm never touches"
+    );
+
+    // THE HORSE'S OWN ARM the chest never drops (the chested chain
+    // the AbstractChestedHorse subclass serves — the horse the
+    // plain AbstractHorse body the chest bit never carries, the
+    // horse's own pool the leather rows alone speak)
+    let mut horse = crate::mob::Zombie::new(5, 0.0, 0.0, 0.0, 81);
+    horse.kind = crate::mob::MobKind::Horse;
+    horse.health = 0.0;
+    let loot = horse.death_loot(false);
+    assert!(
+        loot.iter().all(|(item, _)| *item != chest),
+        "the horse's death the chest never drops"
+    );
+
+    // THE REPEAT SWEEP (the seeds the chested hulls the walk re-wears
+    // — every chested death the chest pops, the bit the un-arm keeps,
+    // the chestless hulls the chest never names)
+    for seed in 100u64..300 {
+        let mut chested = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, seed);
+        chested.kind = crate::mob::MobKind::Donkey;
+        chested.has_chest = true;
+        chested.health = 0.0;
+        let loot = chested.death_loot(false);
+        assert_eq!(
+            loot.iter()
+                .filter(|(item, _)| *item == chest)
+                .map(|(_, n)| *n)
+                .sum::<i32>(),
+            1,
+            "the chested death the chest pops (seed {seed})"
+        );
+        assert!(!chested.has_chest, "the bit the un-arm keeps (seed {seed})");
+        let mut plain = crate::mob::Zombie::new(2, 0.0, 0.0, 0.0, seed);
+        plain.kind = crate::mob::MobKind::Mule;
+        plain.health = 0.0;
+        assert!(
+            plain
+                .death_loot(false)
+                .iter()
+                .all(|(item, _)| *item != chest),
+            "the chestless mule the chest never names (seed {seed})"
+        );
+    }
+}
+
 /// THE SPAWN WALK'S OWN PICK MIRROR (the table's own fold the test's
 /// own replay serves — the 46-roll the six bands the 557 row keeps).
 fn pick_kind(seed: u64) -> crate::mob::MobKind {
