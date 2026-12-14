@@ -60413,7 +60413,8 @@ fn the_donkey_the_census_the_chest_the_15_seat_window_wear() {
         let size = app.offline_world.as_ref().unwrap().size_blocks();
         let c = size / 2;
         let top = app.spawn_y;
-        let mut donkey = crate::mob::Zombie::new(7, c as f64 + 0.5, top as f64, c as f64 + 0.5, 9);
+        let mut donkey =
+            crate::mob::Zombie::new(7, c as f64 + 0.5, top as f64, c as f64 + 0.5, 9);
         donkey.kind = crate::mob::MobKind::Donkey;
         donkey.tamed = true;
         donkey.on_ground = true;
@@ -61735,6 +61736,212 @@ fn the_chested_horse_the_death_the_chest_spawns() {
                 .iter()
                 .all(|(item, _)| *item != chest),
             "the chestless mule the chest never names (seed {seed})"
+        );
+    }
+}
+
+/// THE MOUNT BINDING'S OWN DEATH SPILL (javap 26.2 the walk the
+/// binding law banks — the `HorseInventoryMenu(containerId,
+/// playerInventory, container, horse, columns)` ctor the mount the
+/// menu binds, the `AbstractHorse.dropEquipment` pc 5-68 the
+/// `inventory != null` gate the every-slot `getItem(i)` loop arms,
+/// the non-empty stack the spawnAtLocation the contents the death
+/// spills): the SNEAK PRESS the interact arm's own mob id the binding
+/// banks, the ESCAPE the close the binding persists (the vanilla
+/// menu's close the mount's inventory never clears — the later death
+/// the spill still serves), the DEATH the first corpse tick the scan
+/// keeps (the `death_time == 1` crossing the spill fires — the seats
+/// + the store the contents the entity-loot walk the feet position
+/// serves, the reset the retirement banks, the binding the None the
+/// spill clears — the second scan the idempotent silence keeps). The
+/// UNBOUND mount the gate never enters, the missing body the loss
+/// the binding retire answers.
+#[test]
+fn the_mount_binding_the_death_the_store_spills() {
+    let saddle = crate::mob::wire_id("saddle").expect("the saddle rides the wire");
+    let leather = crate::mob::wire_id("leather").expect("the leather rides the wire");
+    let dirt = mc_registry::item_id_by_name("dirt").unwrap();
+
+    // ===== THE BOUND MOUNT'S OWN WALK (the press the binding banks,
+    // the close the persistence keeps, the death the spill serves)
+    {
+        let mut app = App::new(3);
+        app.enter_world();
+        let size = app.offline_world.as_ref().unwrap().size_blocks();
+        let c = size / 2;
+        let top = app.spawn_y;
+        let mut donkey =
+            crate::mob::Zombie::new(7, c as f64 + 0.5, top as f64, c as f64 + 0.5, 9);
+        donkey.kind = crate::mob::MobKind::Donkey;
+        donkey.tamed = true;
+        donkey.has_chest = true;
+        donkey.on_ground = true;
+        app.mobs.push(donkey);
+        let body_y = top as f64 + crate::mob::DONKEY_HEIGHT as f32 as f64;
+        app.body = Some(crate::body::PlayerBody::new(
+            c as f64 + 0.5,
+            body_y,
+            c as f64 + 0.5,
+            0.0,
+            90.0,
+        ));
+        // THE SNEAK PRESS THE WINDOW OPENS (the chested sneak the
+        // getInventoryColumns law the 15-seat window arms — the
+        // interact arm the binding's own mob id banks)
+        app.shift_down = true;
+        assert!(
+            app.on_right_press(0, 0),
+            "the tamed+sneak press the GUI verdict consumes"
+        );
+        assert_eq!(app.screen, ScreenKind::Horse, "the GUI the verdict opens");
+        assert_eq!(
+            app.horse_bound_mob,
+            Some(7),
+            "the interact arm the binding's own mob id banks"
+        );
+        // THE STORE THE DEATH SPILLS (the seats the store the items
+        // the inventory's own slots carry — the saddle the armor pair
+        // the chest rows speak)
+        app.horse_seats[0] = (saddle, 1);
+        app.horse_store[0] = (dirt, 7);
+        app.horse_store[1] = (leather, 3);
+        // THE ESCAPE THE BINDING PERSISTS (the vanilla menu's close
+        // the mount's inventory never clears — the later death the
+        // spill still serves)
+        app.on_escape();
+        assert_eq!(app.screen, ScreenKind::World, "the close the world keeps");
+        assert_eq!(
+            app.horse_bound_mob,
+            Some(7),
+            "the close the binding persists"
+        );
+        assert_eq!(
+            app.horse_store[0],
+            (dirt, 7),
+            "the store the close the memory keeps"
+        );
+        // THE DEATH THE SPILL SERVES (the health the crossing sets —
+        // the update the first corpse tick the death_time 0->1 walk
+        // speaks, the scan the spill fires)
+        app.mobs[0].health = 0.0;
+        app.update();
+        assert_eq!(
+            app.horse_bound_mob, None,
+            "the spill the binding the None clears"
+        );
+        assert!(
+            app.horse_seats.iter().all(|&(id, n)| id == 0 && n == 0),
+            "the seats the retirement the zero reset keeps"
+        );
+        assert!(
+            app.horse_store.iter().all(|&(id, n)| id == 0 && n == 0),
+            "the store the retirement the zero reset keeps"
+        );
+        // THE SPAWNED CONTENTS (the stacks the entity-loot walk the
+        // donkey's own position serves — the saddle the dirt the
+        // leather the inventory's own order speaks, the count the
+        // store's own rows wear)
+        let (dx, dy, dz) = (c as f64 + 0.5, top as f64, c as f64 + 0.5);
+        let saddle_drops = app
+            .drops
+            .iter()
+            .filter(|d| d.item == saddle)
+            .collect::<Vec<_>>();
+        assert_eq!(saddle_drops.len(), 1, "the saddle the spill pops once");
+        assert_eq!(saddle_drops[0].count, 1, "the saddle's own count 1");
+        assert!(
+            (saddle_drops[0].x - dx).abs() < 1e-6
+                && (saddle_drops[0].y - dy).abs() < 1e-6
+                && (saddle_drops[0].z - dz).abs() < 1e-6,
+            "the spawnAtLocation law the feet position serves"
+        );
+        let dirt_drops = app
+            .drops
+            .iter()
+            .filter(|d| d.item == dirt)
+            .collect::<Vec<_>>();
+        assert_eq!(dirt_drops.len(), 1, "the dirt the store row pops");
+        assert_eq!(
+            dirt_drops[0].count, 7,
+            "the store's own count the spill wears"
+        );
+        let leather_spill = app
+            .drops
+            .iter()
+            .find(|d| d.item == leather && d.count == 3)
+            .map(|d| (d.x, d.y, d.z));
+        assert!(
+            leather_spill.is_some(),
+            "the leather count 3 the store row pops"
+        );
+        // THE SECOND SCAN THE SILENCE KEEPS (the binding the None the
+        // idempotent law wears — the corpse's later ticks the spill
+        // never re-arms, the saddle the drop never duplicates)
+        app.update();
+        app.update();
+        assert_eq!(
+            app.drops.iter().filter(|d| d.item == saddle).count(),
+            1,
+            "the second scan the spill never re-arms"
+        );
+    }
+
+    // ===== THE UNBOUND MOUNT THE GATE NEVER ENTERS (the horse the
+    // window never opened the store the client never held — the
+    // death the spill the honest none keeps, the store the memory
+    // persists)
+    {
+        let mut app = App::new(3);
+        app.enter_world();
+        let size = app.offline_world.as_ref().unwrap().size_blocks();
+        let c = size / 2;
+        let top = app.spawn_y;
+        let mut donkey =
+            crate::mob::Zombie::new(9, c as f64 + 0.5, top as f64, c as f64 + 0.5, 11);
+        donkey.kind = crate::mob::MobKind::Donkey;
+        donkey.has_chest = true;
+        donkey.on_ground = true;
+        app.mobs.push(donkey);
+        // THE STORE THE HAND FILLS (the binding the None the open
+        // walk never ran — the seats the store the standalone memory
+        // the press lane never bound)
+        app.horse_seats[0] = (saddle, 1);
+        app.horse_store[0] = (dirt, 5);
+        app.mobs[0].health = 0.0;
+        app.update();
+        assert_eq!(
+            app.horse_bound_mob, None,
+            "the unbound hull the binding the None keeps"
+        );
+        assert_eq!(
+            app.horse_store[0],
+            (dirt, 5),
+            "the unbound death the store the memory keeps"
+        );
+        assert_eq!(app.horse_seats[0], (saddle, 1), "the seat the death keeps");
+        assert!(
+            app.drops.iter().all(|d| d.item != saddle),
+            "the unbound death the saddle never spills"
+        );
+    }
+
+    // ===== THE MISSING BODY THE LOSS THE BINDING RETIRES (the bound
+    // id the roster never carries — the scan the None the retire
+    // answers, the stale word the future-open re-bank never blocks)
+    {
+        let mut app = App::new(3);
+        app.enter_world();
+        app.horse_bound_mob = Some(999);
+        app.horse_store[0] = (dirt, 2);
+        app.update();
+        assert_eq!(
+            app.horse_bound_mob, None,
+            "the missing body the binding the retire clears"
+        );
+        assert_eq!(
+            app.horse_store[0],
+            (dirt, 2),
+            "the missing body the store the memory keeps"
         );
     }
 }

@@ -9790,6 +9790,24 @@ pub struct App {
     /// the drained row the NONE retires, the wire feed the kindless
     /// rows the NONE wall keeps).
     pub horse_store_potion_kinds: [i32; 15],
+    /// THE MOUNT BINDING'S OWN WORD (javap 26.2 the
+    /// `HorseInventoryMenu(containerId, playerInventory, container,
+    /// horse, columns)` ctor the mount the menu binds — the
+    /// openCustomInventoryScreen walk the verdict serves): the OFFLINE
+    /// lane the interact arm's own mob id banks (the chested sneak
+    /// press the GUI verdict serves — the window the bound mount's own
+    /// store the memory keeps), the WIRE lane the later round's
+    /// entity-id lane arms [the live session the server's own
+    /// dropEquipment the real inventory spills — the mirror store the
+    /// binding the lane never needs]. The binding the DEATH SPILL's
+    /// own gate reads: the bound mount's first corpse tick the
+    /// dropEquipment inventory walk the seats + the store the contents
+    /// the death spills (the vanilla's own every-slot walk the same
+    /// law wears), the reset the retirement banks. The ctor's None the
+    /// unbound honest default keeps (the horse the window never
+    /// opened the store the client never held, the spill the gate
+    /// never enters).
+    pub horse_bound_mob: Option<i32>,
     /// THE HORSE SCREEN'S OWN DOUBLE-CLICK FLAG (the same
     /// `AbstractContainerScreen.doubleclick` field the family's own
     /// copies bank — the press walk arms it, the gather the later
@@ -14030,6 +14048,7 @@ impl App {
             horse_columns: 0,
             horse_store: [(0, 0); 15],
             horse_store_potion_kinds: [crate::brewing_sim::POTION_KIND_NONE; 15],
+            horse_bound_mob: None,
             horse_doubleclick: false,
             horse_last_click_slot: None,
             horse_panel: (0, 0),
@@ -21325,6 +21344,66 @@ impl App {
                                     ));
                                 }
                             }
+                        }
+                        // THE MOUNT'S OWN DEATH SPILL (javap
+                        // `AbstractHorse.dropEquipment` pc 5-68 the 26.2
+                        // walk — the bound mount's first corpse tick the
+                        // binding word reads, the `inventory != null`
+                        // gate the every-slot `getItem(i)` loop arms,
+                        // the non-empty stack the spawnAtLocation the
+                        // contents the death spills, the PREVENT_
+                        // EQUIPMENT-DROP enchant the client's
+                        // no-component lane never arms — the retirement
+                        // the reset banks, the binding the None the
+                        // spill clears, the second scan the idempotent
+                        // silence keeps; the UNBOUND mount the gate
+                        // never enters, the missing body the loss the
+                        // retire answers — the disjoint-field walk the
+                        // world borrow's own span keeps)
+                        match mount_spill_plan(&self.mobs, self.horse_bound_mob) {
+                            MountSpillPlan::Spill(mx, my, mz) => {
+                                let stacks: Vec<(i32, i32)> = self
+                                    .horse_seats
+                                    .iter()
+                                    .chain(self.horse_store.iter())
+                                    .copied()
+                                    .filter(|&(item, count)| item > 0 && count > 0)
+                                    .collect();
+                                for (item, count) in &stacks {
+                                    let id = self.next_drop_id;
+                                    self.next_drop_id += 1;
+                                    self.drops.push(
+                                        crate::drops::ItemDrop::spawn_entity_loot(
+                                            id,
+                                            *item,
+                                            *count,
+                                            mx,
+                                            my,
+                                            mz,
+                                            &mut self.mob_rng,
+                                        ),
+                                    );
+                                }
+                                // THE RETIREMENT (the store the death the
+                                // vanilla inventory's own removal wears —
+                                // the fresh session the reset the memory
+                                // re-lays)
+                                self.horse_seats = [(0, 0); 2];
+                                self.horse_seat_potion_kinds =
+                                    [crate::brewing_sim::POTION_KIND_NONE; 2];
+                                self.horse_store = [(0, 0); 15];
+                                self.horse_store_potion_kinds =
+                                    [crate::brewing_sim::POTION_KIND_NONE; 15];
+                                self.horse_bound_mob = None;
+                            }
+                            MountSpillPlan::Retire => {
+                                // THE MISSING BODY THE LOSS THE BINDING
+                                // RETIRES (the bound id the roster never
+                                // carries — the stale word the future-open
+                                // re-bank never blocks)
+                                self.horse_bound_mob = None;
+                            }
+                            MountSpillPlan::Wait | MountSpillPlan::Unbound => {}
                         }
                         // THE ALERTOTHERS' OWN SIBLING PASS (javap
                         // `HurtByTargetGoal.alertOthers` — the
@@ -55750,6 +55829,12 @@ impl App {
                             // columns word arms, the plain horse the
                             // columns-0 shape the 38-slot grid keeps)
                             let columns = if self.mobs[i].has_chest { 5 } else { 0 };
+                            // THE MOUNT BINDING'S OWN WORD (the menu's own
+                            // horse the ctor carries — the
+                            // openCustomInventoryScreen walk the verdict
+                            // serves, the store the bound mount's own
+                            // memory the death spill's gate reads)
+                            self.horse_bound_mob = Some(self.mobs[i].id);
                             self.open_mount(columns);
                         }
                         self.swing.start();
@@ -105511,6 +105596,40 @@ enum InventoryHover {
     Armor(usize),
     Store(usize),
     Offhand,
+}
+
+/// THE MOUNT SPILL'S OWN PLAN (javap 26.2 the walk the binding law
+/// banks — the `HorseInventoryMenu(containerId, playerInventory,
+/// container, horse, columns)` ctor the mount the menu binds, the
+/// `AbstractHorse.dropEquipment` pc 5-68 the `inventory != null` gate
+/// the every-slot `getItem(i)` loop arms): the plan the disjoint-field
+/// call site reads — the bound mount's `death_time == 1` crossing the
+/// first corpse tick the Spill keeps (the feet position the args
+/// carry), the Wait the other corpse ticks the idempotent silence
+/// wears, the Retire the bound body the roster never carries answers
+/// (the removal the despawn/discard lane served — the stale word the
+/// future-open re-bank never blocks), the Unbound the binding's own
+/// None the honest none keeps (the horse the window never opened the
+/// store the client never held).
+enum MountSpillPlan {
+    Spill(f64, f64, f64),
+    Wait,
+    Retire,
+    Unbound,
+}
+
+fn mount_spill_plan(mobs: &[crate::mob::Zombie], bound: Option<i32>) -> MountSpillPlan {
+    let Some(bound) = bound else {
+        return MountSpillPlan::Unbound;
+    };
+    let Some(mob) = mobs.iter().find(|m| m.id == bound) else {
+        return MountSpillPlan::Retire;
+    };
+    if mob.death_time == 1 {
+        MountSpillPlan::Spill(mob.x, mob.y, mob.z)
+    } else {
+        MountSpillPlan::Wait
+    }
 }
 
 /// The survival inventory's panel origin — the 26.2's own leftPos /
