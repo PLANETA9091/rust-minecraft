@@ -2443,6 +2443,13 @@ pub struct LiveContainer {
     /// `getInventorySize(columns) = columns * 3` menu speaks). The
     /// non-mount windows the 0 the field never reads.
     pub mount_columns: i32,
+    /// THE MOUNT WINDOW'S OWN BINDING WORD (javap 26.2
+    /// `MountScreenOpen.entityId` the fixed int lane the store banks —
+    /// the packet's own entity id the mount the `level.getEntity`
+    /// lookup names, the `HorseInventoryMenu` ctor's horse the menu
+    /// binds, the screens' live lane the binding word carries). The
+    /// non-mount windows the 0 the field never reads.
+    pub mount_entity_id: i32,
     /// THE MENU'S OWN DATA SLOTS (the Set Data packet's projection —
     /// the furnace progress family's store): the id-indexed words the
     /// store banks (the furnace's four: lit remaining, lit total,
@@ -4568,6 +4575,14 @@ pub(crate) fn open_container_view(model: &WorldModel) -> Option<LiveContainer> {
         // banks, the non-mount windows the 0 the field never reads)
         mount_columns: if oc.menu_type_id == crate::world_model::MENU_TYPE_MOUNT {
             oc.mount_columns
+        } else {
+            0
+        },
+        // THE MOUNT BINDING'S OWN RIDE (the store's own word the
+        // projection carries — the mount window the entity id serves,
+        // the non-mount windows the 0 the field never reads)
+        mount_entity_id: if oc.menu_type_id == crate::world_model::MENU_TYPE_MOUNT {
+            oc.mount_entity_id
         } else {
             0
         },

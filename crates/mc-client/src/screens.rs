@@ -9796,10 +9796,12 @@ pub struct App {
     /// openCustomInventoryScreen walk the verdict serves): the OFFLINE
     /// lane the interact arm's own mob id banks (the chested sneak
     /// press the GUI verdict serves — the window the bound mount's own
-    /// store the memory keeps), the WIRE lane the later round's
-    /// entity-id lane arms [the live session the server's own
-    /// dropEquipment the real inventory spills — the mirror store the
-    /// binding the lane never needs]. The binding the DEATH SPILL's
+    /// store the memory keeps), the WIRE lane the MountScreenOpen's
+    /// entity id the live birth banks (the mount arm the wholesale
+    /// reset speaks — the packet's own word the binding replaces, the
+    /// zero word the unbound None keeps; the live session the server's
+    /// own dropEquipment the real inventory spills — the mirror store
+    /// the binding arms). The binding the DEATH SPILL's
     /// own gate reads: the bound mount's first corpse tick the
     /// dropEquipment inventory walk the seats + the store the contents
     /// the death spills (the vanilla's own every-slot walk the same
@@ -92842,6 +92844,16 @@ impl App {
                     // numbering wears, the chested donkey the 5 the
                     // 15-seat store the 53-slot grid speaks)
                     self.horse_columns = c.mount_columns;
+                    // THE WIRE BINDING'S OWN WORD (the packet's entity id
+                    // the menu ctor's horse banks — the fresh window's
+                    // birth the binding REPLACES wholesale, the zero
+                    // word the mount the packet never named the honest
+                    // None keeps)
+                    self.horse_bound_mob = if c.mount_entity_id != 0 {
+                        Some(c.mount_entity_id)
+                    } else {
+                        None
+                    };
                     // the wire's own seats (the store's slot 0/1 the
                     // pair answers) + the honest NONE wall the kind
                     // word never crosses

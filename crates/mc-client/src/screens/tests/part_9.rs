@@ -3888,6 +3888,7 @@ fn the_table_quickcraft_drag_the_paint_and_the_even_split_wear() {
     // cursor 32 dirt the belief's own carried speaks)
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: vec![(0i32, 0i32); 46],
@@ -4055,6 +4056,7 @@ fn the_table_quickcraft_drag_the_gates_and_the_aborts_wear() {
     // THE WINDOW ARMS
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: vec![(0i32, 0i32); 46],
@@ -4288,6 +4290,7 @@ fn the_table_right_drag_the_one_each_wear() {
     app.open(ScreenKind::Crafting);
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: vec![(0i32, 0i32); 46],
@@ -4500,6 +4503,7 @@ fn the_table_right_drag_the_gates_and_the_aborts_wear() {
     // THE WINDOW ARMS
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: vec![(0i32, 0i32); 46],
@@ -4617,6 +4621,7 @@ fn the_table_quickcraft_drag_the_wire_split_and_the_hud_wear() {
     app.open(ScreenKind::Crafting);
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: vec![(0i32, 0i32); 46],

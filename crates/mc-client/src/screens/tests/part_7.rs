@@ -578,6 +578,7 @@ fn the_chest_sync_feeds_the_bundle_rows() {
     // the menu id the rows key, the walk's own five-entry contents
     let chest = crate::world_view::LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -607,6 +608,7 @@ fn the_chest_sync_feeds_the_bundle_rows() {
     // wire never carries survives the refresh
     let chest = crate::world_view::LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -626,6 +628,7 @@ fn the_chest_sync_feeds_the_bundle_rows() {
     // wrap's default resets
     let chest = crate::world_view::LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -647,6 +650,7 @@ fn the_chest_sync_feeds_the_bundle_rows() {
     // wholesale replacement the snapshot semantics keeps
     let chest = crate::world_view::LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -788,6 +792,7 @@ fn the_window0_sync_feeds_the_inventory_bundles() {
     app.open(ScreenKind::World);
     let chest = crate::world_view::LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 5,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(0, 0); 63],
@@ -1013,6 +1018,7 @@ fn escape_closes_the_chest_back_to_the_world() {
     app.enter_network_world(None, Skybox::Overworld, None, None);
     let chest = crate::world_view::LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 2,
         menu_type_id: crate::world_model::MENU_TYPE_CHEST,
         slots: vec![(926, 1)],

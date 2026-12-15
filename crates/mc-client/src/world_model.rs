@@ -2454,6 +2454,16 @@ pub struct OpenContainerState {
     /// columns * 3` menu speaks; the non-mount windows the 0 the
     /// field never reads).
     pub mount_columns: i32,
+    /// THE MOUNT BINDING'S OWN WIRE WORD (javap 26.2
+    /// `MountScreenOpen.entityId` the fixed int lane the decode
+    /// lambda's `readInt()` speaks — the packet's own entity id the
+    /// mount the `level.getEntity(entityId)` lookup names, the
+    /// `HorseInventoryMenu(containerId, playerInventory, container,
+    /// horse, columns)` ctor's horse the menu binds). The mount lane
+    /// the packet's own word banks verbatim; the non-mount windows
+    /// the 0 the field never reads (the generic birth the entity id
+    /// never carries).
+    pub mount_entity_id: i32,
     /// The title's network-NBT bytes, retained verbatim (the
     /// text-render round owns the decode; the wire's bytes are the
     /// store's title).
@@ -4441,9 +4451,10 @@ impl WorldModel {
                     id: o.container_id,
                     menu_type_id: o.menu_type_id,
                     // THE NON-MOUNT WINDOWS' OWN ZERO (the generic birth
-                    // the columns word never carries — the field the
-                    // mount lane alone reads)
+                    // the columns + entity-id words never carry — the
+                    // fields the mount lane alone reads)
                     mount_columns: 0,
+                    mount_entity_id: 0,
                     title_nbt: o.title_nbt,
                     slots: Vec::new(),
                     state_id: 0,
@@ -4487,6 +4498,11 @@ impl WorldModel {
                     // donkey's 5 the 15-seat store the grid speaks, the
                     // plain horse's 0 the equipment-pair screen banks)
                     mount_columns: m.inventory_columns,
+                    // THE MOUNT BINDING'S OWN WIRE WORD (the packet's
+                    // entity id rides verbatim — the `level.getEntity`
+                    // lookup the menu's own horse the ctor binds, the
+                    // screens' live lane the binding word re-wears)
+                    mount_entity_id: m.entity_id,
                     title_nbt: Vec::new(),
                     slots: Vec::new(),
                     state_id: 0,
@@ -14534,6 +14550,10 @@ mod tests {
         let oc = m.open_container().unwrap();
         assert_eq!(oc.id, 5);
         assert_eq!(oc.menu_type_id, MENU_TYPE_CHEST, "generic_9x3, the chest");
+        assert_eq!(
+            oc.mount_entity_id, 0,
+            "the non-mount birth the zero the field never reads"
+        );
         assert_eq!(oc.title_nbt, vec![0x0A, 0x00], "the title rides verbatim");
         assert!(oc.slots.is_empty(), "the contents ride the container packets");
 
@@ -14663,6 +14683,17 @@ mod tests {
         assert_eq!(
             oc.menu_type_id, MENU_TYPE_MOUNT,
             "the client-owned routing word the birth banks"
+        );
+        assert_eq!(
+            oc.mount_entity_id, 12345,
+            "the packet's own entity id the binding banks"
+        );
+        // THE PROJECTION'S OWN RIDE (the store's word the view carries
+        // — the screens' live lane the binding arm reads)
+        let view = crate::world_view::open_container_view(&m).unwrap();
+        assert_eq!(
+            view.mount_entity_id, 12345,
+            "the projection the binding word carries"
         );
         assert!(
             oc.title_nbt.is_empty(),

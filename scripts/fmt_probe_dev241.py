@@ -1,210 +1,199 @@
 #!/usr/bin/env python3
-"""dev-241 — THE FMT REGION WALK (the 535..548 record's own law the
-round wears): the whole-file rustfmt the ORIGINAL text the formatted
-stdout the diff answers — the MY-REGIONS verdict the marker ranges keep
-(no hunk may touch the round's own edits).
-
-Regions: the round's own wire variant int the lanes wear. Shapes: the
-TIGHT BLOCK (the unique statement lines the round's own edits bound),
-the EOF-fallback tail test (the body fn the round's own walk wears, no
-fn after — the whole tail the region keeps). The touched files the
-width audit answers (the 100-width law the audit pins) and the count
-law (the identical insert lines the helper literals repeat, the
-per-file count the walk pins).
-"""
+"""dev-241 — THE FMT REGION WALK (the 240 record's own law the round
+wears): the region text the rustfmt walk answers — the MY-REGIONS
+verdict the marker ranges keep. Regions: the model's binding field +
+the two births + the projection's ride + the screens' wire arm + the
+round's own test (the standalone items the full rustfmt walk serves)."""
 import difflib
 import os
-import re
 import subprocess
 import sys
 
 RUSTFMT = os.path.expanduser("~/.cargo/bin/rustfmt")
+MAXW = 100
 
-WIDTH_LAW = 100
-FN_LINE = re.compile(r"^    fn |^    pub fn |^fn |^pub fn ")
-
-MOB_PATH = "crates/mc-client/src/mob.rs"
-MOB_REGIONS = [
-    # THE VARIANT-INT'S OWN WIRE INDEX (the class-tree doc the pig's
-    # word bounds)
-    (
-        "/// THE HORSE'S OWN VARIANT-INT WIRE INDEX",
-        "/// THE PIG'S OWN VARIANT WORD",
-    ),
-]
-
-WV_PATH = "crates/mc-client/src/world_view.rs"
-WV_REGIONS = [
-    # THE WIREMOB'S OWN FIELDS (the horse pair the equipment doc
-    # bounds)
-    (
-        "/// THE HORSE VARIANT'S OWN WORD (the DATA_ID_TYPE_VARIANT int the",
-        "/// THE EQUIPMENT WORD (the Set Equipment store's MAINHAND slot",
-    ),
-    # THE REFRESH'S OWN READS (the horse pair the equipment read
-    # bounds)
-    (
-        "                    // THE HORSE VARIANT'S OWN WORD (the packed int the",
-        "                    // THE EQUIPMENT WORD (the store's MAINHAND slot 0",
-    ),
-    # THE PROJECTION'S OWN TEST (the doc the spider's walk bounds)
-    (
-        "/// THE HORSE'S OWN VARIANT INT (the DATA_ID_TYPE_VARIANT packed",
-        "/// THE SPIDER'S OWN CLIMB WORD",
-    ),
-]
-
-SCREENS_PATH = "crates/mc-client/src/screens.rs"
+SCREENS = "crates/mc-client/src/screens.rs"
 SCREENS_REGIONS = [
-    # THE FRESH SPAWN'S OWN ARM (the horse merge the equipment ride
-    # bounds)
+    # the binding field — the struct-field region the width audit
+    # answers alone
     (
-        "                // THE HORSE'S OWN VARIANT INT rides the spawn",
-        "                // THE EQUIPMENT WORD rides the spawn",
+        "    /// THE MOUNT BINDING'S OWN WORD (javap 26.2 the",
+        "    /// THE HORSE SCREEN'S OWN DOUBLE-CLICK FLAG (the same",
+        None,
     ),
-    # THE POSE WALK'S OWN ARM (the horse merge the name ride bounds)
+    # the wire binding arm — the in-method fragment the full walk
+    # answers
     (
-        "            // THE HORSE'S OWN VARIANT INT rides with the pose",
-        "            // THE NAME WORD rides with the pose",
-    ),
-]
-
-HEADLESS_PATH = "crates/mc-client/src/headless.rs"
-HEADLESS_REGIONS = [
-    # THE FOUR LITERALS' OWN PAIR (the identical insert lines the
-    # first site bounds — the count law the whole-file grep pins)
-    (
-        "                            horse_variant: 0,",
-        "                            held_weapon: None,",
+        "                    // THE WIRE BINDING'S OWN WORD (the packet's entity id",
+        "                    // the wire's own seats (the store's slot 0/1 the",
+        True,
     ),
 ]
 
-TESTS_MOD_PATH = "crates/mc-client/src/screens/tests/mod.rs"
-TESTS_MOD_REGIONS = [
-    # THE HELPERS' OWN PAIR (the identical insert lines the first
-    # helper bounds — the count law the whole-file grep pins)
+WORLDMODEL = "crates/mc-client/src/world_model.rs"
+WORLDMODEL_REGIONS = [
+    # the binding field — the struct-field region the width audit
+    # answers alone
     (
-        "        horse_variant: 0,",
-        "        held_weapon: None,",
+        "    /// THE MOUNT BINDING'S OWN WIRE WORD (javap 26.2",
+        "    /// The title's network-NBT bytes, retained verbatim (the",
+        None,
+    ),
+    # the generic birth's zero pair — the in-literal fragment the walk
+    # answers
+    (
+        "                    // THE NON-MOUNT WINDOWS' OWN ZERO (the generic birth",
+        "                    title_nbt: o.title_nbt,",
+        "lit",
+    ),
+    # the mount birth's own pair — the in-literal fragment the walk
+    # answers
+    (
+        "                    // THE COLUMNS WORD'S OWN BANK (the packet's",
+        "                    title_nbt: Vec::new(),",
+        "lit",
+    ),
+    # the projection pin — the in-test fragment the walk answers
+    (
+        "        // THE PROJECTION'S OWN RIDE (the store's word the view carries",
+        "        assert!(",
+        True,
     ),
 ]
 
-PART11_PATH = "crates/mc-client/src/screens/tests/part_11.rs"
+WORLDVIEW = "crates/mc-client/src/world_view.rs"
+WORLDVIEW_REGIONS = [
+    # the binding field — the struct-field region the width audit
+    # answers alone
+    (
+        "    /// THE MOUNT WINDOW'S OWN BINDING WORD (javap 26.2",
+        "    /// THE MENU'S OWN DATA SLOTS (the Set Data packet's projection —",
+        None,
+    ),
+    # the projection's own ride — the in-literal fragment the walk
+    # answers
+    (
+        "        // THE MOUNT BINDING'S OWN RIDE (the store's own word the",
+        "        id: oc.id,",
+        "lit",
+    ),
+]
+
+PART11 = "crates/mc-client/src/screens/tests/part_11.rs"
 PART11_REGIONS = [
-    # THE WIRE TEST'S OWN DOC (the doc the round's fn bounds)
     (
-        "/// THE HORSE'S OWN WIRE VARIANT (javap 26.2 `Horse` the",
-        None,
-    ),
-    # THE WIRE TEST'S OWN BODY (the fn the EOF fallback keeps — the
-    # walk the tail test wears)
-    (
-        "fn the_horse_the_wire_variant_the_state_wears",
+        "/// THE WIRE LANE'S OWN BINDING WORD (javap 26.2 the",
+        "/// THE SPAWN WALK'S OWN PICK MIRROR (the table's own fold the test's",
+        True,
         None,
     ),
 ]
 
 
-def region_bounds(lines, start, end, fn_line) -> tuple:
-    si = None
-    for i, line in enumerate(lines):
-        if start in line:
-            si = i
+def region_span(lines, start, end):
+    s = e = None
+    for i, ln in enumerate(lines):
+        if s is None and ln.startswith(start):
+            s = i
+        elif s is not None and end is not None and ln.startswith(end):
+            e = i
             break
-    if si is None:
-        raise SystemExit(f"START MARKER NOT FOUND: {start[:60]}")
-    if end is None:
-        # the EOF fallback the tail test wears — the next indented fn
-        # after the start the region closes, the whole tail the
-        # no-fn-after keeps
-        for j in range(si + 1, len(lines)):
-            if fn_line.match(lines[j]):
-                return (si, j)
-        return (si, len(lines))
-    ei = None
-    for j in range(si + 1, len(lines)):
-        if end in lines[j]:
-            ei = j
-            break
-    if ei is None:
-        ei = len(lines)  # the EOF fallback the tail test wears
-    return (si, ei)
+    return s, (len(lines) if end is None else e)
 
 
-def width_audit(path, needle) -> bool:
-    ok = True
-    for i, line in enumerate(open(path, encoding="utf-8"), 1):
-        if needle in line and len(line.rstrip("\n")) > WIDTH_LAW:
-            ok = False
-            print(f"WIDTH  {path}:{i} ({len(line.rstrip())} cols) {line.strip()[:60]}")
-    return ok
+def min_indent(text):
+    indents = [len(l) - len(l.lstrip()) for l in text.splitlines() if l.strip()]
+    return min(indents) if indents else 0
 
 
-def count_audit(path, needle, want) -> bool:
-    got = sum(1 for line in open(path, encoding="utf-8") if needle in line)
-    if got != want:
-        print(f"COUNT  {path}: '{needle}' {got} sites, the law wants {want}")
-        return False
-    print(f"COUNT  {path}: '{needle}' {got} sites the law wears")
-    return True
+def reindent(text, indent):
+    out = []
+    for l in text.splitlines():
+        out.append((" " * indent + l) if l.strip() else l)
+    return "\n".join(out) + "\n"
 
 
-def walk(path, regions, fn_line=FN_LINE) -> bool:
-    ok = True
-    original = open(path, encoding="utf-8").read()
-    proc = subprocess.run(
-        [RUSTFMT, "--emit", "stdout", path], capture_output=True, text=True
+def fmt_region(name, region_text, wrap):
+    ind = min_indent(region_text)
+    body = "\n".join(
+        l[ind:] if len(l) >= ind else l.lstrip() for l in region_text.splitlines()
+    ).rstrip("\n") + "\n"
+    if wrap == "lit":
+        # the struct-literal body the typed path the parse alone wears
+        prefix = "fn __probe_wrap() {\n    let _probe = Probe {\n"
+        suffix = "};\n}\n"
+        strip = 8
+    else:
+        prefix = "fn __probe_wrap() {\n"
+        suffix = "}\n"
+        strip = 4
+    inp = prefix + body + suffix
+    r = subprocess.run(
+        [RUSTFMT, "--edition", "2021", "--emit", "stdout"],
+        input=inp, capture_output=True, text=True,
     )
-    if proc.returncode != 0:
-        raise SystemExit(f"RUSTFMT FAILED\n{proc.stderr[:400]}")
-    mine_lines = original.split("\n")
-    theirs_lines = proc.stdout.split("\n")
-    for (start, end) in regions:
-        ms, me = region_bounds(mine_lines, start, end, fn_line)
-        ts, te = region_bounds(theirs_lines, start, end, fn_line)
-        mine = "\n".join(mine_lines[ms:me])
-        theirs = "\n".join(theirs_lines[ts:te])
-        label = mine_lines[ms].strip()[:58]
-        if mine == theirs:
-            print(f"CLEAN  {label}")
-        else:
-            ok = False
-            print(f"DIRTY  {label}")
-            for line in difflib.unified_diff(
-                mine.splitlines(), theirs.splitlines(), "mine", "rustfmt",
-                lineterm="", n=1,
-            ):
-                print(line)
-    return ok
+    if r.returncode != 0:
+        return False, None, [f"{name}: rustfmt rc={r.returncode} :: {r.stderr[:200]}"]
+    out = r.stdout
+    out_lines = out.splitlines()
+    # the wrapper lines the probe's own prefix wore — the fn opener + the
+    # let's typed path the lit kind adds
+    inner = out_lines[1 + (1 if wrap == "lit" else 0):]
+    inner = inner[:-(2 if wrap == "lit" else 1)]
+    out = "\n".join(inner)
+    out = "\n".join(
+        (l[strip:] if l.startswith(" " * strip) else l.lstrip())
+        for l in out.splitlines()
+    )
+    got = reindent(out, ind).rstrip("\n") + "\n"
+    want = region_text.rstrip("\n") + "\n"
+    if got == want:
+        return True, got, []
+    diff = list(difflib.unified_diff(
+        want.splitlines(), got.splitlines(), lineterm="", n=1))
+    return False, got, [f"{name}: NOT fmt-clean ::"] + diff[:20]
 
 
-def main() -> int:
-    ok = walk(MOB_PATH, MOB_REGIONS)
-    ok = walk(WV_PATH, WV_REGIONS) and ok
-    ok = walk(SCREENS_PATH, SCREENS_REGIONS) and ok
-    ok = walk(HEADLESS_PATH, HEADLESS_REGIONS) and ok
-    ok = walk(TESTS_MOD_PATH, TESTS_MOD_REGIONS) and ok
-    ok = walk(PART11_PATH, PART11_REGIONS) and ok
-    # THE COUNT LAW (the identical insert lines the literal sites
-    # repeat)
-    ok = count_audit(HEADLESS_PATH, "horse_variant: 0,", 4) and ok
-    ok = count_audit(TESTS_MOD_PATH, "horse_variant: 0,", 2) and ok
-    ok = count_audit(MOB_PATH, "pub const HORSE_DATA_TYPE_VARIANT_ID", 1) and ok
-    ok = count_audit(WV_PATH, "HORSE_DATA_TYPE_VARIANT_ID", 6) and ok
-    # THE WIDTH LAW (the round's own words the 100 cols pin)
-    for path in (
-        MOB_PATH,
-        WV_PATH,
-        SCREENS_PATH,
-        HEADLESS_PATH,
-        TESTS_MOD_PATH,
-        PART11_PATH,
-    ):
-        ok = width_audit(path, "horse_variant") and ok
-        ok = width_audit(path, "horse_markings") and ok
-    print("ALL-REGIONS-CLEAN" if ok else "REGIONS-DIRTY")
-    return 0 if ok else 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+bad = []
+for path, pairs in (
+    (SCREENS, SCREENS_REGIONS),
+    (WORLDMODEL, WORLDMODEL_REGIONS),
+    (WORLDVIEW, WORLDVIEW_REGIONS),
+    (PART11, PART11_REGIONS),
+):
+    lines = open(path).read().splitlines(keepends=True)
+    for pair in pairs:
+        start, end, wrap = pair[0], pair[1], pair[2]
+        s, e = region_span(lines, start, end)
+        if s is None:
+            bad.append(f"{path}: MARKER NOT FOUND :: {start[:60]}")
+            continue
+        region = "".join(lines[s:e])
+        if wrap is None or region.lstrip().startswith("}"):
+            longs = [
+                ln[:60]
+                for ln in region.splitlines()
+                if len(ln.rstrip("\n")) > MAXW
+            ]
+            if longs:
+                bad.append(f"{os.path.basename(path)} ({s+1},{e}): WIDTH overflow :: {longs}")
+            continue
+        ok, got, errs = fmt_region(
+            f"{os.path.basename(path)} ({s+1},{e})", region, wrap
+        )
+        if not ok:
+            longs = [
+                ln[:60]
+                for ln in region.splitlines()
+                if len(ln.rstrip("\n")) > MAXW
+            ]
+            if longs and got is None:
+                bad.append(f"{os.path.basename(path)} ({s+1},{e}): WIDTH overflow :: {longs}")
+            else:
+                bad.extend(errs)
+if bad:
+    print("FMT VERDICT: DIRTY")
+    for b in bad:
+        print(b)
+    sys.exit(1)
+print("FMT VERDICT: CLEAN (all regions)")

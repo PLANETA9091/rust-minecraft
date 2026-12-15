@@ -114,6 +114,7 @@ fn the_wire_table_cake_the_remainders_rid() {
     // cells' own pairs wear, no add the store keeps)
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -180,6 +181,7 @@ fn the_wire_table_cake_the_remainders_rid() {
     // row the sync follows
     let table2 = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 11,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -2458,6 +2460,7 @@ fn the_wire_table_drop_key_the_cells_the_store_the_hud_wear() {
     let stone = mc_registry::item_id_by_name("stone").unwrap();
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -2535,6 +2538,7 @@ fn the_wire_table_drop_key_the_gates_and_the_silences_wear() {
     let planks = mc_registry::item_id_by_name("oak_planks").unwrap();
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -2957,6 +2961,7 @@ fn the_container_clone_arm_the_furnace_the_chest_the_table_wear() {
     let log = mc_registry::item_id_by_name("oak_log").unwrap();
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -3440,6 +3445,7 @@ fn the_container_f_arm_the_offhand_row_and_the_changed_map_wear() {
     app.attach_live_clicks(click_tx);
     let furnace = crate::world_view::LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: {
@@ -3509,6 +3515,7 @@ fn the_container_f_arm_the_verdicts_and_the_split_wear() {
     app.attach_live_clicks(click_tx);
     let furnace = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 7,
         menu_type_id: crate::world_model::MENU_TYPE_FURNACE,
         slots: {
@@ -3587,6 +3594,7 @@ fn the_container_f_arm_the_verdicts_and_the_split_wear() {
     app.attach_live_clicks(click_tx);
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -3733,6 +3741,7 @@ fn the_table_swap_key_the_table_the_hud_wear() {
     let stone = mc_registry::item_id_by_name("stone").unwrap();
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -3831,6 +3840,7 @@ fn the_table_swap_key_the_split_law_and_the_result_on_take_wear() {
     app.attach_live_clicks(click_tx);
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
@@ -3956,6 +3966,7 @@ fn the_table_swap_key_the_gates_and_the_always_packet_wear() {
     // THE WINDOW ARMS
     let table = LiveContainer {
         mount_columns: 0,
+        mount_entity_id: 0,
         id: 9,
         menu_type_id: crate::world_model::MENU_TYPE_CRAFTING,
         slots: {
