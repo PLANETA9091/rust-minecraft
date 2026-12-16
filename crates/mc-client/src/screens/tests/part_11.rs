@@ -62262,6 +62262,212 @@ fn the_wire_lane_the_mount_the_binding_banks() {
     }
 }
 
+/// THE MOUNT WIRE'S OWN PLAYER ROWS + THE SERVER'S OWN CLOSE (javap
+/// 26.2 the sync the two lanes bank — the initializeContents walk pc
+/// 3-37 the getSlot(i).set the every-row sweep serves, the setItem
+/// walk pc 1-6 the Slot.set pc 0-9 `container.setItem(slot, stack)`
+/// the player's OWN Inventory container answers [the HorseInventoryMenu
+/// ctor the playerInventory the rows wrap — the linked-Container law
+/// the write-through speaks], the AbstractMountInventoryMenu
+/// .stillValid pc 24-45 the `mount.isAlive()` pair the horse's own
+/// death the false answers — the server's broadcastChanges the
+/// closeContainer walk the clientbound ContainerClose rides, the
+/// store's drop the client's own screen the World seat wears).
+#[test]
+fn the_mount_wire_the_player_rows_the_server_close_banks() {
+    use crate::world_view::ContainerCommand;
+    use crate::world_view::LiveContainer;
+    let dirt = mc_registry::item_id_by_name("dirt").unwrap();
+    let saddle = mc_registry::item_id_by_name("saddle").unwrap();
+    let leather = mc_registry::item_id_by_name("leather").unwrap();
+    let bread = mc_registry::item_id_by_name("bread").unwrap();
+    let potion = mc_registry::item_id_by_name("potion").unwrap();
+    // ===== THE BIRTH'S OWN GATE (the fresh window's empty sweep the
+    // rows the zeros never speak — the pre-sync birth the real rows
+    // the client's own belief keeps)
+    {
+        let mut app = App::new(25);
+        app.open(ScreenKind::Connect);
+        app.net_world = Some(air_net_world(2, 0));
+        app.enter_network_world(None, Skybox::Overworld, None, None);
+        let (click_tx, _click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
+        app.attach_live_clicks(click_tx);
+        // the local belief the rows wear (the seed the offline handoff
+        // banks — the leather row the main grid keeps, the potion kind
+        // the row's own word banks)
+        app.inventory.items[9] = (leather, 2);
+        app.inventory.items[12] = (potion, 1);
+        app.items_potion_kinds[12] = 7;
+        let birth = LiveContainer {
+            mount_columns: 5,
+            mount_entity_id: 9,
+            id: 9,
+            menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
+            slots: Vec::new(),
+            carried: (0, 0),
+            state_id: 0,
+            bundle_rows: Vec::new(),
+            data_slots: Vec::new(),
+            title_nbt: Vec::new(),
+            merchant: None,
+        };
+        app.live_view_updated(air_net_world(2, 1), None, None, Some(birth));
+        assert_eq!(app.screen, ScreenKind::Horse, "the window the birth opens");
+        assert_eq!(app.horse_columns, 5, "the chested columns the birth banks");
+        assert_eq!(
+            app.inventory.items[9],
+            (leather, 2),
+            "the empty sweep the rows never zeroes"
+        );
+        assert_eq!(
+            app.items_potion_kinds[12], 7,
+            "the believed kind the birth never touches"
+        );
+        // ===== THE SWEEP'S OWN WRITE-THROUGH (the SetContent's full
+        // shape the rows re-bank — the main row 17->9 the -8 shift
+        // answers, the hotbar row 44->0 the -44 shift serves, the HUD
+        // row the sync follows; the UNCHANGED pair the believed kind
+        // keeps, the CHANGED stack the NONE wall the wire keeps)
+        let mut slots = vec![(0i32, 0i32); 53];
+        slots[0] = (saddle, 1);
+        slots[2] = (leather, 4); // the store row 0 the wholesale feed banks
+        slots[17] = (dirt, 5); // menu 17 -> the main row 9 the map wears
+        slots[20] = (potion, 1); // menu 20 -> the main row 12 the same pair
+        slots[44] = (bread, 3); // menu 44 -> the hotbar row 0 the HUD reads
+        let sweep = LiveContainer {
+            mount_columns: 5,
+            mount_entity_id: 9,
+            id: 9,
+            menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
+            slots,
+            carried: (0, 0),
+            state_id: 3,
+            bundle_rows: Vec::new(),
+            data_slots: Vec::new(),
+            title_nbt: Vec::new(),
+            merchant: None,
+        };
+        app.live_view_updated(air_net_world(2, 2), None, None, Some(sweep));
+        assert_eq!(
+            app.inventory.items[9],
+            (dirt, 5),
+            "the main row the sweep re-banks"
+        );
+        assert_eq!(
+            app.items_potion_kinds[9],
+            crate::brewing_sim::POTION_KIND_NONE,
+            "the changed row the NONE wall keeps"
+        );
+        assert_eq!(
+            app.inventory.items[12],
+            (potion, 1),
+            "the unchanged pair the row keeps"
+        );
+        assert_eq!(
+            app.items_potion_kinds[12], 7,
+            "the believed kind the unchanged pair preserves"
+        );
+        assert_eq!(
+            app.inventory.items[0],
+            (bread, 3),
+            "the hotbar row the sweep re-banks"
+        );
+        assert_eq!(
+            app.hotbar_slots[0],
+            (bread, 3),
+            "the HUD row the sync follows"
+        );
+        assert_eq!(
+            app.horse_store[0],
+            (leather, 4),
+            "the store row the wholesale feed banks"
+        );
+        assert_eq!(
+            app.horse_live_window,
+            Some((9, 3)),
+            "the sweep's identity re-keys"
+        );
+        // ===== THE SERVER'S OWN CLOSE (the store's drop the None arm
+        // the retire serves — the horse's death the stillValid law the
+        // server closes: the screen the World seat wears, the flag +
+        // the identity + the columns word the retire clears, the
+        // cursor the plain reset keeps; the STORE the mount's OWN
+        // memory keeps — the vanilla menu's close the mountContainer
+        // never clears, the reopen continues — and the binding the
+        // same law keeps, the death spill's own read the store serves)
+        app.live_view_updated(air_net_world(2, 3), None, None, None);
+        assert_eq!(
+            app.screen,
+            ScreenKind::World,
+            "the server's own close the screen retires"
+        );
+        assert!(!app.horse_is_live, "the flag the server's close retires");
+        assert_eq!(
+            app.horse_live_window, None,
+            "the window identity the close retires"
+        );
+        assert_eq!(app.horse_columns, 0, "the columns word the close retires");
+        assert_eq!(app.horse_carried, (0, 0), "the cursor the close resets");
+        assert_eq!(
+            app.horse_store[0],
+            (leather, 4),
+            "the store the close keeps — the reopen continues"
+        );
+        assert_eq!(
+            app.horse_bound_mob,
+            Some(9),
+            "the binding the close keeps — the spill's own read serves"
+        );
+        assert_eq!(
+            app.inventory.items[9],
+            (dirt, 5),
+            "the re-banked rows the close never touches"
+        );
+    }
+    // ===== THE PLAIN WINDOW'S OWN WRITE-THROUGH (the columns-0 shape
+    // the base numbering wears — the menu 2..29 the main rows the +7
+    // shift answers, the 29..38 the hotbar row the -29 shift speaks;
+    // the same sweep the rows re-bank)
+    {
+        let mut app = App::new(25);
+        app.open(ScreenKind::Connect);
+        app.net_world = Some(air_net_world(2, 0));
+        app.enter_network_world(None, Skybox::Overworld, None, None);
+        let mut slots = vec![(0i32, 0i32); 38];
+        slots[2] = (dirt, 6); // menu 2 -> the main row 9 the +7 shift answers
+        slots[29] = (bread, 1); // menu 29 -> the hotbar row 0 the HUD reads
+        let sweep = LiveContainer {
+            mount_columns: 0,
+            mount_entity_id: 4,
+            id: 4,
+            menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
+            slots,
+            carried: (0, 0),
+            state_id: 1,
+            bundle_rows: Vec::new(),
+            data_slots: Vec::new(),
+            title_nbt: Vec::new(),
+            merchant: None,
+        };
+        app.live_view_updated(air_net_world(2, 1), None, None, Some(sweep));
+        assert_eq!(
+            app.inventory.items[9],
+            (dirt, 6),
+            "the plain window's main row the sweep re-banks"
+        );
+        assert_eq!(
+            app.inventory.items[0],
+            (bread, 1),
+            "the plain window's hotbar row the sweep re-banks"
+        );
+        assert_eq!(
+            app.hotbar_slots[0],
+            (bread, 1),
+            "the plain window's HUD row the sync follows"
+        );
+    }
+}
+
 /// THE SPAWN WALK'S OWN PICK MIRROR (the table's own fold the test's
 /// own replay serves — the 46-roll the six bands the 557 row keeps).
 fn pick_kind(seed: u64) -> crate::mob::MobKind {

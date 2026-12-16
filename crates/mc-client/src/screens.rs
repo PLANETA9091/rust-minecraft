@@ -92871,8 +92871,67 @@ impl App {
                         *slot = *c.slots.get(2 + i).unwrap_or(&(0, 0));
                     }
                     self.horse_store_potion_kinds = [crate::brewing_sim::POTION_KIND_NONE; 15];
+                    // THE PLAYER ROWS' OWN WRITE-THROUGH (javap 26.2 the
+                    // linked-Container law the mount menu's own slots
+                    // speak — the HorseInventoryMenu ctor the
+                    // playerInventory the rows wrap, the
+                    // initializeContents walk pc 3-37 the getSlot(i).set
+                    // the every-row sweep serves, the setItem walk pc 1-6
+                    // the Slot.set pc 0-9 `container.setItem(slot, stack)`
+                    // the player's OWN Inventory container answers — the
+                    // server's own correction the window's player rows
+                    // the HUD the hotbar row re-banks in the same frame):
+                    // the FULL-shape sweep the gate keeps (the birth rows
+                    // the SetContent's own sweep answers — the pre-sync
+                    // birth the empty vec the real rows the zeros never
+                    // speak), the UNCHANGED pair the believed kind keeps
+                    // (the wire's own re-bank the row never re-speaks —
+                    // the potion word the row's own color keeps), the
+                    // CHANGED stack the NONE wall the wire keeps (the
+                    // correction the kind never carries — the next
+                    // window-0 sync the word re-banks)
+                    let total = self.horse_menu_slots();
+                    if c.slots.len() >= total {
+                        for m in 2..total {
+                            if self.horse_columns > 0 && (2..17).contains(&m) {
+                                continue; // the store rows the wholesale feed banks
+                            }
+                            let Some(row) = self.horse_menu_to_inventory(m) else {
+                                continue;
+                            };
+                            let wire = *c.slots.get(m).unwrap_or(&(0, 0));
+                            if self.inventory.items[row] != wire {
+                                self.inventory.items[row] = wire;
+                                self.items_potion_kinds[row] = crate::brewing_sim::POTION_KIND_NONE;
+                            }
+                        }
+                        // the HUD row's own sync (the every-write law the
+                        // qc write-back keeps — the hotbar the wire's own
+                        // re-bank the same frame follows)
+                        self.hotbar_slots = self.inventory.hotbar();
+                    }
                     if self.screen == ScreenKind::World {
-                        self.open_mount(c.mount_columns);
+                        // THE WIRE OPEN'S OWN SWAP (the vanilla setScreen
+                        // walk the swap alone speaks — the OFFLINE
+                        // helper's enter_world the wire lane never
+                        // rides: the enter_world the singleplayer world
+                        // the procedural mesh rebuilds, the
+                        // world_is_network flag the live session wears
+                        // the FALSE the takeover speaks — the network
+                        // world the window opened over DIES, the
+                        // refresh lane's own re-feed the gate never
+                        // reaches again [the wire store the open-time
+                        // feed alone wears — the stale window the
+                        // corrections never re-bank], the wire open the
+                        // world the screen swap alone keeps: the owned
+                        // word + the fresh cursor + the gather pair the
+                        // reset retires, the columns the packet's own
+                        // word banks [the arm's own ride above])
+                        self.horse_owned = true;
+                        self.horse_carried = (0, 0);
+                        self.horse_doubleclick = false;
+                        self.horse_last_click_slot = None;
+                        self.open(ScreenKind::Horse);
                     }
                     // the AUTHORITATIVE carried lands after the birth
                     // (the open's own fresh cursor the wire's own
@@ -93275,6 +93334,33 @@ impl App {
                 // fresh open the own reset re-arms)
                 self.beacon_doubleclick = false;
                 self.beacon_last_click_slot = None;
+                // the store dropped: a LIVE mount closes back to the
+                // world (the server's own closeContainer the stillValid
+                // law speaks — javap 26.2 AbstractMountInventoryMenu
+                // .stillValid pc 24-45 the `mount.isAlive()` +
+                // `isWithinEntityInteractionRange(mount, 4.0)` pair the
+                // horse's own death the false answers, the server's
+                // broadcastChanges the closeContainer walk the
+                // clientbound ContainerClose packet rides, the vanilla
+                // handleContainerClose the `containerMenu =
+                // inventoryMenu` swap the client's own screen the
+                // answer): the flag + the identity + the columns word
+                // the retire clears, the cursor the plain reset keeps
+                // (the chest's own law — the server's own removed() walk
+                // the carried returns, the window-0 sync the row
+                // re-banks); the STORE the mount's OWN memory keeps (the
+                // vanilla menu's close the mountContainer never clears —
+                // the reopen continues), the binding the same law keeps
+                // (the death spill's own read the store serves)
+                if self.screen == ScreenKind::Horse && self.horse_is_live {
+                    self.horse_is_live = false;
+                    self.open(ScreenKind::World);
+                }
+                self.horse_live_window = None;
+                self.horse_columns = 0;
+                self.horse_carried = (0, 0);
+                self.horse_doubleclick = false;
+                self.horse_last_click_slot = None;
                 // the window's OWN rows die with it (the lifecycle the
                 // open() switch keeps — no stale bundle rides a later
                 // screen, the next window re-learns from its own sync)
