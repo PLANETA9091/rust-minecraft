@@ -54093,6 +54093,381 @@ impl App {
             },
         ));
     }
+    /// THE MOUNT'S OWN SWAP KEY (javap 26.2 — the
+    /// checkHotbarKeyPressed walk the AbstractHorseScreen the SAME
+    /// base-class law the inventory/chest/furnace/table rounds wear:
+    /// the doClick SWAP table the AbstractContainerMenu.doClick the
+    /// pcs 1079-1382 keeps — the button gate pc 1086-1099 the digits
+    /// 0..8 (+40 the offhand the digit chain never passes) the rows
+    /// key, `Inventory.getItem(button)` pc 1102-1108 the ROW stack
+    /// the player's OWN Inventory answers, `slot.getItem()` pc
+    /// 1123-1128 the hovered pair the mount menu's own seat reads,
+    /// the both-empty press pc 1130-1146 the consumed silence
+    /// answers, CASE B pc 1149-1202 the row empty the hovered stack
+    /// the row rides AS-IS [`slot.mayPickup` pc 1157-1164 the gate,
+    /// `Inventory.setItem(button, hovered)` + `onSwapCraft` +
+    /// `setByPlayer(EMPTY)` + `onTake` the ride speaks — the
+    /// onSwapCraft/onTake the base Slot's no-ops the mount seats
+    /// never override], CASE C pc 1205-1273 the hovered empty the
+    /// `slot.mayPlace(rowStack)` gate pc 1213-1220 the row's stack
+    /// places, the SPLIT law `getMaxStackSize(stack)` pc 1223-1239
+    /// the ArmorSlot's iconst_1 the seats wear [the plain slots the
+    /// min(64, item max) answer], the straight place pc 1257-1270
+    /// the row EMPTIES the cell the whole stack takes, CASE D pc
+    /// 1276-1379 both filled the `mayPickup && mayPlace` pair the
+    /// gates answer, the count > max arm pc 1315-1355 the split(max)
+    /// + the ORIGINAL hovered stack `Inventory.add` rides [the add's
+    /// FALSE the player.drop speaks], the count <= max arm pc
+    /// 1358-1379 the straight trade the pairs the cells exchange).
+    /// THE SEATS' OWN LAWS the javap census banks: the seats the
+    /// ArmorSlot family answer — `mayPlace` the
+    /// `LivingEntity.isEquippableInSlot` walk pc 38-73 the
+    /// EQUIPPABLE component's own slot pair + the `canUseSlot` the
+    /// consult serves [the CHESTED WINDOW the DONKEY's BODY seat the
+    /// canUseSlot(BODY) false the same consult refuses — the armor
+    /// lane never arms, the same false word the quick-move's own
+    /// fill arm wears], the plain model the PREVENT_ARMOR_CHANGE
+    /// component never banks [the mayPickup the unconditional law
+    /// the component-less model keeps] BUT the horse_owned word the
+    /// 545 census's own HorseInventorySlot law the take arms wear
+    /// (the `!isTamed() || isOwnedBy(player)` pair the foreign
+    /// horse's seats the ride arms refuse — the same gate the
+    /// pickup-all walk's own pre-check banks), the store rows + the
+    /// player rows the plain Slot's TRUE pair keep [the HorseInventoryMenu
+    /// ctor pc 137-173 the store rows the plain Slot ctor speaks].
+    /// THE LANES' OWN SPLIT (the table walk's own shape the chest
+    /// round banks): the wire session the BELIEF's own table answers
+    /// ([`Self::on_horse_swap_key_wire`], the packet the command lane
+    /// carries, the ALWAYS-PACKET law the both-empty press the ride
+    /// still speaks), the OFFLINE sim the local store the same four
+    /// arms re-wears ([`Self::horse_swap_table`] the echo None the
+    /// packet lane never rides). The walk's true verdict the digit
+    /// CONSUMES either way; the false verdicts (the screen's own
+    /// gates) the world chain answers.
+    pub fn on_horse_swap_key(&mut self, button: usize) -> bool {
+        if self.screen != ScreenKind::Horse || self.dead {
+            return false;
+        }
+        if self.world_is_network {
+            // THE WIRE GATE: the live session's swap the BELIEF the
+            // same table answers, the packet the command lane speaks —
+            // the offline store NOT the truth there.
+            return self.on_horse_swap_key_wire(button);
+        }
+        // THE OFFLINE TWIN'S OWN GATES (the table walk's own shape the
+        // Q-drop lane mirrors — the carried, the rects, the cursor,
+        // the hovered seat the SAME geometry walk the click lane
+        // answers)
+        if self.horse_carried.1 > 0 {
+            return false; // the getCarried().isEmpty() arm — the
+                          // cursor's own stack the walk refuses
+        }
+        if self.horse_slot_rects.is_empty() {
+            return false; // no render spoke yet — no geometry to hit
+        }
+        let Some((mx, my)) = self.mouse_pos else {
+            return false; // no cursor — no hoveredSlot (the null gate's shape)
+        };
+        let Some((_, _, slot)) = self.horse_hover_seat(mx, my) else {
+            return false; // the press landed between the slots — the null hover
+        };
+        self.horse_swap_table(button, slot as usize, None)
+    }
+    /// THE WIRE GATE'S OWN WALK (the offline walk's twin — the same
+    /// checkHotbarKeyPressed gates, the window's own belief the
+    /// [`Self::horse_swap_table`] answers): the window identity the
+    /// live session alone arms, the rects/cursor gates the SAME
+    /// geometry walk the offline lane keeps, the hovered seat the
+    /// inline walk the click lane's own shape mirrors. The true
+    /// verdict the digit CONSUMES either way.
+    fn on_horse_swap_key_wire(&mut self, button: usize) -> bool {
+        let Some((window_id, state_id)) = self.horse_live_window else {
+            return false; // no window — the belief never armed
+        };
+        if self.horse_slot_rects.is_empty() {
+            return false; // no render spoke yet — no geometry to hit
+        }
+        let Some((mx, my)) = self.mouse_pos else {
+            return false; // no cursor — no hoveredSlot (the null gate's shape)
+        };
+        let Some((_, _, slot)) = self.horse_hover_seat(mx, my) else {
+            return false; // the press landed between the slots — the null hover
+        };
+        // THE CARRIED GATE (the getCarried().isEmpty() arm the walk
+        // opens with — the false verdict BEFORE the packet lane — the
+        // chain the world's number-key lane answers)
+        if self.horse_carried.1 > 0 {
+            return false;
+        }
+        // THE SINK'S OWN CLONE (the owned sender the ride's own
+        // mutable walk wears — the click lane's own shape)
+        let Some(sink) = self.live_clicks.clone() else {
+            return false; // no live session — the command dies on the frame thread
+        };
+        self.horse_swap_table(button, slot as usize, Some((window_id, state_id, sink)));
+        true
+    }
+    /// THE MOUNT'S OWN SWAP TABLE (the doClick SWAP walk over the
+    /// mount menu — [`Self::on_horse_swap_key`] the dispatch serves,
+    /// the `echo` the wire session's own triple the packet lane
+    /// carries [None the offline sim the local store alone answers]):
+    /// the ROW SEAT the digits the hotbar rows key (the plain window
+    /// menu 29+button, the chested 44+button — the inventory.items
+    /// [button] the same inverse map the click lanes wear), the four
+    /// arms the pc walk's own verdicts keep, the changed map the
+    /// walk's ACTUAL mutations name (the broadcastChanges diff law),
+    /// the HUD row's belief the put's own tail syncs, the cursor the
+    /// SWAP arm NEVER touches (the carried pair rides unchanged).
+    /// THE KINDS' OWN WORD RIDE (the 372 component law's own answer
+    /// the swap arms wear — the id-gated normalized reads the
+    /// non-potion seat the kindless answer owes, the CASE B the
+    /// hovered stack's word the row banks, the CASE C the row's word
+    /// the seat banks, the CASE D the straight trade the words the
+    /// pairs exchange [the split the source's word the taken max
+    /// banks, the remainder the own row's word keeps], the add ride
+    /// the words never speak — the next window-0 sync the word
+    /// re-banks).
+    fn horse_swap_table(
+        &mut self,
+        button: usize,
+        menu: usize,
+        echo: Option<(
+            i32,
+            i32,
+            std::sync::mpsc::Sender<crate::world_view::ContainerCommand>,
+        )>,
+    ) -> bool {
+        debug_assert!(
+            button < 9,
+            "the SWAP input's own gate — the digits the hotbar rows key"
+        );
+        // THE ROW SEAT (pc 1102-1108 — `Inventory.getItem(button)` the
+        // player's OWN Inventory answers: the menu id the inverse map
+        // the plain 29+button / the chested 44+button the same
+        // horse_menu_to_inventory fold speaks)
+        let glen = self.horse_menu_slots() - 36;
+        let row_menu = glen + 27 + button;
+        let (hover_id, hover_count) = self.horse_menu_stack(menu).0;
+        let (row_id, row_count) = self.horse_menu_stack(row_menu).0;
+        // THE KINDS' OWN READS (the id-gated normalized words — the
+        // non-potion seat the kindless answer owes)
+        let hover_kind = self.horse_menu_kind(menu, hover_id);
+        let row_kind = self.horse_menu_kind(row_menu, row_id);
+        let mut changed: Vec<(i16, (i32, i32))> = Vec::new();
+        if row_count <= 0 && hover_count <= 0 {
+            // pc 1130-1146: the both-empty silence — the consumed
+            // press the packet STILL rides (the always-packet law)
+            self.horse_swap_echo(echo, menu, button, changed);
+            return true;
+        }
+        // THE SAME SEAT'S OWN SILENCE (the hovered slot IS the
+        // button's own row — the vanilla walk the identical ItemStack
+        // pair sets back, no mutation the diff ever names)
+        if menu == row_menu {
+            self.horse_swap_echo(echo, menu, button, changed);
+            return true;
+        }
+        let seat = menu < 2;
+        // THE SEAT'S OWN MAYPLACE (the ArmorSlot.isEquippableInSlot
+        // walk — the plain window the saddle/armor families the
+        // verdict keys, the CHESTED WINDOW the DONKEY's BODY seat the
+        // canUseSlot(BODY) false the consult refuses — the armor lane
+        // never arms, the same false word the quick-move's own fill
+        // arm wears; the store rows + the player rows the plain Slot's
+        // TRUE keeps)
+        let may_place = if seat {
+            !(self.horse_columns > 0 && menu == 1) && Self::horse_seat_may_place(menu, row_id)
+        } else {
+            true
+        };
+        // THE SEAT'S OWN MAYPICKUP (the 545 census's own law the
+        // horse_owned word wears — the foreign horse's seats the take
+        // arms refuse; the store rows + the player rows the plain TRUE)
+        let may_pickup = !seat || self.horse_owned;
+        if row_count <= 0 {
+            // CASE B (pc 1149-1202): the hovered stack rides the
+            // button row AS-IS, the hovered cell EMPTIES
+            if may_pickup {
+                self.horse_menu_stack_put(menu, seat, (0, 0));
+                note_batch_change(&mut changed, menu as i16, (0, 0));
+                self.horse_menu_stack_put(row_menu, false, (hover_id, hover_count));
+                self.horse_menu_kind_bank(row_menu, hover_id, hover_kind);
+                note_batch_change(&mut changed, row_menu as i16, (hover_id, hover_count));
+            }
+            self.horse_swap_echo(echo, menu, button, changed);
+            return true;
+        }
+        if hover_count <= 0 {
+            // CASE C (pc 1205-1273): the row's stack places — the
+            // SPLIT law the max wears
+            if !may_place {
+                self.horse_swap_echo(echo, menu, button, changed);
+                return true; // the seat's own refusal — the consumed silence
+            }
+            let max = if seat {
+                1 // the ArmorSlot.getMaxStackSize's iconst_1 the seats wear
+            } else {
+                crate::world_view::item_max_stack(row_id)
+            };
+            if row_count > max {
+                // the split(max) — the cell takes max, the row the
+                // remainder keeps (the in-place split the row's own
+                // count wears)
+                self.horse_menu_stack_put(menu, seat, (row_id, max));
+                self.horse_menu_kind_bank(menu, row_id, row_kind);
+                note_batch_change(&mut changed, menu as i16, (row_id, max));
+                self.horse_menu_stack_put(row_menu, false, (row_id, row_count - max));
+                note_batch_change(&mut changed, row_menu as i16, (row_id, row_count - max));
+            } else {
+                // the whole place — the row EMPTIES, the cell the
+                // whole stack takes
+                self.horse_menu_stack_put(row_menu, false, (0, 0));
+                note_batch_change(&mut changed, row_menu as i16, (0, 0));
+                self.horse_menu_stack_put(menu, seat, (row_id, row_count));
+                self.horse_menu_kind_bank(menu, row_id, row_kind);
+                note_batch_change(&mut changed, menu as i16, (row_id, row_count));
+            }
+            self.horse_swap_echo(echo, menu, button, changed);
+            return true;
+        }
+        // CASE D (pc 1276-1379): both filled — the mayPickup &&
+        // mayPlace pair the gates answer
+        if may_pickup && may_place {
+            let max = if seat {
+                1
+            } else {
+                crate::world_view::item_max_stack(row_id)
+            };
+            if row_count > max {
+                // pc 1315-1355: the split(max) — the cell takes max,
+                // the row the remainder keeps, the ORIGINAL hovered
+                // stack the add rides (the add's own merge-then-
+                // first-empty law the real inventory answers), the
+                // leftover the OFFLINE sim the drop spawns [the WIRE
+                // the server's own drop lane the correction speaks]
+                self.horse_menu_stack_put(menu, seat, (row_id, max));
+                self.horse_menu_kind_bank(menu, row_id, row_kind);
+                note_batch_change(&mut changed, menu as i16, (row_id, max));
+                self.horse_menu_stack_put(row_menu, false, (row_id, row_count - max));
+                note_batch_change(&mut changed, row_menu as i16, (row_id, row_count - max));
+                let leftover = self.horse_swap_inventory_add(hover_id, hover_count, &mut changed);
+                if leftover > 0 && echo.is_none() {
+                    self.spawn_drop_at_player(hover_id, leftover);
+                }
+            } else {
+                // pc 1358-1379: the straight trade — the pairs the
+                // cells exchange, the words the pairs ride
+                self.horse_menu_stack_put(menu, seat, (row_id, row_count));
+                self.horse_menu_kind_bank(menu, row_id, row_kind);
+                note_batch_change(&mut changed, menu as i16, (row_id, row_count));
+                self.horse_menu_stack_put(row_menu, false, (hover_id, hover_count));
+                self.horse_menu_kind_bank(row_menu, hover_id, hover_kind);
+                note_batch_change(&mut changed, row_menu as i16, (hover_id, hover_count));
+            }
+        }
+        self.horse_swap_echo(echo, menu, button, changed);
+        true
+    }
+    /// THE SWAP'S OWN ECHO (the packet the command lane carries — the
+    /// ALWAYS-PACKET law the every verdict keeps, the changed map the
+    /// walk's ACTUAL mutations name, the cursor pair the SWAP arm
+    /// never touches, the digit the byte wears).
+    fn horse_swap_echo(
+        &self,
+        echo: Option<(
+            i32,
+            i32,
+            std::sync::mpsc::Sender<crate::world_view::ContainerCommand>,
+        )>,
+        menu: usize,
+        button: usize,
+        changed: Vec<(i16, (i32, i32))>,
+    ) {
+        if let Some((window_id, state_id, sink)) = echo {
+            let _ = sink.send(crate::world_view::ContainerCommand::Click(
+                crate::world_view::ContainerClick {
+                    window_id,
+                    state_id,
+                    slot: menu as i16,
+                    button: button as i8,
+                    input: crate::world_view::ContainerInput::Swap,
+                    changed,
+                    carried: self.horse_carried,
+                },
+            ));
+        }
+    }
+    /// THE MOUNT MENU'S OWN KIND WORDS (the 372 component law's own
+    /// reads + banks the swap arms wear — the id-gated normalized
+    /// words the non-potion id the kindless answer owes, the menu id
+    /// the store/player/seat banks the same mapping the stack reads
+    /// wear [the seats the kindless wall the saddle/armor family
+    /// never wears]).
+    fn horse_menu_kind(&self, menu: usize, id: i32) -> i32 {
+        if !crate::world::brewing_is_potion_kind(id) {
+            return crate::brewing_sim::POTION_KIND_NONE;
+        }
+        if menu < 2 {
+            self.horse_seat_potion_kinds[menu]
+        } else if self.horse_columns > 0 && (2..17).contains(&menu) {
+            self.horse_store_potion_kinds[menu - 2]
+        } else {
+            self.horse_menu_to_inventory(menu)
+                .map_or(crate::brewing_sim::POTION_KIND_NONE, |row| {
+                    self.items_potion_kinds[row]
+                })
+        }
+    }
+    fn horse_menu_kind_bank(&mut self, menu: usize, id: i32, kind: i32) {
+        let word = if crate::world::brewing_is_potion_kind(id) {
+            kind
+        } else {
+            crate::brewing_sim::POTION_KIND_NONE
+        };
+        if self.horse_columns > 0 && (2..17).contains(&menu) {
+            self.horse_store_potion_kinds[menu - 2] = word;
+        } else if let Some(row) = self.horse_menu_to_inventory(menu) {
+            self.items_potion_kinds[row] = word;
+        }
+    }
+    /// THE SWAP'S OWN ADD RIDE (CASE D's split arm pc 1336-1343 — the
+    /// ORIGINAL hovered stack `Inventory.add` the real inventory
+    /// answers, the merge + first-empty walk the selected row first
+    /// serves, the landings the changed map the menu ids the inverse
+    /// mapping names [the hotbar row r the plain 29+r / the chested
+    /// 44+r the digits re-key, the main row r the plain r-7 / the
+    /// chested r+8 the same inverse wears], the add's leftover the
+    /// caller's honest tail). THE ADD RIDE THE WORDS NEVER SPEAK (the
+    /// established law the chest lanes keep — the landing rows' own
+    /// words the rows banks, the next window-0 sync the word re-banks).
+    fn horse_swap_inventory_add(
+        &mut self,
+        id: i32,
+        count: i32,
+        changed: &mut Vec<(i16, (i32, i32))>,
+    ) -> i32 {
+        let before = self.inventory.items.clone();
+        let (leftover, _spoke) = self.inventory.add(self.selected_hotbar, id, count, false);
+        self.hotbar_slots = self.inventory.hotbar();
+        let chested = self.horse_columns > 0;
+        for (row, pair) in self.inventory.items.iter().enumerate() {
+            if before[row] != *pair {
+                let menu = if row < 9 {
+                    if chested {
+                        44 + row
+                    } else {
+                        29 + row
+                    }
+                } else if chested {
+                    8 + row
+                } else {
+                    row - 7
+                };
+                note_batch_change(changed, menu as i16, *pair);
+            }
+        }
+        leftover
+    }
     /// THE FURNACE'S WIRE DISTRIBUTION (the offline walk's twin over
     /// the LIVE window belief — the free fn
     /// [`wire_furnace_quickcraft_distribute`] the disjoint field

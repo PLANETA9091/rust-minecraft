@@ -62487,3 +62487,310 @@ fn pick_kind(seed: u64) -> crate::mob::MobKind {
         crate::mob::MobKind::Donkey
     }
 }
+
+/// THE MOUNT'S OWN SWAP KEY (javap 26.2 — the checkHotbarKeyPressed
+/// walk the AbstractHorseScreen the SAME base-class law the other
+/// container rounds wear, the doClick SWAP table the
+/// AbstractContainerMenu.doClick the pcs 1079-1382 keeps): the WIRE
+/// lane the chested window the digits answer (the CASE B the store's
+/// kinded potion the digit row rides [the drained seat the NONE
+/// retires, the word the ride banks, the HUD row the sync follows],
+/// the CASE C the row's kinded potion the empty seat banks, the CASE
+/// D the store/row pairs trade, the both-empty press the consumed
+/// silence the packet STILL rides, the same-seat press the identical
+/// pair the silence keeps, the chested donkey's BODY seat the
+/// canUseSlot consult the place arms refuse, the foreign horse's
+/// filled seat the horse_owned law the ride refuses — the packet the
+/// echo lane the ALWAYS-PACKET law the every verdict serves), the
+/// OFFLINE lane the plain window the same four arms re-wears (the
+/// saddle seat the digit row rides, the main/hotbar pairs trade, the
+/// plain armor seat the non-armor row the place refuses — NO packet
+/// the offline sim the local store alone answers).
+#[test]
+fn the_mount_the_swap_key_the_digits_the_echo_banks() {
+    use crate::world_view::{ContainerCommand, ContainerInput, LiveContainer};
+    let id = |name: &str| mc_registry::item_id_by_name(name).unwrap();
+    let saddle = id("saddle");
+    let dirt = id("dirt");
+    let bread = id("bread");
+    let potion = id("potion");
+    let none = crate::brewing_sim::POTION_KIND_NONE;
+    let kind_b = crate::brewing_sim::POTION_HEALING;
+
+    // ===== THE WIRE LANE (the chested window the digits answer)
+    let mut app = App::new(3);
+    app.open(ScreenKind::Connect);
+    app.net_world = Some(air_net_world(2, 0));
+    app.enter_network_world(None, Skybox::Overworld, None, None);
+    let (click_tx, click_rx) = std::sync::mpsc::channel::<ContainerCommand>();
+    app.attach_live_clicks(click_tx);
+    let mut slots = vec![(0i32, 0i32); 53];
+    slots[2] = (dirt, 5); // the store row 0 the birth feeds
+    slots[3] = (potion, 1); // the store row 1 the kinded stack keeps
+    slots[44] = (bread, 3); // the hotbar row 0 the write-through banks
+    let table = LiveContainer {
+        mount_columns: 5,
+        mount_entity_id: 9,
+        id: 9,
+        menu_type_id: crate::world_model::MENU_TYPE_MOUNT,
+        slots,
+        carried: (0, 0),
+        state_id: 3,
+        bundle_rows: Vec::new(),
+        data_slots: Vec::new(),
+        title_nbt: Vec::new(),
+        merchant: None,
+    };
+    app.live_view_updated(air_net_world(2, 1), None, None, Some(table));
+    assert_eq!(app.screen, ScreenKind::Horse, "the window the birth opens");
+    assert_eq!(app.horse_columns, 5, "the chested columns the birth banks");
+    assert_eq!(
+        app.horse_store[0],
+        (dirt, 5),
+        "the store row the birth feeds"
+    );
+    assert_eq!(
+        app.inventory.items[0],
+        (bread, 3),
+        "the hotbar row the birth banks"
+    );
+    // the believed kind word the row's own store banks (the wire the
+    // kind never carries — the correction the next sync re-banks)
+    app.horse_store_potion_kinds[1] = kind_b;
+    // the hit boxes the test's own law pre-keys (the seats + the store
+    // rows + the hotbar menus 44/47 the pair speaks)
+    app.horse_slot_rects = vec![
+        (100, 100, 0),
+        (120, 100, 1),
+        (200, 100, 2),
+        (220, 100, 3),
+        (240, 100, 4),
+        (300, 100, 44),
+        (320, 100, 47),
+    ];
+    app.horse_panel = (90, 90);
+
+    // THE CASE B'S OWN RIDE (the store's kinded potion the digit row
+    // rides — the drained seat the NONE retires, the word the ride
+    // banks, the HUD row the sync follows)
+    app.mouse_pos = Some((228, 108));
+    assert!(app.on_horse_swap_key(3), "the store ride consumes");
+    assert_eq!(app.horse_store[1], (0, 0), "the drained seat empties");
+    assert_eq!(
+        app.horse_store_potion_kinds[1], none,
+        "the drained seat the NONE retires"
+    );
+    assert_eq!(
+        app.inventory.items[3],
+        (potion, 1),
+        "the row the stack rides"
+    );
+    assert_eq!(app.items_potion_kinds[3], kind_b, "the word the ride banks");
+    assert_eq!(
+        app.hotbar_slots[3],
+        (potion, 1),
+        "the HUD row the sync follows"
+    );
+    match click_rx.try_recv().expect("the ride rode the lane") {
+        ContainerCommand::Click(c) => {
+            assert_eq!(c.window_id, 9, "the window's own id the echo names");
+            assert_eq!(c.state_id, 3, "the revision the echo answers");
+            assert_eq!(c.slot, 3, "the seat's own id the packet names");
+            assert_eq!(c.button, 3, "the digit the byte wears");
+            assert_eq!(c.input, ContainerInput::Swap, "the SWAP input speaks");
+            assert_eq!(
+                c.changed,
+                vec![(3i16, (0, 0)), (47i16, (potion, 1))],
+                "the changed map the walk's actual mutations name"
+            );
+            assert_eq!(c.carried, (0, 0), "the cursor the SWAP never touches");
+        }
+        other => panic!("unexpected command: {other:?}"),
+    }
+
+    // THE CASE C'S OWN PLACE (the row's kinded potion the empty seat
+    // banks — the drained row the pristine wears)
+    app.mouse_pos = Some((228, 108));
+    assert!(app.on_horse_swap_key(3), "the place consumes");
+    assert_eq!(app.horse_store[1], (potion, 1), "the seat the row's wears");
+    assert_eq!(
+        app.horse_store_potion_kinds[1], kind_b,
+        "the word the place banks"
+    );
+    assert_eq!(app.inventory.items[3], (0, 0), "the row empties");
+    assert_eq!(
+        app.items_potion_kinds[3], none,
+        "the drained row the pristine wears"
+    );
+    match click_rx.try_recv().expect("the place rode the lane") {
+        ContainerCommand::Click(c) => {
+            assert_eq!(
+                c.changed,
+                vec![(47i16, (0, 0)), (3i16, (potion, 1))],
+                "the changed map the place names"
+            );
+        }
+        other => panic!("unexpected command: {other:?}"),
+    }
+
+    // THE CASE D'S OWN TRADE (the store/row pairs the cells exchange)
+    app.mouse_pos = Some((208, 108));
+    assert!(app.on_horse_swap_key(0), "the trade consumes");
+    assert_eq!(app.horse_store[0], (bread, 3), "the seat the row's wears");
+    assert_eq!(
+        app.inventory.items[0],
+        (dirt, 5),
+        "the row the seat's wears"
+    );
+    assert_eq!(
+        app.hotbar_slots[0],
+        (dirt, 5),
+        "the HUD row the trade syncs"
+    );
+    match click_rx.try_recv().expect("the trade rode the lane") {
+        ContainerCommand::Click(c) => {
+            assert_eq!(c.slot, 2, "the store seat's own id the packet names");
+            assert_eq!(c.button, 0, "the digit the byte wears");
+            assert_eq!(
+                c.changed,
+                vec![(2i16, (bread, 3)), (44i16, (dirt, 5))],
+                "the changed map the trade names"
+            );
+        }
+        other => panic!("unexpected command: {other:?}"),
+    }
+
+    // THE BOTH-EMPTY PRESS (the consumed silence the packet STILL
+    // rides — the always-packet law the empty changed map names)
+    app.mouse_pos = Some((248, 108));
+    assert!(app.on_horse_swap_key(7), "the silence consumes");
+    assert!(
+        click_rx.try_recv().is_ok(),
+        "the silence the packet still rides"
+    );
+
+    // THE SAME-SEAT PRESS (the hovered slot IS the button's own row —
+    // the identical pair the silence keeps, no mutation the diff names)
+    app.mouse_pos = Some((308, 108));
+    assert!(app.on_horse_swap_key(0), "the same seat consumes");
+    assert_eq!(
+        app.inventory.items[0],
+        (dirt, 5),
+        "the pair the silence keeps"
+    );
+    match click_rx.try_recv().expect("the same-seat rode the lane") {
+        ContainerCommand::Click(c) => {
+            assert!(c.changed.is_empty(), "the no-op the empty map names");
+        }
+        other => panic!("unexpected command: {other:?}"),
+    }
+
+    // THE CHESTED BODY SEAT'S OWN REFUSAL (the CASE C the donkey's
+    // BODY seat the canUseSlot consult refuses — the armor lane never
+    // arms, the consumed silence the packet still rides)
+    app.mouse_pos = Some((128, 108));
+    assert!(app.on_horse_swap_key(0), "the refusal consumes");
+    assert_eq!(app.horse_seats[1], (0, 0), "the seat the refusal keeps");
+    match click_rx.try_recv().expect("the refusal rode the lane") {
+        ContainerCommand::Click(c) => {
+            assert!(c.changed.is_empty(), "the refusal the empty map names");
+        }
+        other => panic!("unexpected command: {other:?}"),
+    }
+
+    // THE FOREIGN SEAT'S OWN REFUSAL (the CASE B the horse_owned law
+    // the filled seat the ride refuses — the packet the echo still
+    // serves)
+    app.horse_owned = false;
+    app.horse_seats[0] = (saddle, 1);
+    app.mouse_pos = Some((108, 108));
+    assert!(app.on_horse_swap_key(2), "the foreign press consumes");
+    assert_eq!(app.horse_seats[0], (saddle, 1), "the seat the law keeps");
+    assert_eq!(app.inventory.items[2], (0, 0), "the row the refusal keeps");
+    match click_rx.try_recv().expect("the foreign rode the lane") {
+        ContainerCommand::Click(c) => {
+            assert!(c.changed.is_empty(), "the foreign the empty map names");
+        }
+        other => panic!("unexpected command: {other:?}"),
+    }
+
+    // ===== THE OFFLINE LANE (the plain window the same arms re-wears)
+    let mut app = App::new(7);
+    app.enter_world();
+    app.spawn_offline_body();
+    let mut fb = crate::raster::Framebuf::new(320, 180);
+    let assets_root = assets_root();
+    // THE RENDER'S OWN GEOMETRY (the layout the rects speak — the
+    // panel the render banks, the 38 hit boxes the plain window wears)
+    app.open_horse();
+    {
+        let mut a = GuiAssets::open(&assets_root);
+        app.mouse_pos = None;
+        app.render(&mut fb, &mut a);
+    }
+    for it in app.inventory.items.iter_mut() {
+        *it = (0, 0);
+    }
+    assert_eq!(
+        app.horse_slot_rects.len(),
+        38,
+        "the plain window the 38 rects wears"
+    );
+    // THE CASE B'S OWN OFFLINE RIDE (the saddle seat the digit row
+    // rides — NO packet the offline sim the local store alone answers)
+    app.horse_seats[0] = (saddle, 1);
+    let (x0, y0, m0) = app.horse_slot_rects[0];
+    assert_eq!(m0, 0, "the seat the numbering wears");
+    app.mouse_pos = Some((x0 + 8, y0 + 8));
+    assert!(app.on_horse_swap_key(2), "the offline ride consumes");
+    assert_eq!(app.horse_seats[0], (0, 0), "the seat drains");
+    assert_eq!(
+        app.inventory.items[2],
+        (saddle, 1),
+        "the row rides — the plain map menu 31 the -29 shift wears"
+    );
+    // THE CASE D'S OWN OFFLINE TRADE (the main/hotbar pairs exchange)
+    app.inventory.items[9] = (dirt, 5); // the menu 2 the +7 shift wears
+    app.inventory.items[0] = (bread, 3); // the menu 29 the -29 shift wears
+                                         // the rects the RENDER order keeps (the seats, the hotbar rows
+                                         // 29..37 the store walk serves, the main rows 2..28 the tail
+                                         // wears) — the menu id the lookup keys
+    let rect_of = |app: &App, menu: i16| {
+        app.horse_slot_rects
+            .iter()
+            .find(|(_, _, m)| *m == menu)
+            .copied()
+            .expect("the rect the render banks")
+    };
+    let (x2, y2, m2) = rect_of(&app, 2);
+    assert_eq!(m2, 2, "the main row the numbering wears");
+    app.mouse_pos = Some((x2 + 8, y2 + 8));
+    assert!(app.on_horse_swap_key(0), "the offline trade consumes");
+    assert_eq!(
+        app.inventory.items[9],
+        (bread, 3),
+        "the main the row's wears"
+    );
+    assert_eq!(
+        app.inventory.items[0],
+        (dirt, 5),
+        "the hotbar the seat's wears"
+    );
+    assert_eq!(
+        app.hotbar_slots[0],
+        (dirt, 5),
+        "the HUD row the offline trade syncs"
+    );
+    // THE PLAIN ARMOR SEAT'S OWN REFUSAL (the CASE C the non-armor row
+    // the place arms refuse — the consumed silence no mutation names)
+    let (x1, y1, m1) = rect_of(&app, 1);
+    assert_eq!(m1, 1, "the armor seat the numbering wears");
+    app.mouse_pos = Some((x1 + 8, y1 + 8));
+    assert!(app.on_horse_swap_key(0), "the refusal consumes");
+    assert_eq!(app.horse_seats[1], (0, 0), "the seat the refusal keeps");
+    assert_eq!(
+        app.inventory.items[0],
+        (dirt, 5),
+        "the row the refusal keeps"
+    );
+}

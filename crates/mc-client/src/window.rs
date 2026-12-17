@@ -3029,6 +3029,14 @@ pub fn run_gui_app(
                         // seat's own mayPlace verdict the place arms
                         // the digits never land)
                         && !app.on_merchant_swap_key(i)
+                        // THE MOUNT'S OWN SWAP (the same base-class
+                        // walk the AbstractHorseScreen the same
+                        // checkHotbarKeyPressed law keeps — the
+                        // seats' own mayPlace/mayPickup verdicts the
+                        // foreign horse the row never rides, the
+                        // chested donkey's BODY seat the canUseSlot
+                        // consult the armor lane never arms)
+                        && !app.on_horse_swap_key(i)
                         // THE PICKER'S OWN SWAP (the creative screen's
                         // own numeric arm — the false the profiler's
                         // own lane keeps)
