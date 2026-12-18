@@ -54238,21 +54238,39 @@ impl App {
         )>,
     ) -> bool {
         debug_assert!(
-            button < 9,
-            "the SWAP input's own gate — the digits the hotbar rows key"
+            button < 9 || button == 40,
+            "the SWAP input's own gate — the digits the hotbar rows key, \
+             the F the offhand speaks"
         );
         // THE ROW SEAT (pc 1102-1108 — `Inventory.getItem(button)` the
         // player's OWN Inventory answers: the menu id the inverse map
         // the plain 29+button / the chested 44+button the same
-        // horse_menu_to_inventory fold speaks)
+        // horse_menu_to_inventory fold speaks; button 40 the
+        // EQUIPMENT_SLOT_MAPPING's own 40 row the OFFHAND equipment
+        // answers — the outside-menu seat the mount menu never wears,
+        // the changed map the seat can't name)
         let glen = self.horse_menu_slots() - 36;
+        let f_arm = button == 40;
         let row_menu = glen + 27 + button;
         let (hover_id, hover_count) = self.horse_menu_stack(menu).0;
-        let (row_id, row_count) = self.horse_menu_stack(row_menu).0;
+        let (row_id, row_count) = if f_arm {
+            self.inventory.offhand[0]
+        } else {
+            self.horse_menu_stack(row_menu).0
+        };
         // THE KINDS' OWN READS (the id-gated normalized words — the
-        // non-potion seat the kindless answer owes)
+        // non-potion seat the kindless answer owes; the F-key the
+        // shared bank's own offhand seat re-keys)
         let hover_kind = self.horse_menu_kind(menu, hover_id);
-        let row_kind = self.horse_menu_kind(row_menu, row_id);
+        let row_kind = if f_arm {
+            if crate::world::brewing_is_potion_kind(row_id) {
+                self.items_potion_kinds[OFFHAND_KIND_SEAT]
+            } else {
+                crate::brewing_sim::POTION_KIND_NONE
+            }
+        } else {
+            self.horse_menu_kind(row_menu, row_id)
+        };
         let mut changed: Vec<(i16, (i32, i32))> = Vec::new();
         if row_count <= 0 && hover_count <= 0 {
             // pc 1130-1146: the both-empty silence — the consumed
@@ -54262,8 +54280,10 @@ impl App {
         }
         // THE SAME SEAT'S OWN SILENCE (the hovered slot IS the
         // button's own row — the vanilla walk the identical ItemStack
-        // pair sets back, no mutation the diff ever names)
-        if menu == row_menu {
+        // pair sets back, no mutation the diff ever names; the F-key
+        // the offhand row the seat's menu id never wears — no
+        // same-seat press the F arm speaks)
+        if !f_arm && menu == row_menu {
             self.horse_swap_echo(echo, menu, button, changed);
             return true;
         }
@@ -54290,9 +54310,17 @@ impl App {
             if may_pickup {
                 self.horse_menu_stack_put(menu, seat, (0, 0));
                 note_batch_change(&mut changed, menu as i16, (0, 0));
-                self.horse_menu_stack_put(row_menu, false, (hover_id, hover_count));
-                self.horse_menu_kind_bank(row_menu, hover_id, hover_kind);
-                note_batch_change(&mut changed, row_menu as i16, (hover_id, hover_count));
+                if f_arm {
+                    // the outside-menu seat the changed map can't
+                    // name (the Inventory.setItem the mount menu's
+                    // slot list never speaks — the word the shared
+                    // bank's own offhand seat re-keys)
+                    self.horse_offhand_put((hover_id, hover_count), hover_id, hover_kind);
+                } else {
+                    self.horse_menu_stack_put(row_menu, false, (hover_id, hover_count));
+                    self.horse_menu_kind_bank(row_menu, hover_id, hover_kind);
+                    note_batch_change(&mut changed, row_menu as i16, (hover_id, hover_count));
+                }
             }
             self.horse_swap_echo(echo, menu, button, changed);
             return true;
@@ -54316,13 +54344,21 @@ impl App {
                 self.horse_menu_stack_put(menu, seat, (row_id, max));
                 self.horse_menu_kind_bank(menu, row_id, row_kind);
                 note_batch_change(&mut changed, menu as i16, (row_id, max));
-                self.horse_menu_stack_put(row_menu, false, (row_id, row_count - max));
-                note_batch_change(&mut changed, row_menu as i16, (row_id, row_count - max));
+                if f_arm {
+                    self.horse_offhand_put((row_id, row_count - max), row_id, row_kind);
+                } else {
+                    self.horse_menu_stack_put(row_menu, false, (row_id, row_count - max));
+                    note_batch_change(&mut changed, row_menu as i16, (row_id, row_count - max));
+                }
             } else {
                 // the whole place — the row EMPTIES, the cell the
                 // whole stack takes
-                self.horse_menu_stack_put(row_menu, false, (0, 0));
-                note_batch_change(&mut changed, row_menu as i16, (0, 0));
+                if f_arm {
+                    self.horse_offhand_put((0, 0), 0, crate::brewing_sim::POTION_KIND_NONE);
+                } else {
+                    self.horse_menu_stack_put(row_menu, false, (0, 0));
+                    note_batch_change(&mut changed, row_menu as i16, (0, 0));
+                }
                 self.horse_menu_stack_put(menu, seat, (row_id, row_count));
                 self.horse_menu_kind_bank(menu, row_id, row_kind);
                 note_batch_change(&mut changed, menu as i16, (row_id, row_count));
@@ -54348,8 +54384,12 @@ impl App {
                 self.horse_menu_stack_put(menu, seat, (row_id, max));
                 self.horse_menu_kind_bank(menu, row_id, row_kind);
                 note_batch_change(&mut changed, menu as i16, (row_id, max));
-                self.horse_menu_stack_put(row_menu, false, (row_id, row_count - max));
-                note_batch_change(&mut changed, row_menu as i16, (row_id, row_count - max));
+                if f_arm {
+                    self.horse_offhand_put((row_id, row_count - max), row_id, row_kind);
+                } else {
+                    self.horse_menu_stack_put(row_menu, false, (row_id, row_count - max));
+                    note_batch_change(&mut changed, row_menu as i16, (row_id, row_count - max));
+                }
                 let leftover = self.horse_swap_inventory_add(hover_id, hover_count, &mut changed);
                 if leftover > 0 && echo.is_none() {
                     self.spawn_drop_at_player(hover_id, leftover);
@@ -54360,9 +54400,13 @@ impl App {
                 self.horse_menu_stack_put(menu, seat, (row_id, row_count));
                 self.horse_menu_kind_bank(menu, row_id, row_kind);
                 note_batch_change(&mut changed, menu as i16, (row_id, row_count));
-                self.horse_menu_stack_put(row_menu, false, (hover_id, hover_count));
-                self.horse_menu_kind_bank(row_menu, hover_id, hover_kind);
-                note_batch_change(&mut changed, row_menu as i16, (hover_id, hover_count));
+                if f_arm {
+                    self.horse_offhand_put((hover_id, hover_count), hover_id, hover_kind);
+                } else {
+                    self.horse_menu_stack_put(row_menu, false, (hover_id, hover_count));
+                    self.horse_menu_kind_bank(row_menu, hover_id, hover_kind);
+                    note_batch_change(&mut changed, row_menu as i16, (hover_id, hover_count));
+                }
             }
         }
         self.horse_swap_echo(echo, menu, button, changed);
@@ -54429,6 +54473,22 @@ impl App {
         } else if let Some(row) = self.horse_menu_to_inventory(menu) {
             self.items_potion_kinds[row] = word;
         }
+    }
+    /// THE MOUNT'S OWN OFFHAND ROW WRITE (the doClick SWAP table's
+    /// `Inventory.setItem(40, stack)` walk — the EQUIPMENT_SLOT_
+    /// MAPPING's own 40 row the OFFHAND equipment answers, the
+    /// outside-menu seat the changed map can't name, the word the
+    /// shared bank's own seat re-keys [the id-gated normalized word
+    /// the non-potion row the kindless answer owes, the drained row
+    /// the NONE retires — the same gate the digits' kind banks wear]).
+    fn horse_offhand_put(&mut self, pair: (i32, i32), id: i32, kind: i32) {
+        self.inventory.offhand[0] = pair;
+        let word = if pair.1 > 0 && crate::world::brewing_is_potion_kind(id) {
+            kind
+        } else {
+            crate::brewing_sim::POTION_KIND_NONE
+        };
+        self.items_potion_kinds[OFFHAND_KIND_SEAT] = word;
     }
     /// THE SWAP'S OWN ADD RIDE (CASE D's split arm pc 1336-1343 — the
     /// ORIGINAL hovered stack `Inventory.add` the real inventory

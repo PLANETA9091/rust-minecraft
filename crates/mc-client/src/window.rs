@@ -2929,6 +2929,13 @@ pub fn run_gui_app(
                 // arms the merchant screen answers, the result seat's
                 // own mayPlace verdict the place arms never land)
                 && !app.on_merchant_swap_key(40)
+                // THE MOUNT'S OWN SWAP (the same base-class walk the
+                // eleven container rounds wear — the checkHotbar-
+                // KeyPressed arms the AbstractHorseScreen answers, the
+                // offhand row the `inventory.getItem(40)` walk the
+                // EQUIPMENT_SLOT_MAPPING's own 40 row speaks, the
+                // outside-menu seat the changed map can't name)
+                && !app.on_horse_swap_key(40)
                 && !app.on_creative_swap_key(40)
             {
                 app.on_swap_offhand_key();
