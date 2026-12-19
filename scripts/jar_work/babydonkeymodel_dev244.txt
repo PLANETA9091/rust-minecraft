@@ -1,0 +1,928 @@
+Classfile jar:file:///home/z/my-project/rust-minecraft/.mc2rs/classpath/client.jar!/net/minecraft/client/model/animal/equine/BabyDonkeyModel.class
+  Last modified Feb 1, 1980; size 6033 bytes
+  SHA-256 checksum 8d877e12f6e6c93373de83e8ee06a686a92f17a8f989d35215f3794a86d0ef3f
+  Compiled from "BabyDonkeyModel.java"
+public class net.minecraft.client.model.animal.equine.BabyDonkeyModel extends net.minecraft.client.model.animal.equine.DonkeyModel
+  minor version: 0
+  major version: 69
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #177                        // net/minecraft/client/model/animal/equine/BabyDonkeyModel
+  super_class: #26                        // net/minecraft/client/model/animal/equine/DonkeyModel
+  interfaces: 0, fields: 0, methods: 12, attributes: 1
+Constant pool:
+    #1 = Class              #2            // net/minecraft/client/model/geom/PartNames
+    #2 = Utf8               net/minecraft/client/model/geom/PartNames
+    #3 = String             #4            // body
+    #4 = Utf8               body
+    #5 = Methodref          #6.#7         // net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+    #6 = Class              #8            // net/minecraft/client/model/geom/ModelPart
+    #7 = NameAndType        #9:#10        // getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+    #8 = Utf8               net/minecraft/client/model/geom/ModelPart
+    #9 = Utf8               getChild
+   #10 = Utf8               (Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+   #11 = String             #12           // right_hind_leg
+   #12 = Utf8               right_hind_leg
+   #13 = String             #14           // left_hind_leg
+   #14 = Utf8               left_hind_leg
+   #15 = String             #16           // right_front_leg
+   #16 = Utf8               right_front_leg
+   #17 = String             #18           // left_front_leg
+   #18 = Utf8               left_front_leg
+   #19 = Class              #20           // net/minecraft/client/model/animal/equine/AbstractEquineModel
+   #20 = Utf8               net/minecraft/client/model/animal/equine/AbstractEquineModel
+   #21 = String             #22           // head_parts
+   #22 = Utf8               head_parts
+   #23 = String             #24           // tail
+   #24 = Utf8               tail
+   #25 = Methodref          #26.#27       // net/minecraft/client/model/animal/equine/DonkeyModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;)V
+   #26 = Class              #28           // net/minecraft/client/model/animal/equine/DonkeyModel
+   #27 = NameAndType        #29:#30       // "<init>":(Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;)V
+   #28 = Utf8               net/minecraft/client/model/animal/equine/DonkeyModel
+   #29 = Utf8               <init>
+   #30 = Utf8               (Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;)V
+   #31 = Class              #32           // net/minecraft/client/model/geom/builders/MeshDefinition
+   #32 = Utf8               net/minecraft/client/model/geom/builders/MeshDefinition
+   #33 = Methodref          #31.#34       // net/minecraft/client/model/geom/builders/MeshDefinition."<init>":()V
+   #34 = NameAndType        #29:#35       // "<init>":()V
+   #35 = Utf8               ()V
+   #36 = Methodref          #31.#37       // net/minecraft/client/model/geom/builders/MeshDefinition.getRoot:()Lnet/minecraft/client/model/geom/builders/PartDefinition;
+   #37 = NameAndType        #38:#39       // getRoot:()Lnet/minecraft/client/model/geom/builders/PartDefinition;
+   #38 = Utf8               getRoot
+   #39 = Utf8               ()Lnet/minecraft/client/model/geom/builders/PartDefinition;
+   #40 = Methodref          #41.#42       // net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+   #41 = Class              #43           // net/minecraft/client/model/geom/builders/CubeListBuilder
+   #42 = NameAndType        #44:#45       // create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+   #43 = Utf8               net/minecraft/client/model/geom/builders/CubeListBuilder
+   #44 = Utf8               create
+   #45 = Utf8               ()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+   #46 = Methodref          #41.#47       // net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+   #47 = NameAndType        #48:#49       // texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+   #48 = Utf8               texOffs
+   #49 = Utf8               (II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+   #50 = Float              -5.0f
+   #51 = Float              -3.0f
+   #52 = Float              -7.0f
+   #53 = Float              8.0f
+   #54 = Float              6.0f
+   #55 = Float              14.0f
+   #56 = Class              #57           // net/minecraft/client/model/geom/builders/CubeDeformation
+   #57 = Utf8               net/minecraft/client/model/geom/builders/CubeDeformation
+   #58 = Methodref          #56.#59       // net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+   #59 = NameAndType        #29:#60       // "<init>":(F)V
+   #60 = Utf8               (F)V
+   #61 = Methodref          #41.#62       // net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+   #62 = NameAndType        #63:#64       // addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+   #63 = Utf8               addBox
+   #64 = Utf8               (FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+   #65 = Methodref          #66.#67       // net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+   #66 = Class              #68           // net/minecraft/client/model/geom/PartPose
+   #67 = NameAndType        #69:#70       // offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+   #68 = Utf8               net/minecraft/client/model/geom/PartPose
+   #69 = Utf8               offset
+   #70 = Utf8               (FFF)Lnet/minecraft/client/model/geom/PartPose;
+   #71 = Methodref          #72.#73       // net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+   #72 = Class              #74           // net/minecraft/client/model/geom/builders/PartDefinition
+   #73 = NameAndType        #75:#76       // addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+   #74 = Utf8               net/minecraft/client/model/geom/builders/PartDefinition
+   #75 = Utf8               addOrReplaceChild
+   #76 = Utf8               (Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+   #77 = Float              -1.5f
+   #78 = Float              6.5f
+   #79 = String             #80           // tail_r1
+   #80 = Utf8               tail_r1
+   #81 = Float              -2.5f
+   #82 = Float              -1.0f
+   #83 = Float              -0.5f
+   #84 = Float              3.0f
+   #85 = Float              -0.7418f
+   #86 = Methodref          #66.#87       // net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+   #87 = NameAndType        #88:#89       // offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+   #88 = Utf8               offsetAndRotation
+   #89 = Utf8               (FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+   #90 = Float              2.25f
+   #91 = Float              3.5f
+   #92 = Float              5.25f
+   #93 = Float              -2.4f
+   #94 = Float              5.4f
+   #95 = Float              2.4f
+   #96 = Float              -5.3f
+   #97 = Float              -5.4f
+   #98 = String             #99           // neck_r1
+   #99 = Utf8               neck_r1
+  #100 = Float              -6.0f
+  #101 = Float              4.0f
+  #102 = Float              0.3927f
+  #103 = String             #104          // head
+  #104 = Utf8               head
+  #105 = String             #106          // head_r1
+  #106 = Utf8               head_r1
+  #107 = Float              -4.0f
+  #108 = Float              -3.6f
+  #109 = Float              -8.4f
+  #110 = Float              9.0f
+  #111 = String             #112          // left_ear
+  #112 = Utf8               left_ear
+  #113 = Float              -2.0f
+  #114 = Float              -6.5f
+  #115 = Float              -0.3f
+  #116 = Float              7.0f
+  #117 = Float              -3.5f
+  #118 = Float              0.48f
+  #119 = String             #120          // right_ear
+  #120 = Utf8               right_ear
+  #121 = Methodref          #41.#122      // net/minecraft/client/model/geom/builders/CubeListBuilder.mirror:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+  #122 = NameAndType        #123:#45      // mirror:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+  #123 = Utf8               mirror
+  #124 = Methodref          #41.#125      // net/minecraft/client/model/geom/builders/CubeListBuilder.mirror:(Z)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+  #125 = NameAndType        #123:#126     // mirror:(Z)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+  #126 = Utf8               (Z)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+  #127 = Float              -0.48f
+  #128 = String             #129          // right_chest
+  #129 = Utf8               right_chest
+  #130 = Float              10.0f
+  #131 = String             #132          // left_chest
+  #132 = Utf8               left_chest
+  #133 = Methodref          #134.#135     // net/minecraft/client/model/geom/builders/LayerDefinition.create:(Lnet/minecraft/client/model/geom/builders/MeshDefinition;II)Lnet/minecraft/client/model/geom/builders/LayerDefinition;
+  #134 = Class              #136          // net/minecraft/client/model/geom/builders/LayerDefinition
+  #135 = NameAndType        #44:#137      // create:(Lnet/minecraft/client/model/geom/builders/MeshDefinition;II)Lnet/minecraft/client/model/geom/builders/LayerDefinition;
+  #136 = Utf8               net/minecraft/client/model/geom/builders/LayerDefinition
+  #137 = Utf8               (Lnet/minecraft/client/model/geom/builders/MeshDefinition;II)Lnet/minecraft/client/model/geom/builders/LayerDefinition;
+  #138 = Methodref          #26.#139      // net/minecraft/client/model/animal/equine/DonkeyModel.setupAnim:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)V
+  #139 = NameAndType        #140:#141     // setupAnim:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)V
+  #140 = Utf8               setupAnim
+  #141 = Utf8               (Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)V
+  #142 = Float              -30.0f
+  #143 = Fieldref           #144.#145     // net/minecraft/client/renderer/entity/state/DonkeyRenderState.xRot:F
+  #144 = Class              #146          // net/minecraft/client/renderer/entity/state/DonkeyRenderState
+  #145 = NameAndType        #147:#148     // xRot:F
+  #146 = Utf8               net/minecraft/client/renderer/entity/state/DonkeyRenderState
+  #147 = Utf8               xRot
+  #148 = Utf8               F
+  #149 = Class              #150          // net/minecraft/util/Mth
+  #150 = Utf8               net/minecraft/util/Mth
+  #151 = Float              0.017453292f
+  #152 = Fieldref           #144.#153     // net/minecraft/client/renderer/entity/state/DonkeyRenderState.eatAnimation:F
+  #153 = NameAndType        #154:#148     // eatAnimation:F
+  #154 = Utf8               eatAnimation
+  #155 = Fieldref           #144.#156     // net/minecraft/client/renderer/entity/state/DonkeyRenderState.standAnimation:F
+  #156 = NameAndType        #157:#148     // standAnimation:F
+  #157 = Utf8               standAnimation
+  #158 = Fieldref           #144.#159     // net/minecraft/client/renderer/entity/state/DonkeyRenderState.feedingAnimation:F
+  #159 = NameAndType        #160:#148     // feedingAnimation:F
+  #160 = Utf8               feedingAnimation
+  #161 = Methodref          #162.#163     // java/lang/Math.max:(FF)F
+  #162 = Class              #164          // java/lang/Math
+  #163 = NameAndType        #165:#166     // max:(FF)F
+  #164 = Utf8               java/lang/Math
+  #165 = Utf8               max
+  #166 = Utf8               (FF)F
+  #167 = Float              0.5235988f
+  #168 = Fieldref           #144.#169     // net/minecraft/client/renderer/entity/state/DonkeyRenderState.ageInTicks:F
+  #169 = NameAndType        #170:#148     // ageInTicks:F
+  #170 = Utf8               ageInTicks
+  #171 = Methodref          #149.#172     // net/minecraft/util/Mth.sin:(D)F
+  #172 = NameAndType        #173:#174     // sin:(D)F
+  #173 = Utf8               sin
+  #174 = Utf8               (D)F
+  #175 = Float              0.05f
+  #176 = Fieldref           #177.#178     // net/minecraft/client/model/animal/equine/BabyDonkeyModel.headParts:Lnet/minecraft/client/model/geom/ModelPart;
+  #177 = Class              #179          // net/minecraft/client/model/animal/equine/BabyDonkeyModel
+  #178 = NameAndType        #180:#181     // headParts:Lnet/minecraft/client/model/geom/ModelPart;
+  #179 = Utf8               net/minecraft/client/model/animal/equine/BabyDonkeyModel
+  #180 = Utf8               headParts
+  #181 = Utf8               Lnet/minecraft/client/model/geom/ModelPart;
+  #182 = Float              0.2617994f
+  #183 = Float              1.5707964f
+  #184 = Fieldref           #6.#145       // net/minecraft/client/model/geom/ModelPart.xRot:F
+  #185 = Fieldref           #177.#186     // net/minecraft/client/model/animal/equine/BabyDonkeyModel.leftHindLeg:Lnet/minecraft/client/model/geom/ModelPart;
+  #186 = NameAndType        #187:#181     // leftHindLeg:Lnet/minecraft/client/model/geom/ModelPart;
+  #187 = Utf8               leftHindLeg
+  #188 = Fieldref           #6.#189       // net/minecraft/client/model/geom/ModelPart.y:F
+  #189 = NameAndType        #190:#148     // y:F
+  #190 = Utf8               y
+  #191 = Methodref          #149.#192     // net/minecraft/util/Mth.lerp:(FFF)F
+  #192 = NameAndType        #193:#194     // lerp:(FFF)F
+  #193 = Utf8               lerp
+  #194 = Utf8               (FFF)F
+  #195 = Fieldref           #177.#196     // net/minecraft/client/model/animal/equine/BabyDonkeyModel.rightHindLeg:Lnet/minecraft/client/model/geom/ModelPart;
+  #196 = NameAndType        #197:#181     // rightHindLeg:Lnet/minecraft/client/model/geom/ModelPart;
+  #197 = Utf8               rightHindLeg
+  #198 = Float              1.0471976f
+  #199 = Float              0.5f
+  #200 = Float              -0.7853982f
+  #201 = Float              -1.2f
+  #202 = Fieldref           #6.#203       // net/minecraft/client/model/geom/ModelPart.z:F
+  #203 = NameAndType        #204:#148     // z:F
+  #204 = Utf8               z
+  #205 = Methodref          #177.#139     // net/minecraft/client/model/animal/equine/BabyDonkeyModel.setupAnim:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)V
+  #206 = Utf8               (Lnet/minecraft/client/model/geom/ModelPart;)V
+  #207 = Utf8               Code
+  #208 = Utf8               LineNumberTable
+  #209 = Utf8               LocalVariableTable
+  #210 = Utf8               this
+  #211 = Utf8               Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+  #212 = Utf8               root
+  #213 = Utf8               rightFrontLeg
+  #214 = Utf8               leftFrontLeg
+  #215 = Utf8               MethodParameters
+  #216 = Utf8               createBabyLayer
+  #217 = Utf8               ()Lnet/minecraft/client/model/geom/builders/LayerDefinition;
+  #218 = Utf8               meshdefinition
+  #219 = Utf8               Lnet/minecraft/client/model/geom/builders/MeshDefinition;
+  #220 = Utf8               partdefinition
+  #221 = Utf8               Lnet/minecraft/client/model/geom/builders/PartDefinition;
+  #222 = Utf8               neck
+  #223 = Utf8               state
+  #224 = Utf8               Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+  #225 = Utf8               headRotXRad
+  #226 = Utf8               eating
+  #227 = Utf8               standing
+  #228 = Utf8               feedingAnim
+  #229 = Utf8               baseHeadAngle
+  #230 = Utf8               offsetLegPositionWhenStanding
+  #231 = Utf8               getLegStandAngle
+  #232 = Utf8               ()F
+  #233 = Utf8               getLegStandingYOffset
+  #234 = Utf8               getLegStandingZOffset
+  #235 = Utf8               getLegStandingXRotOffset
+  #236 = Utf8               getTailXRotOffset
+  #237 = Utf8               animateHeadPartsPlacement
+  #238 = Utf8               (FF)V
+  #239 = Utf8               (Lnet/minecraft/client/renderer/entity/state/EquineRenderState;)V
+  #240 = Utf8               (Ljava/lang/Object;)V
+  #241 = Utf8               SourceFile
+  #242 = Utf8               BabyDonkeyModel.java
+{
+  public net.minecraft.client.model.animal.equine.BabyDonkeyModel(net.minecraft.client.model.geom.ModelPart);
+    descriptor: (Lnet/minecraft/client/model/geom/ModelPart;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=8, locals=9, args_size=2
+         0: aload_1
+         1: ldc           #3                  // String body
+         3: invokevirtual #5                  // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+         6: astore_2
+         7: aload_2
+         8: ldc           #11                 // String right_hind_leg
+        10: invokevirtual #5                  // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        13: astore_3
+        14: aload_2
+        15: ldc           #13                 // String left_hind_leg
+        17: invokevirtual #5                  // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        20: astore        4
+        22: aload_2
+        23: ldc           #15                 // String right_front_leg
+        25: invokevirtual #5                  // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        28: astore        5
+        30: aload_2
+        31: ldc           #17                 // String left_front_leg
+        33: invokevirtual #5                  // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        36: astore        6
+        38: aload_2
+        39: ldc           #21                 // String head_parts
+        41: invokevirtual #5                  // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        44: astore        7
+        46: aload_2
+        47: ldc           #23                 // String tail
+        49: invokevirtual #5                  // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        52: astore        8
+        54: aload_0
+        55: aload_1
+        56: aload         7
+        58: aload_3
+        59: aload         5
+        61: aload         4
+        63: aload         6
+        65: aload         8
+        67: invokespecial #25                 // Method net/minecraft/client/model/animal/equine/DonkeyModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;)V
+        70: return
+      LineNumberTable:
+        line 17: 0
+        line 18: 7
+        line 19: 14
+        line 20: 22
+        line 21: 30
+        line 22: 38
+        line 23: 46
+        line 24: 54
+        line 25: 70
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      71     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+            0      71     1  root   Lnet/minecraft/client/model/geom/ModelPart;
+            7      64     2  body   Lnet/minecraft/client/model/geom/ModelPart;
+           14      57     3 rightHindLeg   Lnet/minecraft/client/model/geom/ModelPart;
+           22      49     4 leftHindLeg   Lnet/minecraft/client/model/geom/ModelPart;
+           30      41     5 rightFrontLeg   Lnet/minecraft/client/model/geom/ModelPart;
+           38      33     6 leftFrontLeg   Lnet/minecraft/client/model/geom/ModelPart;
+           46      25     7 headParts   Lnet/minecraft/client/model/geom/ModelPart;
+           54      17     8  tail   Lnet/minecraft/client/model/geom/ModelPart;
+    MethodParameters:
+      Name                           Flags
+      root                           final
+
+  public static net.minecraft.client.model.geom.builders.LayerDefinition createBabyLayer();
+    descriptor: ()Lnet/minecraft/client/model/geom/builders/LayerDefinition;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=12, locals=6, args_size=0
+         0: new           #31                 // class net/minecraft/client/model/geom/builders/MeshDefinition
+         3: dup
+         4: invokespecial #33                 // Method net/minecraft/client/model/geom/builders/MeshDefinition."<init>":()V
+         7: astore_0
+         8: aload_0
+         9: invokevirtual #36                 // Method net/minecraft/client/model/geom/builders/MeshDefinition.getRoot:()Lnet/minecraft/client/model/geom/builders/PartDefinition;
+        12: astore_1
+        13: aload_1
+        14: ldc           #3                  // String body
+        16: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        19: iconst_0
+        20: bipush        13
+        22: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        25: ldc           #50                 // float -5.0f
+        27: ldc           #51                 // float -3.0f
+        29: ldc           #52                 // float -7.0f
+        31: ldc           #53                 // float 8.0f
+        33: ldc           #54                 // float 6.0f
+        35: ldc           #55                 // float 14.0f
+        37: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+        40: dup
+        41: fconst_0
+        42: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+        45: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        48: fconst_1
+        49: ldc           #55                 // float 14.0f
+        51: fconst_0
+        52: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+        55: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+        58: astore_2
+        59: aload_2
+        60: ldc           #23                 // String tail
+        62: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        65: fconst_0
+        66: ldc           #77                 // float -1.5f
+        68: ldc           #78                 // float 6.5f
+        70: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+        73: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+        76: astore_3
+        77: aload_3
+        78: ldc           #79                 // String tail_r1
+        80: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        83: bipush        24
+        85: bipush        33
+        87: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        90: ldc           #81                 // float -2.5f
+        92: ldc           #82                 // float -1.0f
+        94: ldc           #83                 // float -0.5f
+        96: ldc           #84                 // float 3.0f
+        98: ldc           #84                 // float 3.0f
+       100: ldc           #53                 // float 8.0f
+       102: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+       105: dup
+       106: fconst_0
+       107: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+       110: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       113: fconst_0
+       114: fconst_0
+       115: fconst_0
+       116: ldc           #85                 // float -0.7418f
+       118: fconst_0
+       119: fconst_0
+       120: invokestatic  #86                 // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+       123: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       126: pop
+       127: aload_2
+       128: ldc           #13                 // String left_hind_leg
+       130: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       133: bipush        12
+       135: bipush        44
+       137: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       140: ldc           #81                 // float -2.5f
+       142: ldc           #77                 // float -1.5f
+       144: ldc           #77                 // float -1.5f
+       146: ldc           #84                 // float 3.0f
+       148: ldc           #53                 // float 8.0f
+       150: ldc           #84                 // float 3.0f
+       152: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+       155: dup
+       156: fconst_0
+       157: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+       160: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       163: ldc           #90                 // float 2.25f
+       165: ldc           #91                 // float 3.5f
+       167: ldc           #92                 // float 5.25f
+       169: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+       172: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       175: pop
+       176: aload_2
+       177: ldc           #11                 // String right_hind_leg
+       179: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       182: iconst_0
+       183: bipush        44
+       185: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       188: ldc           #81                 // float -2.5f
+       190: ldc           #77                 // float -1.5f
+       192: ldc           #77                 // float -1.5f
+       194: ldc           #84                 // float 3.0f
+       196: ldc           #53                 // float 8.0f
+       198: ldc           #84                 // float 3.0f
+       200: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+       203: dup
+       204: fconst_0
+       205: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+       208: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       211: ldc           #93                 // float -2.4f
+       213: ldc           #91                 // float 3.5f
+       215: ldc           #94                 // float 5.4f
+       217: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+       220: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       223: pop
+       224: aload_2
+       225: ldc           #17                 // String left_front_leg
+       227: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       230: bipush        12
+       232: bipush        33
+       234: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       237: ldc           #81                 // float -2.5f
+       239: ldc           #77                 // float -1.5f
+       241: ldc           #77                 // float -1.5f
+       243: ldc           #84                 // float 3.0f
+       245: ldc           #53                 // float 8.0f
+       247: ldc           #84                 // float 3.0f
+       249: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+       252: dup
+       253: fconst_0
+       254: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+       257: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       260: ldc           #95                 // float 2.4f
+       262: ldc           #91                 // float 3.5f
+       264: ldc           #96                 // float -5.3f
+       266: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+       269: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       272: pop
+       273: aload_2
+       274: ldc           #15                 // String right_front_leg
+       276: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       279: iconst_0
+       280: bipush        33
+       282: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       285: ldc           #81                 // float -2.5f
+       287: ldc           #77                 // float -1.5f
+       289: ldc           #77                 // float -1.5f
+       291: ldc           #84                 // float 3.0f
+       293: ldc           #53                 // float 8.0f
+       295: ldc           #84                 // float 3.0f
+       297: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+       300: dup
+       301: fconst_0
+       302: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+       305: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       308: ldc           #93                 // float -2.4f
+       310: ldc           #91                 // float 3.5f
+       312: ldc           #97                 // float -5.4f
+       314: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+       317: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       320: pop
+       321: aload_2
+       322: ldc           #21                 // String head_parts
+       324: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       327: fconst_0
+       328: ldc           #51                 // float -3.0f
+       330: ldc           #50                 // float -5.0f
+       332: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+       335: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       338: astore        4
+       340: aload         4
+       342: ldc           #98                 // String neck_r1
+       344: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       347: bipush        30
+       349: bipush        9
+       351: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       354: ldc           #51                 // float -3.0f
+       356: ldc           #100                // float -6.0f
+       358: ldc           #51                 // float -3.0f
+       360: ldc           #101                // float 4.0f
+       362: ldc           #53                 // float 8.0f
+       364: ldc           #101                // float 4.0f
+       366: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+       369: dup
+       370: fconst_0
+       371: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+       374: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       377: fconst_0
+       378: fconst_0
+       379: fconst_0
+       380: ldc           #102                // float 0.3927f
+       382: fconst_0
+       383: fconst_0
+       384: invokestatic  #86                 // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+       387: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       390: pop
+       391: aload         4
+       393: ldc           #103                // String head
+       395: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       398: fconst_0
+       399: ldc           #50                 // float -5.0f
+       401: ldc           #51                 // float -3.0f
+       403: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+       406: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       409: astore        5
+       411: aload         5
+       413: ldc           #105                // String head_r1
+       415: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       418: iconst_0
+       419: iconst_0
+       420: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       423: ldc           #107                // float -4.0f
+       425: ldc           #108                // float -3.6f
+       427: ldc           #109                // float -8.4f
+       429: ldc           #54                 // float 6.0f
+       431: ldc           #101                // float 4.0f
+       433: ldc           #110                // float 9.0f
+       435: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+       438: dup
+       439: fconst_0
+       440: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+       443: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       446: fconst_0
+       447: ldc           #82                 // float -1.0f
+       449: fconst_1
+       450: ldc           #102                // float 0.3927f
+       452: fconst_0
+       453: fconst_0
+       454: invokestatic  #86                 // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+       457: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       460: pop
+       461: aload         5
+       463: ldc           #111                // String left_ear
+       465: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       468: iconst_0
+       469: iconst_0
+       470: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       473: ldc           #113                // float -2.0f
+       475: ldc           #114                // float -6.5f
+       477: ldc           #115                // float -0.3f
+       479: fconst_2
+       480: ldc           #116                // float 7.0f
+       482: fconst_1
+       483: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+       486: dup
+       487: fconst_0
+       488: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+       491: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       494: fconst_2
+       495: ldc           #117                // float -3.5f
+       497: ldc           #82                 // float -1.0f
+       499: ldc           #118                // float 0.48f
+       501: fconst_0
+       502: ldc           #118                // float 0.48f
+       504: invokestatic  #86                 // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+       507: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       510: pop
+       511: aload         5
+       513: ldc           #119                // String right_ear
+       515: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       518: bipush        22
+       520: iconst_0
+       521: invokevirtual #46                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       524: invokevirtual #121                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.mirror:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       527: ldc           #113                // float -2.0f
+       529: ldc           #114                // float -6.5f
+       531: ldc           #115                // float -0.3f
+       533: fconst_2
+       534: ldc           #116                // float 7.0f
+       536: fconst_1
+       537: new           #56                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+       540: dup
+       541: fconst_0
+       542: invokespecial #58                 // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+       545: invokevirtual #61                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       548: iconst_0
+       549: invokevirtual #124                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.mirror:(Z)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       552: ldc           #113                // float -2.0f
+       554: ldc           #117                // float -3.5f
+       556: ldc           #82                 // float -1.0f
+       558: ldc           #118                // float 0.48f
+       560: fconst_0
+       561: ldc           #127                // float -0.48f
+       563: invokestatic  #86                 // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+       566: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       569: pop
+       570: aload_2
+       571: ldc           #128                // String right_chest
+       573: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       576: ldc           #82                 // float -1.0f
+       578: ldc           #130                // float 10.0f
+       580: fconst_0
+       581: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+       584: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       587: pop
+       588: aload_2
+       589: ldc           #131                // String left_chest
+       591: invokestatic  #40                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       594: ldc           #82                 // float -1.0f
+       596: ldc           #130                // float 10.0f
+       598: fconst_0
+       599: invokestatic  #65                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+       602: invokevirtual #71                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       605: pop
+       606: aload_0
+       607: bipush        64
+       609: bipush        64
+       611: invokestatic  #133                // Method net/minecraft/client/model/geom/builders/LayerDefinition.create:(Lnet/minecraft/client/model/geom/builders/MeshDefinition;II)Lnet/minecraft/client/model/geom/builders/LayerDefinition;
+       614: areturn
+      LineNumberTable:
+        line 28: 0
+        line 29: 8
+        line 31: 13
+        line 32: 59
+        line 33: 77
+        line 34: 127
+        line 35: 176
+        line 36: 224
+        line 37: 273
+        line 39: 321
+        line 40: 340
+        line 41: 391
+        line 42: 411
+        line 43: 461
+        line 44: 511
+        line 45: 570
+        line 46: 588
+        line 47: 606
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            8     607     0 meshdefinition   Lnet/minecraft/client/model/geom/builders/MeshDefinition;
+           13     602     1 partdefinition   Lnet/minecraft/client/model/geom/builders/PartDefinition;
+           59     556     2  body   Lnet/minecraft/client/model/geom/builders/PartDefinition;
+           77     538     3  tail   Lnet/minecraft/client/model/geom/builders/PartDefinition;
+          340     275     4  neck   Lnet/minecraft/client/model/geom/builders/PartDefinition;
+          411     204     5  head   Lnet/minecraft/client/model/geom/builders/PartDefinition;
+
+  public void setupAnim(net.minecraft.client.renderer.entity.state.DonkeyRenderState);
+    descriptor: (Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=6, locals=7, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokespecial #138                // Method net/minecraft/client/model/animal/equine/DonkeyModel.setupAnim:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)V
+         5: aload_1
+         6: ldc           #142                // float -30.0f
+         8: putfield      #143                // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.xRot:F
+        11: aload_1
+        12: getfield      #143                // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.xRot:F
+        15: ldc           #151                // float 0.017453292f
+        17: fmul
+        18: fstore_2
+        19: aload_1
+        20: getfield      #152                // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.eatAnimation:F
+        23: fstore_3
+        24: aload_1
+        25: getfield      #155                // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.standAnimation:F
+        28: fstore        4
+        30: aload_1
+        31: getfield      #158                // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.feedingAnimation:F
+        34: fstore        5
+        36: fconst_1
+        37: fload         4
+        39: fload_3
+        40: invokestatic  #161                // Method java/lang/Math.max:(FF)F
+        43: fsub
+        44: ldc           #167                // float 0.5235988f
+        46: fload_2
+        47: fadd
+        48: fload         5
+        50: aload_1
+        51: getfield      #168                // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.ageInTicks:F
+        54: f2d
+        55: invokestatic  #171                // Method net/minecraft/util/Mth.sin:(D)F
+        58: fmul
+        59: ldc           #175                // float 0.05f
+        61: fmul
+        62: fadd
+        63: fmul
+        64: fstore        6
+        66: aload_0
+        67: getfield      #176                // Field headParts:Lnet/minecraft/client/model/geom/ModelPart;
+        70: fload         4
+        72: ldc           #182                // float 0.2617994f
+        74: fload_2
+        75: fadd
+        76: fmul
+        77: fload_3
+        78: ldc           #183                // float 1.5707964f
+        80: aload_1
+        81: getfield      #168                // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.ageInTicks:F
+        84: f2d
+        85: invokestatic  #171                // Method net/minecraft/util/Mth.sin:(D)F
+        88: ldc           #175                // float 0.05f
+        90: fmul
+        91: fadd
+        92: fmul
+        93: fadd
+        94: fload         6
+        96: fadd
+        97: putfield      #184                // Field net/minecraft/client/model/geom/ModelPart.xRot:F
+       100: return
+      LineNumberTable:
+        line 52: 0
+        line 54: 5
+        line 57: 11
+        line 58: 19
+        line 59: 24
+        line 60: 30
+        line 61: 36
+        line 62: 66
+        line 63: 100
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     101     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+            0     101     1 state   Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+           19      82     2 headRotXRad   F
+           24      77     3 eating   F
+           30      71     4 standing   F
+           36      65     5 feedingAnim   F
+           66      35     6 baseHeadAngle   F
+    MethodParameters:
+      Name                           Flags
+      state                          final
+
+  protected void offsetLegPositionWhenStanding(float);
+    descriptor: (F)V
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=4, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #185                // Field leftHindLeg:Lnet/minecraft/client/model/geom/ModelPart;
+         4: fload_1
+         5: aload_0
+         6: getfield      #185                // Field leftHindLeg:Lnet/minecraft/client/model/geom/ModelPart;
+         9: getfield      #188                // Field net/minecraft/client/model/geom/ModelPart.y:F
+        12: ldc           #115                // float -0.3f
+        14: invokestatic  #191                // Method net/minecraft/util/Mth.lerp:(FFF)F
+        17: putfield      #188                // Field net/minecraft/client/model/geom/ModelPart.y:F
+        20: aload_0
+        21: getfield      #195                // Field rightHindLeg:Lnet/minecraft/client/model/geom/ModelPart;
+        24: fload_1
+        25: aload_0
+        26: getfield      #185                // Field leftHindLeg:Lnet/minecraft/client/model/geom/ModelPart;
+        29: getfield      #188                // Field net/minecraft/client/model/geom/ModelPart.y:F
+        32: ldc           #115                // float -0.3f
+        34: invokestatic  #191                // Method net/minecraft/util/Mth.lerp:(FFF)F
+        37: putfield      #188                // Field net/minecraft/client/model/geom/ModelPart.y:F
+        40: return
+      LineNumberTable:
+        line 67: 0
+        line 68: 20
+        line 69: 40
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      41     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+            0      41     1 standing   F
+    MethodParameters:
+      Name                           Flags
+      standing                       final
+
+  protected float getLegStandAngle();
+    descriptor: ()F
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=1, locals=1, args_size=1
+         0: ldc           #198                // float 1.0471976f
+         2: freturn
+      LineNumberTable:
+        line 73: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       3     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+
+  protected float getLegStandingYOffset();
+    descriptor: ()F
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=1, locals=1, args_size=1
+         0: fconst_1
+         1: freturn
+      LineNumberTable:
+        line 78: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       2     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+
+  protected float getLegStandingZOffset();
+    descriptor: ()F
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=1, locals=1, args_size=1
+         0: ldc           #199                // float 0.5f
+         2: freturn
+      LineNumberTable:
+        line 83: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       3     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+
+  protected float getLegStandingXRotOffset();
+    descriptor: ()F
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=1, locals=1, args_size=1
+         0: fconst_0
+         1: freturn
+      LineNumberTable:
+        line 88: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       2     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+
+  protected float getTailXRotOffset();
+    descriptor: ()F
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=1, locals=1, args_size=1
+         0: ldc           #200                // float -0.7853982f
+         2: freturn
+      LineNumberTable:
+        line 93: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       3     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+
+  protected void animateHeadPartsPlacement(float, float);
+    descriptor: (FF)V
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: getfield      #176                // Field headParts:Lnet/minecraft/client/model/geom/ModelPart;
+         4: fload_1
+         5: aload_0
+         6: getfield      #176                // Field headParts:Lnet/minecraft/client/model/geom/ModelPart;
+         9: getfield      #188                // Field net/minecraft/client/model/geom/ModelPart.y:F
+        12: ldc           #201                // float -1.2f
+        14: invokestatic  #191                // Method net/minecraft/util/Mth.lerp:(FFF)F
+        17: putfield      #188                // Field net/minecraft/client/model/geom/ModelPart.y:F
+        20: aload_0
+        21: getfield      #176                // Field headParts:Lnet/minecraft/client/model/geom/ModelPart;
+        24: fload_2
+        25: aload_0
+        26: getfield      #176                // Field headParts:Lnet/minecraft/client/model/geom/ModelPart;
+        29: getfield      #202                // Field net/minecraft/client/model/geom/ModelPart.z:F
+        32: ldc           #108                // float -3.6f
+        34: invokestatic  #191                // Method net/minecraft/util/Mth.lerp:(FFF)F
+        37: putfield      #202                // Field net/minecraft/client/model/geom/ModelPart.z:F
+        40: return
+      LineNumberTable:
+        line 98: 0
+        line 99: 20
+        line 100: 40
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      41     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+            0      41     1 eating   F
+            0      41     2 standing   F
+    MethodParameters:
+      Name                           Flags
+      eating                         final
+      standing                       final
+
+  public void setupAnim(net.minecraft.client.renderer.entity.state.EquineRenderState);
+    descriptor: (Lnet/minecraft/client/renderer/entity/state/EquineRenderState;)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: checkcast     #144                // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         5: invokevirtual #205                // Method setupAnim:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)V
+         8: return
+      LineNumberTable:
+        line 14: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+    MethodParameters:
+      Name                           Flags
+      state                          final synthetic
+
+  public void setupAnim(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: checkcast     #144                // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         5: invokevirtual #205                // Method setupAnim:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)V
+         8: return
+      LineNumberTable:
+        line 14: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lnet/minecraft/client/model/animal/equine/BabyDonkeyModel;
+    MethodParameters:
+      Name                           Flags
+      state                          final synthetic
+}
+SourceFile: "BabyDonkeyModel.java"

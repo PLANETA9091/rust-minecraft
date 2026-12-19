@@ -3372,7 +3372,22 @@ impl DonkeyModel {
         cam_yaw: f32,
         cam_pitch: f32,
     ) -> Vec<AvatarQuad> {
-        let parts = build_donkey_parts(state, has_chest);
+        // THE AGE'S OWN MODEL SPLIT (javap `DonkeyRenderer` ctor the
+        // donkeyrenderer_dev244.txt banks — the (model, babyModel) pair
+        // the AbstractHorseRenderer super serves: `new DonkeyModel(ctx
+        // .bakeLayer(adultType.model))` + `new BabyDonkeyModel(ctx
+        // .bakeLayer(babyType.model))` — the isBaby word the baby pick
+        // arms, the pose-scale fold the model swap REPLACES). The
+        // port's own baby law the age word answers (AgeableMob.isBaby:
+        // the age the negative the baby speaks — the render state's
+        // +0.5 the sign keeps); the has_chest word the baby lane never
+        // reads (the baby mesh's own chest holders the empty cube
+        // lists the foal's law keeps)
+        let parts = if state.age_ticks < 0.0 {
+            build_baby_donkey_parts(state)
+        } else {
+            build_donkey_parts(state, has_chest)
+        };
         let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
         let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 10);
         let ident = Mat4::IDENT;
@@ -3500,7 +3515,21 @@ impl MuleModel {
         cam_yaw: f32,
         cam_pitch: f32,
     ) -> Vec<AvatarQuad> {
-        let parts = build_donkey_parts_scaled(state, has_chest, MULE_SCALE);
+        // THE AGE'S OWN MODEL SPLIT (javap the LayerDefinitions clinit
+        // layerdefinitions_dev244.txt banks — pc 2232-2238 the
+        // MULE_BABY row the SAME `BabyDonkeyModel.createBabyLayer()`
+        // no-args call the DONKEY_BABY row serves: the baby mule the
+        // baby donkey's own geometry the shared bake answers, the
+        // MULE_SCALE the baby bake never wears — the DonkeyRenderer
+        // ctor's (model, babyModel) pair the super serves, the isBaby
+        // word the baby pick arms); the has_chest word the baby lane
+        // never reads (the baby mesh's own chest holders the empty
+        // cube lists the foal's law keeps)
+        let parts = if state.age_ticks < 0.0 {
+            build_baby_donkey_parts(state)
+        } else {
+            build_donkey_parts_scaled(state, has_chest, MULE_SCALE)
+        };
         let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
         let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 10);
         let ident = Mat4::IDENT;
@@ -3755,6 +3784,305 @@ pub(crate) fn build_donkey_parts_scaled(
                 ..leg_cube_front
             }],
             children: vec![],
+        },
+    ]
+}
+
+// ===========================================================================
+// THE CHESTED BABY'S OWN BAKE (javap 26.2 `BabyDonkeyModel` the
+// babydonkeymodel_dev244.txt census banks verbatim off the official jar
+// — the DONKEY_BABY AND the MULE_BABY ModelLayers the dedicated baby
+// geometry the ONE createBabyLayer walk lays)
+// ===========================================================================
+
+/// THE BABY DONKEY'S OWN DEDICATED BAKE (javap 26.2
+/// `BabyDonkeyModel.createBabyLayer` the babydonkeymodel_dev244.txt
+/// census banks verbatim off the official jar): the baby the adult's
+/// mesh NEVER scales — its OWN mesh the `LayerDefinition.create(mesh,
+/// 64, 64)` bake serves, the pivots AND the origins AND the sizes the
+/// bytecode's own floats speak. THE LAYERS the LayerDefinitions clinit
+/// BOTH register from this ONE method (layerdefinitions_dev244.txt):
+/// pc 1447-1453 the DONKEY_BABY row the `BabyDonkeyModel
+/// .createBabyLayer()` no-args call serves, pc 2232-2238 the MULE_BABY
+/// row the SAME call answers — NO MeshTransformer tail the adult's
+/// scaling factor the baby bake never wears, the baby mule the baby
+/// donkey's own geometry the shared bake speaks. THE RENDERER the
+/// DonkeyRenderer ctor pairs (donkeyrenderer_dev244.txt pc 2-31):
+/// `new DonkeyModel(ctx.bakeLayer(adultType.model))` + `new
+/// BabyDonkeyModel(ctx.bakeLayer(babyType.model))` the
+/// AbstractHorseRenderer's (model, babyModel) pair — the isBaby word
+/// the baby pick arms, the pose-scale fold the model swap replaces
+/// (the sheep's own precedent the port's baby lanes wear). THE MESH
+/// (the createBabyLayer pc walk): the body 8x6x14 (uv 0,13) at
+/// offset(1, 14, 0) — NO rotX the horizontal barrel the 14-long Z span
+/// lays; the TAIL the body's own child at offset(0, -1.5, 6.5) — a
+/// HOLDER, no cube of its own, the tail_r1 the child at
+/// offsetAndRotation(0, 0, 0, 0, 0, -0.7418) the 3x3x8 box (uv 24,33)
+/// the zRot fold wears; the LEG PAIRS the body's own children the
+/// 3x8x3 builder speaks — the left_hind (uv 12,44) at (2.25, 3.5,
+/// 5.25), the right_hind (uv 0,44) at (-2.4, 3.5, 5.4), the
+/// left_front (uv 12,33) at (2.4, 3.5, -5.3), the right_front (uv
+/// 0,33) at (-2.4, 3.5, -5.4) — the jittered pair the vanilla's own
+/// asymmetry keeps, NO mirror bit any leg wears (each the OWN texOffs
+/// row the shared builder law retires); the HEAD_PARTS the body's own
+/// child at offset(0, -3, -5) — a HOLDER, the neck_r1 child (uv 30,9)
+/// 4x8x4 at offsetAndRotation(0, 0, 0, 0.3927, 0, 0) + the head child
+/// at offset(0, -5, -3) — a HOLDER, the head_r1 (uv 0,0) 6x4x9 at
+/// offsetAndRotation(0, -1, 1, 0.3927, 0, 0) + the EAR PAIR the head's
+/// own children the left (uv 0,0) 2x7x1 at offsetAndRotation(2, -3.5,
+/// -1, 0.48, 0, 0.48) and the right (uv 22,0 — the MIRROR bit the
+/// builder's own `.mirror()` call banks) 2x7x1 at offsetAndRotation
+/// (-2, -3.5, -1, 0.48, 0, -0.48) speak; the CHEST PAIR the body's own
+/// children at offset(-1, 10, 0) BOTH — the EMPTY holders the
+/// setupAnim's hasChest bits address, no cube either wears (the foal
+/// the chest boxes the mesh never lays — the baby lane the has_chest
+/// word never reads). THE ANIM (the shared walk the baby's classfile
+/// the override never carries + the knobs the BabyDonkeyModel
+/// overrides serve): the head xRot the SET law speaks
+/// (abstract_equine_557.txt pc 188-220 — putfield without
+/// getfield-add, the baked pose rot the walk overwrites, the baby's
+/// rotless holder the SAME 0.5235988 + pitch base the adult's own
+/// terms wear), the legs' diagonal the shared walk keeps; the KNOB
+/// OVERRIDES the baby's own constants bank (babydonkeymodel_dev244.txt)
+/// — getLegStandAngle 1.0471976, getLegStandingYOffset 1.0,
+/// getLegStandingZOffset 0.5, getLegStandingXRotOffset 0.0, the
+/// offsetLegPositionWhenStanding's hind lerp -0.3 pair AND the
+/// animateHeadPartsPlacement's -1.2/-3.6 lerps — EVERY arm the f7
+/// standing blend multiplies, the offline zero blend the fold
+/// collapses (the Mth.lerp(0, ...) the current value keeps); the TAIL
+/// KNOB the -0.7853982 the walk xRot the standing factor NEVER
+/// multiplies (abstract_equine_557.txt pc 487-504 the getTailXRotOffset
+/// call the SET chain serves) — the baby's own tail law -0.7853982 +
+/// 0.5235988 + speed*0.75 the adult's 0.5235988 + speed*0.75 the
+/// contrast keeps. THE DRIFT the pivot pair rides (modelpart_dev244.txt
+/// translateAndRotate pc 0-22: the translate(x, y, z) FIRST the
+/// rotation follows — the setupAnim's `tail.y += ...`/`tail.z += ...`
+/// mutations the ModelPart pivot fields the walk serves, the holder's
+/// own pivot the drift pair carries, the tail_r1 child the transform
+/// chain rides).
+pub(crate) fn build_baby_donkey_parts(state: &QuadrupedState) -> Vec<Part> {
+    let pos = state.walk_pos;
+    let speed = state.walk_speed;
+    // THE HEAD'S OWN WALK (the shared fold the ±20° clamp + the pitch
+    // rad + the bob keeps — the SET law the base the same terms wear)
+    let head_yaw_deg = state.head_yaw_off_deg.clamp(-20.0, 20.0);
+    let mut pitch_rad = state.pitch_deg * 0.017_453_292;
+    if speed > 0.2 {
+        pitch_rad += mth_cos(pos * 0.8) * 0.15 * speed;
+    }
+    let head_x = 0.523_598_8 + pitch_rad;
+    let head_y = head_yaw_deg * 0.017_453_292;
+    // THE LEGS' OWN WALK (the diagonal phase the shared walk keeps —
+    // the standing knob terms the zero blend collapses)
+    let phase = mth_cos(1.0 * pos * 0.666_199_98 + std::f32::consts::PI);
+    let amp = phase * 0.8 * speed;
+    let hind_l = -phase * 0.5 * speed;
+    let hind_r = phase * 0.5 * speed;
+    // THE TAIL'S OWN WALK (the baby's OWN knob the -0.7853982 the ldc
+    // banks + the 0.5235988 base + the speed*0.75 drift — the SET chain
+    // the standing factor never multiplies)
+    let tail_x = -0.785_398_2 + 0.523_598_8 + speed * 0.75;
+    // THE AGE'S OWN SCALE (AgeableMob.getScale's own baby arm — the
+    // 0.5 the drift pair multiplies; the baby lane the age word the
+    // caller's split already spoke, the law the form keeps)
+    let age_scale = if state.age_ticks < 0.0 { 0.5 } else { 1.0 };
+    // THE DRIFT THE PIVOT PAIR RIDES (the setupAnim's `tail.y += ...`
+    // / `tail.z += ...` mutations the ModelPart pivot fields the
+    // translateAndRotate law serves — the translate FIRST the rotation
+    // follows, the holder's own pivot the drift carries)
+    let tail_drift_y = speed * age_scale;
+    let tail_drift_z = speed * 2.0 * age_scale;
+    // THE BABY'S OWN LEG CUBE (the 3x8x3 builder the per-leg texOffs
+    // row the caller picks — NO mirror bit any leg wears)
+    let leg_cube = |tex: (f32, f32)| Cube {
+        tex,
+        origin: [-2.5, -1.5, -1.5],
+        size: [3.0, 8.0, 3.0],
+        inflate: 0.0,
+        mirror: false,
+    };
+    // THE BABY'S OWN EAR CUBE (the 2x7x1 builder the mirror bit the
+    // caller picks — the right ear the builder's own `.mirror()` call
+    // banks, the (22, 0) uv row the mirrored box serves)
+    let ear_cube = |mirror: bool| Cube {
+        tex: if mirror { (22.0, 0.0) } else { (0.0, 0.0) },
+        origin: [-2.0, -6.5, -0.3],
+        size: [2.0, 7.0, 1.0],
+        inflate: 0.0,
+        mirror,
+    };
+    vec![
+        // THE BODY (the horizontal barrel — NO rotX the offset pose
+        // speaks; the TAIL the holder child the pivot drift carries,
+        // the LEG PAIRS the body's own children the jittered pivots
+        // wear, the HEAD_PARTS the holder child the neck + the head +
+        // the ears the chain rides, the CHEST HOLDERS the EMPTY cube
+        // lists the baby's own law keeps)
+        Part {
+            pivot: [1.0, 14.0, 0.0],
+            x_rot: 0.0,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![Cube {
+                tex: (0.0, 13.0),
+                origin: [-5.0, -3.0, -7.0],
+                size: [8.0, 6.0, 14.0],
+                inflate: 0.0,
+                mirror: false,
+            }],
+            children: vec![
+                // THE TAIL HOLDER (offset(0, -1.5, 6.5) — no cube of
+                // its own, the tail_r1 child the zRot fold wears)
+                Part {
+                    pivot: [0.0, -1.5 + tail_drift_y, 6.5 + tail_drift_z],
+                    x_rot: tail_x,
+                    y_rot: 0.0,
+                    z_rot: 0.0,
+                    cubes: vec![],
+                    children: vec![Part {
+                        // tail_r1 (uv 24,33, 3x3x8, zRot -0.7418)
+                        pivot: [0.0, 0.0, 0.0],
+                        x_rot: 0.0,
+                        y_rot: 0.0,
+                        z_rot: -0.7418,
+                        cubes: vec![Cube {
+                            tex: (24.0, 33.0),
+                            origin: [-2.5, -1.0, -0.5],
+                            size: [3.0, 3.0, 8.0],
+                            inflate: 0.0,
+                            mirror: false,
+                        }],
+                        children: vec![],
+                    }],
+                },
+                // THE LEG PAIRS (the 3x8x3 builder the four own texOffs
+                // rows the jittered pivots wear — NO mirror any leg)
+                Part {
+                    pivot: [2.25, 3.5, 5.25],
+                    x_rot: hind_l,
+                    y_rot: 0.0,
+                    z_rot: 0.0,
+                    cubes: vec![leg_cube((12.0, 44.0))],
+                    children: vec![],
+                },
+                Part {
+                    pivot: [-2.4, 3.5, 5.4],
+                    x_rot: hind_r,
+                    y_rot: 0.0,
+                    z_rot: 0.0,
+                    cubes: vec![leg_cube((0.0, 44.0))],
+                    children: vec![],
+                },
+                Part {
+                    pivot: [2.4, 3.5, -5.3],
+                    x_rot: amp,
+                    y_rot: 0.0,
+                    z_rot: 0.0,
+                    cubes: vec![leg_cube((12.0, 33.0))],
+                    children: vec![],
+                },
+                Part {
+                    pivot: [-2.4, 3.5, -5.4],
+                    x_rot: -amp,
+                    y_rot: 0.0,
+                    z_rot: 0.0,
+                    cubes: vec![leg_cube((0.0, 33.0))],
+                    children: vec![],
+                },
+                // THE HEAD_PARTS HOLDER (offset(0, -3, -5) — the neck
+                // + the head + the ears the chain rides)
+                Part {
+                    pivot: [0.0, -3.0, -5.0],
+                    x_rot: head_x,
+                    y_rot: head_y,
+                    z_rot: 0.0,
+                    cubes: vec![],
+                    children: vec![
+                        // neck_r1 (uv 30,9, 4x8x4, xRot 0.3927)
+                        Part {
+                            pivot: [0.0, 0.0, 0.0],
+                            x_rot: 0.3927,
+                            y_rot: 0.0,
+                            z_rot: 0.0,
+                            cubes: vec![Cube {
+                                tex: (30.0, 9.0),
+                                origin: [-3.0, -6.0, -3.0],
+                                size: [4.0, 8.0, 4.0],
+                                inflate: 0.0,
+                                mirror: false,
+                            }],
+                            children: vec![],
+                        },
+                        // THE HEAD HOLDER (offset(0, -5, -3) — the
+                        // muzzle + the ears the chain rides)
+                        Part {
+                            pivot: [0.0, -5.0, -3.0],
+                            x_rot: 0.0,
+                            y_rot: 0.0,
+                            z_rot: 0.0,
+                            cubes: vec![],
+                            children: vec![
+                                // head_r1 (uv 0,0, 6x4x9, xRot 0.3927)
+                                Part {
+                                    pivot: [0.0, -1.0, 1.0],
+                                    x_rot: 0.3927,
+                                    y_rot: 0.0,
+                                    z_rot: 0.0,
+                                    cubes: vec![Cube {
+                                        tex: (0.0, 0.0),
+                                        origin: [-4.0, -3.6, -8.4],
+                                        size: [6.0, 4.0, 9.0],
+                                        inflate: 0.0,
+                                        mirror: false,
+                                    }],
+                                    children: vec![],
+                                },
+                                // THE EAR PAIR (the left (uv 0,0) the
+                                // +0.48 pair wears, the right (uv 22,0)
+                                // the MIRROR bit the builder's own call
+                                // banks, the -0.48 zRot the mirrored
+                                // silhouette speaks)
+                                Part {
+                                    pivot: [2.0, -3.5, -1.0],
+                                    x_rot: 0.48,
+                                    y_rot: 0.0,
+                                    z_rot: 0.48,
+                                    cubes: vec![ear_cube(false)],
+                                    children: vec![],
+                                },
+                                Part {
+                                    pivot: [-2.0, -3.5, -1.0],
+                                    x_rot: 0.48,
+                                    y_rot: 0.0,
+                                    z_rot: -0.48,
+                                    cubes: vec![ear_cube(true)],
+                                    children: vec![],
+                                },
+                            ],
+                        },
+                    ],
+                },
+                // THE CHEST HOLDERS (offset(-1, 10, 0) BOTH — the EMPTY
+                // cube lists the setupAnim's hasChest bits address, no
+                // cube either wears — the foal the chest boxes the mesh
+                // never lays)
+                Part {
+                    pivot: [-1.0, 10.0, 0.0],
+                    x_rot: 0.0,
+                    y_rot: 0.0,
+                    z_rot: 0.0,
+                    cubes: vec![],
+                    children: vec![],
+                },
+                Part {
+                    pivot: [-1.0, 10.0, 0.0],
+                    x_rot: 0.0,
+                    y_rot: 0.0,
+                    z_rot: 0.0,
+                    cubes: vec![],
+                    children: vec![],
+                },
+            ],
         },
     ]
 }

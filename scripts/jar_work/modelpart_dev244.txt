@@ -1,0 +1,1873 @@
+Classfile jar:file:///home/z/my-project/rust-minecraft/.mc2rs/classpath/client.jar!/net/minecraft/client/model/geom/ModelPart.class
+  Last modified Feb 1, 1980; size 13851 bytes
+  SHA-256 checksum 47160a7b73edbdf9206f1bc87ebb732ae162d1c2ff8eb8fafeb25af823fc88dc
+  Compiled from "ModelPart.java"
+public final class net.minecraft.client.model.geom.ModelPart
+  minor version: 0
+  major version: 69
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #7                          // net/minecraft/client/model/geom/ModelPart
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 15, methods: 29, attributes: 4
+Constant pool:
+    #1 = Methodref          #2.#3         // java/lang/Object."<init>":()V
+    #2 = Class              #4            // java/lang/Object
+    #3 = NameAndType        #5:#6         // "<init>":()V
+    #4 = Utf8               java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = Class              #8            // net/minecraft/client/model/geom/ModelPart
+    #8 = Utf8               net/minecraft/client/model/geom/ModelPart
+    #9 = Fieldref           #7.#10        // net/minecraft/client/model/geom/ModelPart.xScale:F
+   #10 = NameAndType        #11:#12       // xScale:F
+   #11 = Utf8               xScale
+   #12 = Utf8               F
+   #13 = Fieldref           #7.#14        // net/minecraft/client/model/geom/ModelPart.yScale:F
+   #14 = NameAndType        #15:#12       // yScale:F
+   #15 = Utf8               yScale
+   #16 = Fieldref           #7.#17        // net/minecraft/client/model/geom/ModelPart.zScale:F
+   #17 = NameAndType        #18:#12       // zScale:F
+   #18 = Utf8               zScale
+   #19 = Fieldref           #7.#20        // net/minecraft/client/model/geom/ModelPart.visible:Z
+   #20 = NameAndType        #21:#22       // visible:Z
+   #21 = Utf8               visible
+   #22 = Utf8               Z
+   #23 = Fieldref           #24.#25       // net/minecraft/client/model/geom/PartPose.ZERO:Lnet/minecraft/client/model/geom/PartPose;
+   #24 = Class              #26           // net/minecraft/client/model/geom/PartPose
+   #25 = NameAndType        #27:#28       // ZERO:Lnet/minecraft/client/model/geom/PartPose;
+   #26 = Utf8               net/minecraft/client/model/geom/PartPose
+   #27 = Utf8               ZERO
+   #28 = Utf8               Lnet/minecraft/client/model/geom/PartPose;
+   #29 = Fieldref           #7.#30        // net/minecraft/client/model/geom/ModelPart.initialPose:Lnet/minecraft/client/model/geom/PartPose;
+   #30 = NameAndType        #31:#28       // initialPose:Lnet/minecraft/client/model/geom/PartPose;
+   #31 = Utf8               initialPose
+   #32 = Fieldref           #7.#33        // net/minecraft/client/model/geom/ModelPart.cubes:Ljava/util/List;
+   #33 = NameAndType        #34:#35       // cubes:Ljava/util/List;
+   #34 = Utf8               cubes
+   #35 = Utf8               Ljava/util/List;
+   #36 = Fieldref           #7.#37        // net/minecraft/client/model/geom/ModelPart.children:Ljava/util/Map;
+   #37 = NameAndType        #38:#39       // children:Ljava/util/Map;
+   #38 = Utf8               children
+   #39 = Utf8               Ljava/util/Map;
+   #40 = Fieldref           #7.#41        // net/minecraft/client/model/geom/ModelPart.x:F
+   #41 = NameAndType        #42:#12       // x:F
+   #42 = Utf8               x
+   #43 = Fieldref           #7.#44        // net/minecraft/client/model/geom/ModelPart.y:F
+   #44 = NameAndType        #45:#12       // y:F
+   #45 = Utf8               y
+   #46 = Fieldref           #7.#47        // net/minecraft/client/model/geom/ModelPart.z:F
+   #47 = NameAndType        #48:#12       // z:F
+   #48 = Utf8               z
+   #49 = Fieldref           #7.#50        // net/minecraft/client/model/geom/ModelPart.xRot:F
+   #50 = NameAndType        #51:#12       // xRot:F
+   #51 = Utf8               xRot
+   #52 = Fieldref           #7.#53        // net/minecraft/client/model/geom/ModelPart.yRot:F
+   #53 = NameAndType        #54:#12       // yRot:F
+   #54 = Utf8               yRot
+   #55 = Fieldref           #7.#56        // net/minecraft/client/model/geom/ModelPart.zRot:F
+   #56 = NameAndType        #57:#12       // zRot:F
+   #57 = Utf8               zRot
+   #58 = Methodref          #24.#59       // net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+   #59 = NameAndType        #60:#61       // offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+   #60 = Utf8               offsetAndRotation
+   #61 = Utf8               (FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+   #62 = Methodref          #7.#63        // net/minecraft/client/model/geom/ModelPart.loadPose:(Lnet/minecraft/client/model/geom/PartPose;)V
+   #63 = NameAndType        #64:#65       // loadPose:(Lnet/minecraft/client/model/geom/PartPose;)V
+   #64 = Utf8               loadPose
+   #65 = Utf8               (Lnet/minecraft/client/model/geom/PartPose;)V
+   #66 = Methodref          #24.#67       // net/minecraft/client/model/geom/PartPose.x:()F
+   #67 = NameAndType        #42:#68       // x:()F
+   #68 = Utf8               ()F
+   #69 = Methodref          #24.#70       // net/minecraft/client/model/geom/PartPose.y:()F
+   #70 = NameAndType        #45:#68       // y:()F
+   #71 = Methodref          #24.#72       // net/minecraft/client/model/geom/PartPose.z:()F
+   #72 = NameAndType        #48:#68       // z:()F
+   #73 = Methodref          #24.#74       // net/minecraft/client/model/geom/PartPose.xRot:()F
+   #74 = NameAndType        #51:#68       // xRot:()F
+   #75 = Methodref          #24.#76       // net/minecraft/client/model/geom/PartPose.yRot:()F
+   #76 = NameAndType        #54:#68       // yRot:()F
+   #77 = Methodref          #24.#78       // net/minecraft/client/model/geom/PartPose.zRot:()F
+   #78 = NameAndType        #57:#68       // zRot:()F
+   #79 = Methodref          #24.#80       // net/minecraft/client/model/geom/PartPose.xScale:()F
+   #80 = NameAndType        #11:#68       // xScale:()F
+   #81 = Methodref          #24.#82       // net/minecraft/client/model/geom/PartPose.yScale:()F
+   #82 = NameAndType        #15:#68       // yScale:()F
+   #83 = Methodref          #24.#84       // net/minecraft/client/model/geom/PartPose.zScale:()F
+   #84 = NameAndType        #18:#68       // zScale:()F
+   #85 = InterfaceMethodref #86.#87       // java/util/Map.containsKey:(Ljava/lang/Object;)Z
+   #86 = Class              #88           // java/util/Map
+   #87 = NameAndType        #89:#90       // containsKey:(Ljava/lang/Object;)Z
+   #88 = Utf8               java/util/Map
+   #89 = Utf8               containsKey
+   #90 = Utf8               (Ljava/lang/Object;)Z
+   #91 = InterfaceMethodref #86.#92       // java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #92 = NameAndType        #93:#94       // get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #93 = Utf8               get
+   #94 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+   #95 = Class              #96           // java/util/NoSuchElementException
+   #96 = Utf8               java/util/NoSuchElementException
+   #97 = InvokeDynamic      #0:#98        // #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #98 = NameAndType        #99:#100      // makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #99 = Utf8               makeConcatWithConstants
+  #100 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #101 = Methodref          #95.#102      // java/util/NoSuchElementException."<init>":(Ljava/lang/String;)V
+  #102 = NameAndType        #5:#103       // "<init>":(Ljava/lang/String;)V
+  #103 = Utf8               (Ljava/lang/String;)V
+  #104 = Class              #105          // net/minecraft/util/CommonColors
+  #105 = Utf8               net/minecraft/util/CommonColors
+  #106 = Methodref          #7.#107       // net/minecraft/client/model/geom/ModelPart.render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+  #107 = NameAndType        #108:#109     // render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+  #108 = Utf8               render
+  #109 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+  #110 = InterfaceMethodref #111.#112     // java/util/List.isEmpty:()Z
+  #111 = Class              #113          // java/util/List
+  #112 = NameAndType        #114:#115     // isEmpty:()Z
+  #113 = Utf8               java/util/List
+  #114 = Utf8               isEmpty
+  #115 = Utf8               ()Z
+  #116 = InterfaceMethodref #86.#112      // java/util/Map.isEmpty:()Z
+  #117 = Methodref          #118.#119     // com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+  #118 = Class              #120          // com/mojang/blaze3d/vertex/PoseStack
+  #119 = NameAndType        #121:#6       // pushPose:()V
+  #120 = Utf8               com/mojang/blaze3d/vertex/PoseStack
+  #121 = Utf8               pushPose
+  #122 = Methodref          #7.#123       // net/minecraft/client/model/geom/ModelPart.translateAndRotate:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+  #123 = NameAndType        #124:#125     // translateAndRotate:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+  #124 = Utf8               translateAndRotate
+  #125 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack;)V
+  #126 = Fieldref           #7.#127       // net/minecraft/client/model/geom/ModelPart.skipDraw:Z
+  #127 = NameAndType        #128:#22      // skipDraw:Z
+  #128 = Utf8               skipDraw
+  #129 = Methodref          #118.#130     // com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+  #130 = NameAndType        #131:#132     // last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+  #131 = Utf8               last
+  #132 = Utf8               ()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+  #133 = Methodref          #7.#134       // net/minecraft/client/model/geom/ModelPart.compile:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+  #134 = NameAndType        #135:#136     // compile:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+  #135 = Utf8               compile
+  #136 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+  #137 = InterfaceMethodref #86.#138      // java/util/Map.values:()Ljava/util/Collection;
+  #138 = NameAndType        #139:#140     // values:()Ljava/util/Collection;
+  #139 = Utf8               values
+  #140 = Utf8               ()Ljava/util/Collection;
+  #141 = InterfaceMethodref #142.#143     // java/util/Collection.iterator:()Ljava/util/Iterator;
+  #142 = Class              #144          // java/util/Collection
+  #143 = NameAndType        #145:#146     // iterator:()Ljava/util/Iterator;
+  #144 = Utf8               java/util/Collection
+  #145 = Utf8               iterator
+  #146 = Utf8               ()Ljava/util/Iterator;
+  #147 = InterfaceMethodref #148.#149     // java/util/Iterator.hasNext:()Z
+  #148 = Class              #150          // java/util/Iterator
+  #149 = NameAndType        #151:#115     // hasNext:()Z
+  #150 = Utf8               java/util/Iterator
+  #151 = Utf8               hasNext
+  #152 = InterfaceMethodref #148.#153     // java/util/Iterator.next:()Ljava/lang/Object;
+  #153 = NameAndType        #154:#155     // next:()Ljava/lang/Object;
+  #154 = Utf8               next
+  #155 = Utf8               ()Ljava/lang/Object;
+  #156 = Methodref          #118.#157     // com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+  #157 = NameAndType        #158:#6       // popPose:()V
+  #158 = Utf8               popPose
+  #159 = Class              #160          // org/joml/Matrix3f
+  #160 = Utf8               org/joml/Matrix3f
+  #161 = Methodref          #159.#3       // org/joml/Matrix3f."<init>":()V
+  #162 = Methodref          #159.#163     // org/joml/Matrix3f.rotationZYX:(FFF)Lorg/joml/Matrix3f;
+  #163 = NameAndType        #164:#165     // rotationZYX:(FFF)Lorg/joml/Matrix3f;
+  #164 = Utf8               rotationZYX
+  #165 = Utf8               (FFF)Lorg/joml/Matrix3f;
+  #166 = Methodref          #159.#167     // org/joml/Matrix3f.rotate:(Lorg/joml/Quaternionfc;)Lorg/joml/Matrix3f;
+  #167 = NameAndType        #168:#169     // rotate:(Lorg/joml/Quaternionfc;)Lorg/joml/Matrix3f;
+  #168 = Utf8               rotate
+  #169 = Utf8               (Lorg/joml/Quaternionfc;)Lorg/joml/Matrix3f;
+  #170 = Class              #171          // org/joml/Vector3f
+  #171 = Utf8               org/joml/Vector3f
+  #172 = Methodref          #170.#3       // org/joml/Vector3f."<init>":()V
+  #173 = Methodref          #159.#174     // org/joml/Matrix3f.getEulerAnglesZYX:(Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+  #174 = NameAndType        #175:#176     // getEulerAnglesZYX:(Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+  #175 = Utf8               getEulerAnglesZYX
+  #176 = Utf8               (Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+  #177 = Fieldref           #170.#41      // org/joml/Vector3f.x:F
+  #178 = Fieldref           #170.#44      // org/joml/Vector3f.y:F
+  #179 = Fieldref           #170.#47      // org/joml/Vector3f.z:F
+  #180 = Methodref          #7.#181       // net/minecraft/client/model/geom/ModelPart.setRotation:(FFF)V
+  #181 = NameAndType        #182:#183     // setRotation:(FFF)V
+  #182 = Utf8               setRotation
+  #183 = Utf8               (FFF)V
+  #184 = InvokeDynamic      #1:#185       // #1:visit:(Ljava/util/function/Consumer;)Lnet/minecraft/client/model/geom/ModelPart$Visitor;
+  #185 = NameAndType        #186:#187     // visit:(Ljava/util/function/Consumer;)Lnet/minecraft/client/model/geom/ModelPart$Visitor;
+  #186 = Utf8               visit
+  #187 = Utf8               (Ljava/util/function/Consumer;)Lnet/minecraft/client/model/geom/ModelPart$Visitor;
+  #188 = Methodref          #7.#189       // net/minecraft/client/model/geom/ModelPart.visit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;)V
+  #189 = NameAndType        #186:#190     // visit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;)V
+  #190 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;)V
+  #191 = String             #192          //
+  #192 = Utf8
+  #193 = Methodref          #7.#194       // net/minecraft/client/model/geom/ModelPart.visit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)V
+  #194 = NameAndType        #186:#195     // visit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)V
+  #195 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)V
+  #196 = InterfaceMethodref #111.#197     // java/util/List.size:()I
+  #197 = NameAndType        #198:#199     // size:()I
+  #198 = Utf8               size
+  #199 = Utf8               ()I
+  #200 = InterfaceMethodref #111.#201     // java/util/List.get:(I)Ljava/lang/Object;
+  #201 = NameAndType        #93:#202      // get:(I)Ljava/lang/Object;
+  #202 = Utf8               (I)Ljava/lang/Object;
+  #203 = Class              #204          // net/minecraft/client/model/geom/ModelPart$Cube
+  #204 = Utf8               net/minecraft/client/model/geom/ModelPart$Cube
+  #205 = InterfaceMethodref #206.#207     // net/minecraft/client/model/geom/ModelPart$Visitor.visit:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+  #206 = Class              #208          // net/minecraft/client/model/geom/ModelPart$Visitor
+  #207 = NameAndType        #186:#209     // visit:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+  #208 = Utf8               net/minecraft/client/model/geom/ModelPart$Visitor
+  #209 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+  #210 = InvokeDynamic      #2:#98        // #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+  #211 = InvokeDynamic      #3:#212       // #3:accept:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)Ljava/util/function/BiConsumer;
+  #212 = NameAndType        #213:#214     // accept:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)Ljava/util/function/BiConsumer;
+  #213 = Utf8               accept
+  #214 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)Ljava/util/function/BiConsumer;
+  #215 = InterfaceMethodref #86.#216      // java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+  #216 = NameAndType        #217:#218     // forEach:(Ljava/util/function/BiConsumer;)V
+  #217 = Utf8               forEach
+  #218 = Utf8               (Ljava/util/function/BiConsumer;)V
+  #219 = Float              16.0f
+  #220 = Methodref          #118.#221     // com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+  #221 = NameAndType        #222:#183     // translate:(FFF)V
+  #222 = Utf8               translate
+  #223 = Class              #224          // org/joml/Quaternionf
+  #224 = Utf8               org/joml/Quaternionf
+  #225 = Methodref          #223.#3       // org/joml/Quaternionf."<init>":()V
+  #226 = Methodref          #223.#227     // org/joml/Quaternionf.rotationZYX:(FFF)Lorg/joml/Quaternionf;
+  #227 = NameAndType        #164:#228     // rotationZYX:(FFF)Lorg/joml/Quaternionf;
+  #228 = Utf8               (FFF)Lorg/joml/Quaternionf;
+  #229 = Methodref          #118.#230     // com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+  #230 = NameAndType        #231:#232     // mulPose:(Lorg/joml/Quaternionfc;)V
+  #231 = Utf8               mulPose
+  #232 = Utf8               (Lorg/joml/Quaternionfc;)V
+  #233 = Methodref          #118.#234     // com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+  #234 = NameAndType        #235:#183     // scale:(FFF)V
+  #235 = Utf8               scale
+  #236 = InterfaceMethodref #111.#143     // java/util/List.iterator:()Ljava/util/Iterator;
+  #237 = Methodref          #203.#134     // net/minecraft/client/model/geom/ModelPart$Cube.compile:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+  #238 = Methodref          #239.#240     // net/minecraft/util/Util.getRandom:(Ljava/util/List;Lnet/minecraft/util/RandomSource;)Ljava/lang/Object;
+  #239 = Class              #241          // net/minecraft/util/Util
+  #240 = NameAndType        #242:#243     // getRandom:(Ljava/util/List;Lnet/minecraft/util/RandomSource;)Ljava/lang/Object;
+  #241 = Utf8               net/minecraft/util/Util
+  #242 = Utf8               getRandom
+  #243 = Utf8               (Ljava/util/List;Lnet/minecraft/util/RandomSource;)Ljava/lang/Object;
+  #244 = Methodref          #170.#67      // org/joml/Vector3f.x:()F
+  #245 = Methodref          #170.#70      // org/joml/Vector3f.y:()F
+  #246 = Methodref          #170.#72      // org/joml/Vector3f.z:()F
+  #247 = Class              #248          // java/util/ArrayList
+  #248 = Utf8               java/util/ArrayList
+  #249 = Methodref          #247.#3       // java/util/ArrayList."<init>":()V
+  #250 = InterfaceMethodref #111.#251     // java/util/List.add:(Ljava/lang/Object;)Z
+  #251 = NameAndType        #252:#90      // add:(Ljava/lang/Object;)Z
+  #252 = Utf8               add
+  #253 = InvokeDynamic      #4:#254       // #4:accept:(Ljava/util/List;)Ljava/util/function/BiConsumer;
+  #254 = NameAndType        #213:#255     // accept:(Ljava/util/List;)Ljava/util/function/BiConsumer;
+  #255 = Utf8               (Ljava/util/List;)Ljava/util/function/BiConsumer;
+  #256 = Methodref          #7.#257       // net/minecraft/client/model/geom/ModelPart.addAllChildren:(Ljava/util/function/BiConsumer;)V
+  #257 = NameAndType        #258:#218     // addAllChildren:(Ljava/util/function/BiConsumer;)V
+  #258 = Utf8               addAllChildren
+  #259 = InterfaceMethodref #111.#260     // java/util/List.copyOf:(Ljava/util/Collection;)Ljava/util/List;
+  #260 = NameAndType        #261:#262     // copyOf:(Ljava/util/Collection;)Ljava/util/List;
+  #261 = Utf8               copyOf
+  #262 = Utf8               (Ljava/util/Collection;)Ljava/util/List;
+  #263 = Class              #264          // java/util/HashMap
+  #264 = Utf8               java/util/HashMap
+  #265 = Methodref          #263.#3       // java/util/HashMap."<init>":()V
+  #266 = Class              #267          // net/minecraft/client/model/geom/PartNames
+  #267 = Utf8               net/minecraft/client/model/geom/PartNames
+  #268 = String             #269          // root
+  #269 = Utf8               root
+  #270 = InterfaceMethodref #86.#271      // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #271 = NameAndType        #272:#273     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #272 = Utf8               put
+  #273 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #274 = Methodref          #275.#276     // java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+  #275 = Class              #277          // java/util/Objects
+  #276 = NameAndType        #278:#94      // requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+  #277 = Utf8               java/util/Objects
+  #278 = Utf8               requireNonNull
+  #279 = InvokeDynamic      #5:#280       // #5:accept:(Ljava/util/Map;)Ljava/util/function/BiConsumer;
+  #280 = NameAndType        #213:#281     // accept:(Ljava/util/Map;)Ljava/util/function/BiConsumer;
+  #281 = Utf8               (Ljava/util/Map;)Ljava/util/function/BiConsumer;
+  #282 = InvokeDynamic      #6:#283       // #6:apply:(Ljava/util/Map;)Ljava/util/function/Function;
+  #283 = NameAndType        #284:#285     // apply:(Ljava/util/Map;)Ljava/util/function/Function;
+  #284 = Utf8               apply
+  #285 = Utf8               (Ljava/util/Map;)Ljava/util/function/Function;
+  #286 = InterfaceMethodref #86.#287      // java/util/Map.entrySet:()Ljava/util/Set;
+  #287 = NameAndType        #288:#289     // entrySet:()Ljava/util/Set;
+  #288 = Utf8               entrySet
+  #289 = Utf8               ()Ljava/util/Set;
+  #290 = InterfaceMethodref #291.#143     // java/util/Set.iterator:()Ljava/util/Iterator;
+  #291 = Class              #292          // java/util/Set
+  #292 = Utf8               java/util/Set
+  #293 = Class              #294          // java/util/Map$Entry
+  #294 = Utf8               java/util/Map$Entry
+  #295 = InterfaceMethodref #293.#296     // java/util/Map$Entry.getKey:()Ljava/lang/Object;
+  #296 = NameAndType        #297:#155     // getKey:()Ljava/lang/Object;
+  #297 = Utf8               getKey
+  #298 = Class              #299          // java/lang/String
+  #299 = Utf8               java/lang/String
+  #300 = InterfaceMethodref #293.#301     // java/util/Map$Entry.getValue:()Ljava/lang/Object;
+  #301 = NameAndType        #302:#155     // getValue:()Ljava/lang/Object;
+  #302 = Utf8               getValue
+  #303 = InterfaceMethodref #304.#305     // java/util/function/BiConsumer.accept:(Ljava/lang/Object;Ljava/lang/Object;)V
+  #304 = Class              #306          // java/util/function/BiConsumer
+  #305 = NameAndType        #213:#307     // accept:(Ljava/lang/Object;Ljava/lang/Object;)V
+  #306 = Utf8               java/util/function/BiConsumer
+  #307 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)V
+  #308 = InvokeDynamic      #7:#309       // #7:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #309 = NameAndType        #99:#310      // makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #310 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #311 = Fieldref           #203.#312     // net/minecraft/client/model/geom/ModelPart$Cube.polygons:[Lnet/minecraft/client/model/geom/ModelPart$Polygon;
+  #312 = NameAndType        #313:#314     // polygons:[Lnet/minecraft/client/model/geom/ModelPart$Polygon;
+  #313 = Utf8               polygons
+  #314 = Utf8               [Lnet/minecraft/client/model/geom/ModelPart$Polygon;
+  #315 = Methodref          #316.#317     // net/minecraft/client/model/geom/ModelPart$Polygon.vertices:()[Lnet/minecraft/client/model/geom/ModelPart$Vertex;
+  #316 = Class              #318          // net/minecraft/client/model/geom/ModelPart$Polygon
+  #317 = NameAndType        #319:#320     // vertices:()[Lnet/minecraft/client/model/geom/ModelPart$Vertex;
+  #318 = Utf8               net/minecraft/client/model/geom/ModelPart$Polygon
+  #319 = Utf8               vertices
+  #320 = Utf8               ()[Lnet/minecraft/client/model/geom/ModelPart$Vertex;
+  #321 = Methodref          #322.#323     // net/minecraft/client/model/geom/ModelPart$Vertex.worldX:()F
+  #322 = Class              #324          // net/minecraft/client/model/geom/ModelPart$Vertex
+  #323 = NameAndType        #325:#68      // worldX:()F
+  #324 = Utf8               net/minecraft/client/model/geom/ModelPart$Vertex
+  #325 = Utf8               worldX
+  #326 = Methodref          #322.#327     // net/minecraft/client/model/geom/ModelPart$Vertex.worldY:()F
+  #327 = NameAndType        #328:#68      // worldY:()F
+  #328 = Utf8               worldY
+  #329 = Methodref          #322.#330     // net/minecraft/client/model/geom/ModelPart$Vertex.worldZ:()F
+  #330 = NameAndType        #331:#68      // worldZ:()F
+  #331 = Utf8               worldZ
+  #332 = Methodref          #333.#334     // com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+  #333 = Class              #335          // com/mojang/blaze3d/vertex/PoseStack$Pose
+  #334 = NameAndType        #336:#337     // pose:()Lorg/joml/Matrix4f;
+  #335 = Utf8               com/mojang/blaze3d/vertex/PoseStack$Pose
+  #336 = Utf8               pose
+  #337 = Utf8               ()Lorg/joml/Matrix4f;
+  #338 = Methodref          #339.#340     // org/joml/Matrix4f.transformPosition:(FFFLorg/joml/Vector3f;)Lorg/joml/Vector3f;
+  #339 = Class              #341          // org/joml/Matrix4f
+  #340 = NameAndType        #342:#343     // transformPosition:(FFFLorg/joml/Vector3f;)Lorg/joml/Vector3f;
+  #341 = Utf8               org/joml/Matrix4f
+  #342 = Utf8               transformPosition
+  #343 = Utf8               (FFFLorg/joml/Vector3f;)Lorg/joml/Vector3f;
+  #344 = InterfaceMethodref #345.#346     // java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+  #345 = Class              #347          // java/util/function/Consumer
+  #346 = NameAndType        #213:#348     // accept:(Ljava/lang/Object;)V
+  #347 = Utf8               java/util/function/Consumer
+  #348 = Utf8               (Ljava/lang/Object;)V
+  #349 = Utf8               DEFAULT_SCALE
+  #350 = Utf8               ConstantValue
+  #351 = Float              1.0f
+  #352 = Utf8               Signature
+  #353 = Utf8               Ljava/util/List<Lnet/minecraft/client/model/geom/ModelPart$Cube;>;
+  #354 = Utf8               Ljava/util/Map<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+  #355 = Utf8               (Ljava/util/List;Ljava/util/Map;)V
+  #356 = Utf8               Code
+  #357 = Utf8               LineNumberTable
+  #358 = Utf8               LocalVariableTable
+  #359 = Utf8               this
+  #360 = Utf8               Lnet/minecraft/client/model/geom/ModelPart;
+  #361 = Utf8               LocalVariableTypeTable
+  #362 = Utf8               MethodParameters
+  #363 = Utf8               (Ljava/util/List<Lnet/minecraft/client/model/geom/ModelPart$Cube;>;Ljava/util/Map<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;)V
+  #364 = Utf8               storePose
+  #365 = Utf8               ()Lnet/minecraft/client/model/geom/PartPose;
+  #366 = Utf8               getInitialPose
+  #367 = Utf8               setInitialPose
+  #368 = Utf8               resetPose
+  #369 = Utf8               hasChild
+  #370 = Utf8               (Ljava/lang/String;)Z
+  #371 = Utf8               name
+  #372 = Utf8               Ljava/lang/String;
+  #373 = Utf8               getChild
+  #374 = Utf8               (Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+  #375 = Utf8               result
+  #376 = Utf8               StackMapTable
+  #377 = Utf8               setPos
+  #378 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V
+  #379 = Utf8               poseStack
+  #380 = Utf8               Lcom/mojang/blaze3d/vertex/PoseStack;
+  #381 = Utf8               buffer
+  #382 = Utf8               Lcom/mojang/blaze3d/vertex/VertexConsumer;
+  #383 = Utf8               lightCoords
+  #384 = Utf8               I
+  #385 = Utf8               overlayCoords
+  #386 = Utf8               child
+  #387 = Utf8               color
+  #388 = Utf8               rotateBy
+  #389 = Utf8               (Lorg/joml/Quaternionf;)V
+  #390 = Utf8               rotation
+  #391 = Utf8               Lorg/joml/Quaternionf;
+  #392 = Utf8               oldRotation
+  #393 = Utf8               Lorg/joml/Matrix3f;
+  #394 = Utf8               newRotation
+  #395 = Utf8               newAngles
+  #396 = Utf8               Lorg/joml/Vector3f;
+  #397 = Utf8               getExtentsForGui
+  #398 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack;Ljava/util/function/Consumer;)V
+  #399 = Utf8               output
+  #400 = Utf8               Ljava/util/function/Consumer;
+  #401 = Utf8               Ljava/util/function/Consumer<Lorg/joml/Vector3fc;>;
+  #402 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack;Ljava/util/function/Consumer<Lorg/joml/Vector3fc;>;)V
+  #403 = Utf8               visitor
+  #404 = Utf8               Lnet/minecraft/client/model/geom/ModelPart$Visitor;
+  #405 = Utf8               i
+  #406 = Utf8               path
+  #407 = Utf8               Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+  #408 = Utf8               childPath
+  #409 = Utf8               cube
+  #410 = Utf8               Lnet/minecraft/client/model/geom/ModelPart$Cube;
+  #411 = Utf8               builder
+  #412 = Utf8               getRandomCube
+  #413 = Utf8               (Lnet/minecraft/util/RandomSource;)Lnet/minecraft/client/model/geom/ModelPart$Cube;
+  #414 = Utf8               random
+  #415 = Utf8               Lnet/minecraft/util/RandomSource;
+  #416 = Utf8               offsetPos
+  #417 = Utf8               (Lorg/joml/Vector3f;)V
+  #418 = Utf8               offset
+  #419 = Utf8               offsetRotation
+  #420 = Utf8               offsetScale
+  #421 = Utf8               getAllParts
+  #422 = Utf8               ()Ljava/util/List;
+  #423 = Utf8               allParts
+  #424 = Utf8               Ljava/util/List<Lnet/minecraft/client/model/geom/ModelPart;>;
+  #425 = Utf8               ()Ljava/util/List<Lnet/minecraft/client/model/geom/ModelPart;>;
+  #426 = Utf8               createPartLookup
+  #427 = Utf8               ()Ljava/util/function/Function;
+  #428 = Utf8               parts
+  #429 = Utf8               ()Ljava/util/function/Function<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+  #430 = Utf8               RuntimeVisibleTypeAnnotations
+  #431 = Utf8               Lorg/jspecify/annotations/Nullable;
+  #432 = Utf8               entry
+  #433 = Utf8               Ljava/util/Map$Entry;
+  #434 = Utf8               part
+  #435 = Utf8               Ljava/util/function/BiConsumer;
+  #436 = Utf8               Ljava/util/Map$Entry<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+  #437 = Utf8               Ljava/util/function/BiConsumer<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+  #438 = Utf8               (Ljava/util/function/BiConsumer<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;)V
+  #439 = Utf8               lambda$getAllParts$0
+  #440 = Utf8               (Ljava/util/List;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #441 = Utf8               lambda$visit$0
+  #442 = Utf8               (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #443 = Utf8               lambda$getExtentsForGui$0
+  #444 = Utf8               (Ljava/util/function/Consumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+  #445 = Utf8               pos
+  #446 = Utf8               vertex
+  #447 = Utf8               Lnet/minecraft/client/model/geom/ModelPart$Vertex;
+  #448 = Utf8               arr$
+  #449 = Utf8               [Lnet/minecraft/client/model/geom/ModelPart$Vertex;
+  #450 = Utf8               len$
+  #451 = Utf8               i$
+  #452 = Utf8               polygon
+  #453 = Utf8               Lnet/minecraft/client/model/geom/ModelPart$Polygon;
+  #454 = Utf8               partPath
+  #455 = Utf8               cubeIndex
+  #456 = Class              #314          // "[Lnet/minecraft/client/model/geom/ModelPart$Polygon;"
+  #457 = Class              #449          // "[Lnet/minecraft/client/model/geom/ModelPart$Vertex;"
+  #458 = Utf8               SourceFile
+  #459 = Utf8               ModelPart.java
+  #460 = Utf8               NestMembers
+  #461 = Utf8               BootstrapMethods
+  #462 = String             #463          // Can\'t find part \u0001
+  #463 = Utf8               Can\'t find part \u0001
+  #464 = MethodType         #209          //  (Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+  #465 = MethodHandle       6:#466        // REF_invokeStatic net/minecraft/client/model/geom/ModelPart.lambda$getExtentsForGui$0:(Ljava/util/function/Consumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+  #466 = Methodref          #7.#467       // net/minecraft/client/model/geom/ModelPart.lambda$getExtentsForGui$0:(Ljava/util/function/Consumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+  #467 = NameAndType        #443:#444     // lambda$getExtentsForGui$0:(Ljava/util/function/Consumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+  #468 = String             #469          // \u0001/
+  #469 = Utf8               \u0001/
+  #470 = MethodType         #307          //  (Ljava/lang/Object;Ljava/lang/Object;)V
+  #471 = MethodHandle       6:#472        // REF_invokeStatic net/minecraft/client/model/geom/ModelPart.lambda$visit$0:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #472 = Methodref          #7.#473       // net/minecraft/client/model/geom/ModelPart.lambda$visit$0:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #473 = NameAndType        #441:#442     // lambda$visit$0:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #474 = MethodType         #475          //  (Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #475 = Utf8               (Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #476 = MethodHandle       6:#477        // REF_invokeStatic net/minecraft/client/model/geom/ModelPart.lambda$getAllParts$0:(Ljava/util/List;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #477 = Methodref          #7.#478       // net/minecraft/client/model/geom/ModelPart.lambda$getAllParts$0:(Ljava/util/List;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #478 = NameAndType        #439:#440     // lambda$getAllParts$0:(Ljava/util/List;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  #479 = MethodHandle       9:#480        // REF_invokeInterface java/util/Map.putIfAbsent:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #480 = InterfaceMethodref #86.#481      // java/util/Map.putIfAbsent:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #481 = NameAndType        #482:#273     // putIfAbsent:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #482 = Utf8               putIfAbsent
+  #483 = MethodType         #94           //  (Ljava/lang/Object;)Ljava/lang/Object;
+  #484 = MethodHandle       9:#91         // REF_invokeInterface java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #485 = MethodType         #374          //  (Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+  #486 = String             #487          // \u0001\u0001
+  #487 = Utf8               \u0001\u0001
+  #488 = MethodHandle       6:#489        // REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #489 = Methodref          #490.#491     // java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #490 = Class              #492          // java/lang/invoke/StringConcatFactory
+  #491 = NameAndType        #99:#493      // makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #492 = Utf8               java/lang/invoke/StringConcatFactory
+  #493 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #494 = MethodHandle       6:#495        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #495 = Methodref          #496.#497     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #496 = Class              #498          // java/lang/invoke/LambdaMetafactory
+  #497 = NameAndType        #499:#500     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #498 = Utf8               java/lang/invoke/LambdaMetafactory
+  #499 = Utf8               metafactory
+  #500 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #501 = Utf8               InnerClasses
+  #502 = Utf8               Pose
+  #503 = Utf8               Visitor
+  #504 = Utf8               Cube
+  #505 = Utf8               Entry
+  #506 = Utf8               Polygon
+  #507 = Utf8               Vertex
+  #508 = Class              #509          // java/lang/invoke/MethodHandles$Lookup
+  #509 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #510 = Class              #511          // java/lang/invoke/MethodHandles
+  #511 = Utf8               java/lang/invoke/MethodHandles
+  #512 = Utf8               Lookup
+{
+  public static final float DEFAULT_SCALE;
+    descriptor: F
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: float 1.0f
+
+  public float x;
+    descriptor: F
+    flags: (0x0001) ACC_PUBLIC
+
+  public float y;
+    descriptor: F
+    flags: (0x0001) ACC_PUBLIC
+
+  public float z;
+    descriptor: F
+    flags: (0x0001) ACC_PUBLIC
+
+  public float xRot;
+    descriptor: F
+    flags: (0x0001) ACC_PUBLIC
+
+  public float yRot;
+    descriptor: F
+    flags: (0x0001) ACC_PUBLIC
+
+  public float zRot;
+    descriptor: F
+    flags: (0x0001) ACC_PUBLIC
+
+  public float xScale;
+    descriptor: F
+    flags: (0x0001) ACC_PUBLIC
+
+  public float yScale;
+    descriptor: F
+    flags: (0x0001) ACC_PUBLIC
+
+  public float zScale;
+    descriptor: F
+    flags: (0x0001) ACC_PUBLIC
+
+  public boolean visible;
+    descriptor: Z
+    flags: (0x0001) ACC_PUBLIC
+
+  public boolean skipDraw;
+    descriptor: Z
+    flags: (0x0001) ACC_PUBLIC
+
+  private final java.util.List<net.minecraft.client.model.geom.ModelPart$Cube> cubes;
+    descriptor: Ljava/util/List;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+    Signature: #353                         // Ljava/util/List<Lnet/minecraft/client/model/geom/ModelPart$Cube;>;
+
+  private final java.util.Map<java.lang.String, net.minecraft.client.model.geom.ModelPart> children;
+    descriptor: Ljava/util/Map;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+    Signature: #354                         // Ljava/util/Map<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+
+  private net.minecraft.client.model.geom.PartPose initialPose;
+    descriptor: Lnet/minecraft/client/model/geom/PartPose;
+    flags: (0x0002) ACC_PRIVATE
+
+  public net.minecraft.client.model.geom.ModelPart(java.util.List<net.minecraft.client.model.geom.ModelPart$Cube>, java.util.Map<java.lang.String, net.minecraft.client.model.geom.ModelPart>);
+    descriptor: (Ljava/util/List;Ljava/util/Map;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=3
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: fconst_1
+         6: putfield      #9                  // Field xScale:F
+         9: aload_0
+        10: fconst_1
+        11: putfield      #13                 // Field yScale:F
+        14: aload_0
+        15: fconst_1
+        16: putfield      #16                 // Field zScale:F
+        19: aload_0
+        20: iconst_1
+        21: putfield      #19                 // Field visible:Z
+        24: aload_0
+        25: getstatic     #23                 // Field net/minecraft/client/model/geom/PartPose.ZERO:Lnet/minecraft/client/model/geom/PartPose;
+        28: putfield      #29                 // Field initialPose:Lnet/minecraft/client/model/geom/PartPose;
+        31: aload_0
+        32: aload_1
+        33: putfield      #32                 // Field cubes:Ljava/util/List;
+        36: aload_0
+        37: aload_2
+        38: putfield      #36                 // Field children:Ljava/util/Map;
+        41: return
+      LineNumberTable:
+        line 46: 0
+        line 35: 4
+        line 36: 9
+        line 37: 14
+        line 39: 19
+        line 44: 24
+        line 47: 31
+        line 48: 36
+        line 49: 41
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      42     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      42     1 cubes   Ljava/util/List;
+            0      42     2 children   Ljava/util/Map;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      42     1 cubes   Ljava/util/List<Lnet/minecraft/client/model/geom/ModelPart$Cube;>;
+            0      42     2 children   Ljava/util/Map<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+    MethodParameters:
+      Name                           Flags
+      cubes                          final
+      children                       final
+    Signature: #363                         // (Ljava/util/List<Lnet/minecraft/client/model/geom/ModelPart$Cube;>;Ljava/util/Map<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;)V
+
+  public net.minecraft.client.model.geom.PartPose storePose();
+    descriptor: ()Lnet/minecraft/client/model/geom/PartPose;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=6, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #40                 // Field x:F
+         4: aload_0
+         5: getfield      #43                 // Field y:F
+         8: aload_0
+         9: getfield      #46                 // Field z:F
+        12: aload_0
+        13: getfield      #49                 // Field xRot:F
+        16: aload_0
+        17: getfield      #52                 // Field yRot:F
+        20: aload_0
+        21: getfield      #55                 // Field zRot:F
+        24: invokestatic  #58                 // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+        27: areturn
+      LineNumberTable:
+        line 52: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      28     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+
+  public net.minecraft.client.model.geom.PartPose getInitialPose();
+    descriptor: ()Lnet/minecraft/client/model/geom/PartPose;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #29                 // Field initialPose:Lnet/minecraft/client/model/geom/PartPose;
+         4: areturn
+      LineNumberTable:
+        line 56: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+
+  public void setInitialPose(net.minecraft.client.model.geom.PartPose);
+    descriptor: (Lnet/minecraft/client/model/geom/PartPose;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #29                 // Field initialPose:Lnet/minecraft/client/model/geom/PartPose;
+         5: return
+      LineNumberTable:
+        line 60: 0
+        line 61: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       6     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0       6     1 initialPose   Lnet/minecraft/client/model/geom/PartPose;
+    MethodParameters:
+      Name                           Flags
+      initialPose                    final
+
+  public void resetPose();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: aload_0
+         2: getfield      #29                 // Field initialPose:Lnet/minecraft/client/model/geom/PartPose;
+         5: invokevirtual #62                 // Method loadPose:(Lnet/minecraft/client/model/geom/PartPose;)V
+         8: return
+      LineNumberTable:
+        line 64: 0
+        line 65: 8
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+
+  public void loadPose(net.minecraft.client.model.geom.PartPose);
+    descriptor: (Lnet/minecraft/client/model/geom/PartPose;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #66                 // Method net/minecraft/client/model/geom/PartPose.x:()F
+         5: putfield      #40                 // Field x:F
+         8: aload_0
+         9: aload_1
+        10: invokevirtual #69                 // Method net/minecraft/client/model/geom/PartPose.y:()F
+        13: putfield      #43                 // Field y:F
+        16: aload_0
+        17: aload_1
+        18: invokevirtual #71                 // Method net/minecraft/client/model/geom/PartPose.z:()F
+        21: putfield      #46                 // Field z:F
+        24: aload_0
+        25: aload_1
+        26: invokevirtual #73                 // Method net/minecraft/client/model/geom/PartPose.xRot:()F
+        29: putfield      #49                 // Field xRot:F
+        32: aload_0
+        33: aload_1
+        34: invokevirtual #75                 // Method net/minecraft/client/model/geom/PartPose.yRot:()F
+        37: putfield      #52                 // Field yRot:F
+        40: aload_0
+        41: aload_1
+        42: invokevirtual #77                 // Method net/minecraft/client/model/geom/PartPose.zRot:()F
+        45: putfield      #55                 // Field zRot:F
+        48: aload_0
+        49: aload_1
+        50: invokevirtual #79                 // Method net/minecraft/client/model/geom/PartPose.xScale:()F
+        53: putfield      #9                  // Field xScale:F
+        56: aload_0
+        57: aload_1
+        58: invokevirtual #81                 // Method net/minecraft/client/model/geom/PartPose.yScale:()F
+        61: putfield      #13                 // Field yScale:F
+        64: aload_0
+        65: aload_1
+        66: invokevirtual #83                 // Method net/minecraft/client/model/geom/PartPose.zScale:()F
+        69: putfield      #16                 // Field zScale:F
+        72: return
+      LineNumberTable:
+        line 68: 0
+        line 69: 8
+        line 70: 16
+        line 71: 24
+        line 72: 32
+        line 73: 40
+        line 74: 48
+        line 75: 56
+        line 76: 64
+        line 77: 72
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      73     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      73     1  pose   Lnet/minecraft/client/model/geom/PartPose;
+    MethodParameters:
+      Name                           Flags
+      pose                           final
+
+  public boolean hasChild(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #36                 // Field children:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #85,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        10: ireturn
+      LineNumberTable:
+        line 80: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      11     1  name   Ljava/lang/String;
+    MethodParameters:
+      Name                           Flags
+      name                           final
+
+  public net.minecraft.client.model.geom.ModelPart getChild(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #36                 // Field children:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #91,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #7                  // class net/minecraft/client/model/geom/ModelPart
+        13: astore_2
+        14: aload_2
+        15: ifnonnull     32
+        18: new           #95                 // class java/util/NoSuchElementException
+        21: dup
+        22: aload_1
+        23: invokedynamic #97,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        28: invokespecial #101                // Method java/util/NoSuchElementException."<init>":(Ljava/lang/String;)V
+        31: athrow
+        32: aload_2
+        33: areturn
+      LineNumberTable:
+        line 84: 0
+        line 85: 14
+        line 86: 18
+        line 88: 32
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      34     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      34     1  name   Ljava/lang/String;
+           14      20     2 result   Lnet/minecraft/client/model/geom/ModelPart;
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 32
+          locals = [ class net/minecraft/client/model/geom/ModelPart ]
+    MethodParameters:
+      Name                           Flags
+      name                           final
+
+  public void setPos(float, float, float);
+    descriptor: (FFF)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=4, args_size=4
+         0: aload_0
+         1: fload_1
+         2: putfield      #40                 // Field x:F
+         5: aload_0
+         6: fload_2
+         7: putfield      #43                 // Field y:F
+        10: aload_0
+        11: fload_3
+        12: putfield      #46                 // Field z:F
+        15: return
+      LineNumberTable:
+        line 92: 0
+        line 93: 5
+        line 94: 10
+        line 95: 15
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      16     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      16     1     x   F
+            0      16     2     y   F
+            0      16     3     z   F
+    MethodParameters:
+      Name                           Flags
+      x                              final
+      y                              final
+      z                              final
+
+  public void setRotation(float, float, float);
+    descriptor: (FFF)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=4, args_size=4
+         0: aload_0
+         1: fload_1
+         2: putfield      #49                 // Field xRot:F
+         5: aload_0
+         6: fload_2
+         7: putfield      #52                 // Field yRot:F
+        10: aload_0
+        11: fload_3
+        12: putfield      #55                 // Field zRot:F
+        15: return
+      LineNumberTable:
+        line 98: 0
+        line 99: 5
+        line 100: 10
+        line 101: 15
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      16     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      16     1  xRot   F
+            0      16     2  yRot   F
+            0      16     3  zRot   F
+    MethodParameters:
+      Name                           Flags
+      xRot                           final
+      yRot                           final
+      zRot                           final
+
+  public void render(com.mojang.blaze3d.vertex.PoseStack, com.mojang.blaze3d.vertex.VertexConsumer, int, int);
+    descriptor: (Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=6, locals=5, args_size=5
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: iload         4
+         6: iconst_m1
+         7: invokevirtual #106                // Method render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+        10: return
+      LineNumberTable:
+        line 104: 0
+        line 105: 10
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      11     1 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0      11     2 buffer   Lcom/mojang/blaze3d/vertex/VertexConsumer;
+            0      11     3 lightCoords   I
+            0      11     4 overlayCoords   I
+    MethodParameters:
+      Name                           Flags
+      poseStack                      final
+      buffer                         final
+      lightCoords                    final
+      overlayCoords                  final
+
+  public void render(com.mojang.blaze3d.vertex.PoseStack, com.mojang.blaze3d.vertex.VertexConsumer, int, int, int);
+    descriptor: (Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=6, locals=8, args_size=6
+         0: aload_0
+         1: getfield      #19                 // Field visible:Z
+         4: ifne          8
+         7: return
+         8: aload_0
+         9: getfield      #32                 // Field cubes:Ljava/util/List;
+        12: invokeinterface #110,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        17: ifeq          33
+        20: aload_0
+        21: getfield      #36                 // Field children:Ljava/util/Map;
+        24: invokeinterface #116,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+        29: ifeq          33
+        32: return
+        33: aload_1
+        34: invokevirtual #117                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        37: aload_0
+        38: aload_1
+        39: invokevirtual #122                // Method translateAndRotate:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+        42: aload_0
+        43: getfield      #126                // Field skipDraw:Z
+        46: ifne          63
+        49: aload_0
+        50: aload_1
+        51: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+        54: aload_2
+        55: iload_3
+        56: iload         4
+        58: iload         5
+        60: invokevirtual #133                // Method compile:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+        63: aload_0
+        64: getfield      #36                 // Field children:Ljava/util/Map;
+        67: invokeinterface #137,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        72: invokeinterface #141,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        77: astore        6
+        79: aload         6
+        81: invokeinterface #147,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        86: ifeq          116
+        89: aload         6
+        91: invokeinterface #152,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        96: checkcast     #7                  // class net/minecraft/client/model/geom/ModelPart
+        99: astore        7
+       101: aload         7
+       103: aload_1
+       104: aload_2
+       105: iload_3
+       106: iload         4
+       108: iload         5
+       110: invokevirtual #106                // Method render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+       113: goto          79
+       116: aload_1
+       117: invokevirtual #156                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       120: return
+      LineNumberTable:
+        line 108: 0
+        line 109: 7
+        line 111: 8
+        line 112: 32
+        line 115: 33
+        line 116: 37
+        line 118: 42
+        line 119: 49
+        line 122: 63
+        line 123: 101
+        line 124: 113
+        line 126: 116
+        line 127: 120
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          101      12     7 child   Lnet/minecraft/client/model/geom/ModelPart;
+            0     121     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0     121     1 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0     121     2 buffer   Lcom/mojang/blaze3d/vertex/VertexConsumer;
+            0     121     3 lightCoords   I
+            0     121     4 overlayCoords   I
+            0     121     5 color   I
+      StackMapTable: number_of_entries = 5
+        frame_type = 8 /* same */
+        frame_type = 24 /* same */
+        frame_type = 29 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 15
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 36
+    MethodParameters:
+      Name                           Flags
+      poseStack                      final
+      buffer                         final
+      lightCoords                    final
+      overlayCoords                  final
+      color                          final
+
+  public void rotateBy(org.joml.Quaternionf);
+    descriptor: (Lorg/joml/Quaternionf;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=5, args_size=2
+         0: new           #159                // class org/joml/Matrix3f
+         3: dup
+         4: invokespecial #161                // Method org/joml/Matrix3f."<init>":()V
+         7: aload_0
+         8: getfield      #55                 // Field zRot:F
+        11: aload_0
+        12: getfield      #52                 // Field yRot:F
+        15: aload_0
+        16: getfield      #49                 // Field xRot:F
+        19: invokevirtual #162                // Method org/joml/Matrix3f.rotationZYX:(FFF)Lorg/joml/Matrix3f;
+        22: astore_2
+        23: aload_2
+        24: aload_1
+        25: invokevirtual #166                // Method org/joml/Matrix3f.rotate:(Lorg/joml/Quaternionfc;)Lorg/joml/Matrix3f;
+        28: astore_3
+        29: aload_3
+        30: new           #170                // class org/joml/Vector3f
+        33: dup
+        34: invokespecial #172                // Method org/joml/Vector3f."<init>":()V
+        37: invokevirtual #173                // Method org/joml/Matrix3f.getEulerAnglesZYX:(Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+        40: astore        4
+        42: aload_0
+        43: aload         4
+        45: getfield      #177                // Field org/joml/Vector3f.x:F
+        48: aload         4
+        50: getfield      #178                // Field org/joml/Vector3f.y:F
+        53: aload         4
+        55: getfield      #179                // Field org/joml/Vector3f.z:F
+        58: invokevirtual #180                // Method setRotation:(FFF)V
+        61: return
+      LineNumberTable:
+        line 130: 0
+        line 131: 23
+        line 132: 29
+        line 133: 42
+        line 134: 61
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      62     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      62     1 rotation   Lorg/joml/Quaternionf;
+           23      39     2 oldRotation   Lorg/joml/Matrix3f;
+           29      33     3 newRotation   Lorg/joml/Matrix3f;
+           42      20     4 newAngles   Lorg/joml/Vector3f;
+    MethodParameters:
+      Name                           Flags
+      rotation                       final
+
+  public void getExtentsForGui(com.mojang.blaze3d.vertex.PoseStack, java.util.function.Consumer<org.joml.Vector3fc>);
+    descriptor: (Lcom/mojang/blaze3d/vertex/PoseStack;Ljava/util/function/Consumer;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokedynamic #184,  0            // InvokeDynamic #1:visit:(Ljava/util/function/Consumer;)Lnet/minecraft/client/model/geom/ModelPart$Visitor;
+         8: invokevirtual #188                // Method visit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;)V
+        11: return
+      LineNumberTable:
+        line 142: 0
+        line 153: 11
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      12     1 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0      12     2 output   Ljava/util/function/Consumer;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      12     2 output   Ljava/util/function/Consumer<Lorg/joml/Vector3fc;>;
+    MethodParameters:
+      Name                           Flags
+      poseStack                      final
+      output                         final
+    Signature: #402                         // (Lcom/mojang/blaze3d/vertex/PoseStack;Ljava/util/function/Consumer<Lorg/joml/Vector3fc;>;)V
+
+  public void visit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.model.geom.ModelPart$Visitor);
+    descriptor: (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: ldc           #191                // String
+         5: invokevirtual #193                // Method visit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)V
+         8: return
+      LineNumberTable:
+        line 156: 0
+        line 157: 8
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0       9     1 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0       9     2 visitor   Lnet/minecraft/client/model/geom/ModelPart$Visitor;
+    MethodParameters:
+      Name                           Flags
+      poseStack                      final
+      visitor                        final
+
+  private void visit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.model.geom.ModelPart$Visitor, java.lang.String);
+    descriptor: (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=6, locals=6, args_size=4
+         0: aload_0
+         1: getfield      #32                 // Field cubes:Ljava/util/List;
+         4: invokeinterface #110,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+         9: ifeq          25
+        12: aload_0
+        13: getfield      #36                 // Field children:Ljava/util/Map;
+        16: invokeinterface #116,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+        21: ifeq          25
+        24: return
+        25: aload_1
+        26: invokevirtual #117                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        29: aload_0
+        30: aload_1
+        31: invokevirtual #122                // Method translateAndRotate:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+        34: aload_1
+        35: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+        38: astore        4
+        40: iconst_0
+        41: istore        5
+        43: iload         5
+        45: aload_0
+        46: getfield      #32                 // Field cubes:Ljava/util/List;
+        49: invokeinterface #196,  1          // InterfaceMethod java/util/List.size:()I
+        54: if_icmpge     88
+        57: aload_2
+        58: aload         4
+        60: aload_3
+        61: iload         5
+        63: aload_0
+        64: getfield      #32                 // Field cubes:Ljava/util/List;
+        67: iload         5
+        69: invokeinterface #200,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        74: checkcast     #203                // class net/minecraft/client/model/geom/ModelPart$Cube
+        77: invokeinterface #205,  5          // InterfaceMethod net/minecraft/client/model/geom/ModelPart$Visitor.visit:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+        82: iinc          5, 1
+        85: goto          43
+        88: aload_3
+        89: invokedynamic #210,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        94: astore        5
+        96: aload_0
+        97: getfield      #36                 // Field children:Ljava/util/Map;
+       100: aload_1
+       101: aload_2
+       102: aload         5
+       104: invokedynamic #211,  0            // InvokeDynamic #3:accept:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)Ljava/util/function/BiConsumer;
+       109: invokeinterface #215,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+       114: aload_1
+       115: invokevirtual #156                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       118: return
+      LineNumberTable:
+        line 160: 0
+        line 161: 24
+        line 164: 25
+        line 165: 29
+        line 167: 34
+        line 168: 40
+        line 169: 57
+        line 168: 82
+        line 172: 88
+        line 173: 96
+        line 177: 114
+        line 178: 118
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           43      45     5     i   I
+            0     119     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0     119     1 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0     119     2 visitor   Lnet/minecraft/client/model/geom/ModelPart$Visitor;
+            0     119     3  path   Ljava/lang/String;
+           40      79     4  pose   Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+           96      23     5 childPath   Ljava/lang/String;
+      StackMapTable: number_of_entries = 3
+        frame_type = 25 /* same */
+        frame_type = 253 /* append */
+          offset_delta = 17
+          locals = [ class com/mojang/blaze3d/vertex/PoseStack$Pose, int ]
+        frame_type = 250 /* chop */
+          offset_delta = 44
+    MethodParameters:
+      Name                           Flags
+      poseStack                      final
+      visitor                        final
+      path                           final
+
+  public void translateAndRotate(com.mojang.blaze3d.vertex.PoseStack);
+    descriptor: (Lcom/mojang/blaze3d/vertex/PoseStack;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=2, args_size=2
+         0: aload_1
+         1: aload_0
+         2: getfield      #40                 // Field x:F
+         5: ldc           #219                // float 16.0f
+         7: fdiv
+         8: aload_0
+         9: getfield      #43                 // Field y:F
+        12: ldc           #219                // float 16.0f
+        14: fdiv
+        15: aload_0
+        16: getfield      #46                 // Field z:F
+        19: ldc           #219                // float 16.0f
+        21: fdiv
+        22: invokevirtual #220                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        25: aload_0
+        26: getfield      #49                 // Field xRot:F
+        29: fconst_0
+        30: fcmpl
+        31: ifne          52
+        34: aload_0
+        35: getfield      #52                 // Field yRot:F
+        38: fconst_0
+        39: fcmpl
+        40: ifne          52
+        43: aload_0
+        44: getfield      #55                 // Field zRot:F
+        47: fconst_0
+        48: fcmpl
+        49: ifeq          78
+        52: aload_1
+        53: new           #223                // class org/joml/Quaternionf
+        56: dup
+        57: invokespecial #225                // Method org/joml/Quaternionf."<init>":()V
+        60: aload_0
+        61: getfield      #55                 // Field zRot:F
+        64: aload_0
+        65: getfield      #52                 // Field yRot:F
+        68: aload_0
+        69: getfield      #49                 // Field xRot:F
+        72: invokevirtual #226                // Method org/joml/Quaternionf.rotationZYX:(FFF)Lorg/joml/Quaternionf;
+        75: invokevirtual #229                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        78: aload_0
+        79: getfield      #9                  // Field xScale:F
+        82: fconst_1
+        83: fcmpl
+        84: ifne          105
+        87: aload_0
+        88: getfield      #13                 // Field yScale:F
+        91: fconst_1
+        92: fcmpl
+        93: ifne          105
+        96: aload_0
+        97: getfield      #16                 // Field zScale:F
+       100: fconst_1
+       101: fcmpl
+       102: ifeq          121
+       105: aload_1
+       106: aload_0
+       107: getfield      #9                  // Field xScale:F
+       110: aload_0
+       111: getfield      #13                 // Field yScale:F
+       114: aload_0
+       115: getfield      #16                 // Field zScale:F
+       118: invokevirtual #233                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+       121: return
+      LineNumberTable:
+        line 181: 0
+        line 182: 25
+        line 183: 52
+        line 185: 78
+        line 186: 105
+        line 188: 121
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     122     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0     122     1 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+      StackMapTable: number_of_entries = 4
+        frame_type = 52 /* same */
+        frame_type = 25 /* same */
+        frame_type = 26 /* same */
+        frame_type = 15 /* same */
+    MethodParameters:
+      Name                           Flags
+      poseStack                      final
+
+  private void compile(com.mojang.blaze3d.vertex.PoseStack$Pose, com.mojang.blaze3d.vertex.VertexConsumer, int, int, int);
+    descriptor: (Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=6, locals=8, args_size=6
+         0: aload_0
+         1: getfield      #32                 // Field cubes:Ljava/util/List;
+         4: invokeinterface #236,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore        6
+        11: aload         6
+        13: invokeinterface #147,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        18: ifeq          48
+        21: aload         6
+        23: invokeinterface #152,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        28: checkcast     #203                // class net/minecraft/client/model/geom/ModelPart$Cube
+        31: astore        7
+        33: aload         7
+        35: aload_1
+        36: aload_2
+        37: iload_3
+        38: iload         4
+        40: iload         5
+        42: invokevirtual #237                // Method net/minecraft/client/model/geom/ModelPart$Cube.compile:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+        45: goto          11
+        48: return
+      LineNumberTable:
+        line 191: 0
+        line 192: 33
+        line 193: 45
+        line 194: 48
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           33      12     7  cube   Lnet/minecraft/client/model/geom/ModelPart$Cube;
+            0      49     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      49     1  pose   Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+            0      49     2 builder   Lcom/mojang/blaze3d/vertex/VertexConsumer;
+            0      49     3 lightCoords   I
+            0      49     4 overlayCoords   I
+            0      49     5 color   I
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 11
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 36
+    MethodParameters:
+      Name                           Flags
+      pose                           final
+      builder                        final
+      lightCoords                    final
+      overlayCoords                  final
+      color                          final
+
+  public net.minecraft.client.model.geom.ModelPart$Cube getRandomCube(net.minecraft.util.RandomSource);
+    descriptor: (Lnet/minecraft/util/RandomSource;)Lnet/minecraft/client/model/geom/ModelPart$Cube;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #32                 // Field cubes:Ljava/util/List;
+         4: aload_1
+         5: invokestatic  #238                // Method net/minecraft/util/Util.getRandom:(Ljava/util/List;Lnet/minecraft/util/RandomSource;)Ljava/lang/Object;
+         8: checkcast     #203                // class net/minecraft/client/model/geom/ModelPart$Cube
+        11: areturn
+      LineNumberTable:
+        line 197: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      12     1 random   Lnet/minecraft/util/RandomSource;
+    MethodParameters:
+      Name                           Flags
+      random                         final
+
+  public boolean isEmpty();
+    descriptor: ()Z
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #32                 // Field cubes:Ljava/util/List;
+         4: invokeinterface #110,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+         9: ireturn
+      LineNumberTable:
+        line 201: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+
+  public void offsetPos(org.joml.Vector3f);
+    descriptor: (Lorg/joml/Vector3f;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: dup
+         2: getfield      #40                 // Field x:F
+         5: aload_1
+         6: invokevirtual #244                // Method org/joml/Vector3f.x:()F
+         9: fadd
+        10: putfield      #40                 // Field x:F
+        13: aload_0
+        14: dup
+        15: getfield      #43                 // Field y:F
+        18: aload_1
+        19: invokevirtual #245                // Method org/joml/Vector3f.y:()F
+        22: fadd
+        23: putfield      #43                 // Field y:F
+        26: aload_0
+        27: dup
+        28: getfield      #46                 // Field z:F
+        31: aload_1
+        32: invokevirtual #246                // Method org/joml/Vector3f.z:()F
+        35: fadd
+        36: putfield      #46                 // Field z:F
+        39: return
+      LineNumberTable:
+        line 205: 0
+        line 206: 13
+        line 207: 26
+        line 208: 39
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      40     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      40     1 offset   Lorg/joml/Vector3f;
+    MethodParameters:
+      Name                           Flags
+      offset                         final
+
+  public void offsetRotation(org.joml.Vector3f);
+    descriptor: (Lorg/joml/Vector3f;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: dup
+         2: getfield      #49                 // Field xRot:F
+         5: aload_1
+         6: invokevirtual #244                // Method org/joml/Vector3f.x:()F
+         9: fadd
+        10: putfield      #49                 // Field xRot:F
+        13: aload_0
+        14: dup
+        15: getfield      #52                 // Field yRot:F
+        18: aload_1
+        19: invokevirtual #245                // Method org/joml/Vector3f.y:()F
+        22: fadd
+        23: putfield      #52                 // Field yRot:F
+        26: aload_0
+        27: dup
+        28: getfield      #55                 // Field zRot:F
+        31: aload_1
+        32: invokevirtual #246                // Method org/joml/Vector3f.z:()F
+        35: fadd
+        36: putfield      #55                 // Field zRot:F
+        39: return
+      LineNumberTable:
+        line 211: 0
+        line 212: 13
+        line 213: 26
+        line 214: 39
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      40     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      40     1 offset   Lorg/joml/Vector3f;
+    MethodParameters:
+      Name                           Flags
+      offset                         final
+
+  public void offsetScale(org.joml.Vector3f);
+    descriptor: (Lorg/joml/Vector3f;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: dup
+         2: getfield      #9                  // Field xScale:F
+         5: aload_1
+         6: invokevirtual #244                // Method org/joml/Vector3f.x:()F
+         9: fadd
+        10: putfield      #9                  // Field xScale:F
+        13: aload_0
+        14: dup
+        15: getfield      #13                 // Field yScale:F
+        18: aload_1
+        19: invokevirtual #245                // Method org/joml/Vector3f.y:()F
+        22: fadd
+        23: putfield      #13                 // Field yScale:F
+        26: aload_0
+        27: dup
+        28: getfield      #16                 // Field zScale:F
+        31: aload_1
+        32: invokevirtual #246                // Method org/joml/Vector3f.z:()F
+        35: fadd
+        36: putfield      #16                 // Field zScale:F
+        39: return
+      LineNumberTable:
+        line 217: 0
+        line 218: 13
+        line 219: 26
+        line 220: 39
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      40     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0      40     1 offset   Lorg/joml/Vector3f;
+    MethodParameters:
+      Name                           Flags
+      offset                         final
+
+  public java.util.List<net.minecraft.client.model.geom.ModelPart> getAllParts();
+    descriptor: ()Ljava/util/List;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=1
+         0: new           #247                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #249                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_1
+         9: aload_0
+        10: invokeinterface #250,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        15: pop
+        16: aload_0
+        17: aload_1
+        18: invokedynamic #253,  0            // InvokeDynamic #4:accept:(Ljava/util/List;)Ljava/util/function/BiConsumer;
+        23: invokevirtual #256                // Method addAllChildren:(Ljava/util/function/BiConsumer;)V
+        26: aload_1
+        27: invokestatic  #259                // InterfaceMethod java/util/List.copyOf:(Ljava/util/Collection;)Ljava/util/List;
+        30: areturn
+      LineNumberTable:
+        line 223: 0
+        line 224: 8
+        line 225: 16
+        line 226: 26
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      31     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            8      23     1 allParts   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            8      23     1 allParts   Ljava/util/List<Lnet/minecraft/client/model/geom/ModelPart;>;
+    Signature: #425                         // ()Ljava/util/List<Lnet/minecraft/client/model/geom/ModelPart;>;
+
+  public java.util.function.Function<java.lang.String, net.minecraft.client.model.geom.ModelPart> createPartLookup();
+    descriptor: ()Ljava/util/function/Function;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=1
+         0: new           #263                // class java/util/HashMap
+         3: dup
+         4: invokespecial #265                // Method java/util/HashMap."<init>":()V
+         7: astore_1
+         8: aload_1
+         9: ldc_w         #268                // String root
+        12: aload_0
+        13: invokeinterface #270,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        18: pop
+        19: aload_0
+        20: aload_1
+        21: dup
+        22: invokestatic  #274                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        25: pop
+        26: invokedynamic #279,  0            // InvokeDynamic #5:accept:(Ljava/util/Map;)Ljava/util/function/BiConsumer;
+        31: invokevirtual #256                // Method addAllChildren:(Ljava/util/function/BiConsumer;)V
+        34: aload_1
+        35: dup
+        36: invokestatic  #274                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        39: pop
+        40: invokedynamic #282,  0            // InvokeDynamic #6:apply:(Ljava/util/Map;)Ljava/util/function/Function;
+        45: areturn
+      LineNumberTable:
+        line 230: 0
+        line 231: 8
+        line 232: 19
+        line 233: 34
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      46     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            8      38     1 parts   Ljava/util/Map;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            8      38     1 parts   Ljava/util/Map<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+    Signature: #429                         // ()Ljava/util/function/Function<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+    RuntimeVisibleTypeAnnotations:
+      0: #431(): METHOD_RETURN, location=[TYPE_ARGUMENT(1)]
+        org.jspecify.annotations.Nullable
+
+  private void addAllChildren(java.util.function.BiConsumer<java.lang.String, net.minecraft.client.model.geom.ModelPart>);
+    descriptor: (Ljava/util/function/BiConsumer;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=4, args_size=2
+         0: aload_0
+         1: getfield      #36                 // Field children:Ljava/util/Map;
+         4: invokeinterface #286,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+         9: invokeinterface #290,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        14: astore_2
+        15: aload_2
+        16: invokeinterface #147,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        21: ifeq          61
+        24: aload_2
+        25: invokeinterface #152,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        30: checkcast     #293                // class java/util/Map$Entry
+        33: astore_3
+        34: aload_1
+        35: aload_3
+        36: invokeinterface #295,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        41: checkcast     #298                // class java/lang/String
+        44: aload_3
+        45: invokeinterface #300,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        50: checkcast     #7                  // class net/minecraft/client/model/geom/ModelPart
+        53: invokeinterface #303,  3          // InterfaceMethod java/util/function/BiConsumer.accept:(Ljava/lang/Object;Ljava/lang/Object;)V
+        58: goto          15
+        61: aload_0
+        62: getfield      #36                 // Field children:Ljava/util/Map;
+        65: invokeinterface #137,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        70: invokeinterface #141,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        75: astore_2
+        76: aload_2
+        77: invokeinterface #147,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        82: ifeq          103
+        85: aload_2
+        86: invokeinterface #152,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        91: checkcast     #7                  // class net/minecraft/client/model/geom/ModelPart
+        94: astore_3
+        95: aload_3
+        96: aload_1
+        97: invokevirtual #256                // Method addAllChildren:(Ljava/util/function/BiConsumer;)V
+       100: goto          76
+       103: return
+      LineNumberTable:
+        line 237: 0
+        line 238: 34
+        line 239: 58
+        line 240: 61
+        line 241: 95
+        line 242: 100
+        line 243: 103
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           34      24     3 entry   Ljava/util/Map$Entry;
+           95       5     3  part   Lnet/minecraft/client/model/geom/ModelPart;
+            0     104     0  this   Lnet/minecraft/client/model/geom/ModelPart;
+            0     104     1 output   Ljava/util/function/BiConsumer;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           34      24     3 entry   Ljava/util/Map$Entry<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+            0     104     1 output   Ljava/util/function/BiConsumer<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;
+      StackMapTable: number_of_entries = 4
+        frame_type = 252 /* append */
+          offset_delta = 15
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 45
+        frame_type = 252 /* append */
+          offset_delta = 14
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 26
+    MethodParameters:
+      Name                           Flags
+      output                         final
+    Signature: #438                         // (Ljava/util/function/BiConsumer<Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;>;)V
+
+  private static void lambda$getAllParts$0(java.util.List, java.lang.String, net.minecraft.client.model.geom.ModelPart);
+    descriptor: (Ljava/util/List;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=3, args_size=3
+         0: aload_0
+         1: aload_2
+         2: invokeinterface #250,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+         7: pop
+         8: return
+      LineNumberTable:
+        line 225: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 allParts   Ljava/util/List;
+            0       9     1  name   Ljava/lang/String;
+            0       9     2  part   Lnet/minecraft/client/model/geom/ModelPart;
+
+  private static void lambda$visit$0(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.model.geom.ModelPart$Visitor, java.lang.String, java.lang.String, net.minecraft.client.model.geom.ModelPart);
+    descriptor: (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=5, locals=5, args_size=5
+         0: aload         4
+         2: aload_0
+         3: aload_1
+         4: aload_2
+         5: aload_3
+         6: invokedynamic #308,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        11: invokevirtual #193                // Method visit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;)V
+        14: return
+      LineNumberTable:
+        line 174: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0      15     1 visitor   Lnet/minecraft/client/model/geom/ModelPart$Visitor;
+            0      15     2 childPath   Ljava/lang/String;
+            0      15     3  name   Ljava/lang/String;
+            0      15     4 child   Lnet/minecraft/client/model/geom/ModelPart;
+
+  private static void lambda$getExtentsForGui$0(java.util.function.Consumer, com.mojang.blaze3d.vertex.PoseStack$Pose, java.lang.String, int, net.minecraft.client.model.geom.ModelPart$Cube);
+    descriptor: (Ljava/util/function/Consumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=6, locals=17, args_size=5
+         0: aload         4
+         2: getfield      #311                // Field net/minecraft/client/model/geom/ModelPart$Cube.polygons:[Lnet/minecraft/client/model/geom/ModelPart$Polygon;
+         5: astore        5
+         7: aload         5
+         9: arraylength
+        10: istore        6
+        12: iconst_0
+        13: istore        7
+        15: iload         7
+        17: iload         6
+        19: if_icmpge     121
+        22: aload         5
+        24: iload         7
+        26: aaload
+        27: astore        8
+        29: aload         8
+        31: invokevirtual #315                // Method net/minecraft/client/model/geom/ModelPart$Polygon.vertices:()[Lnet/minecraft/client/model/geom/ModelPart$Vertex;
+        34: astore        9
+        36: aload         9
+        38: arraylength
+        39: istore        10
+        41: iconst_0
+        42: istore        11
+        44: iload         11
+        46: iload         10
+        48: if_icmpge     115
+        51: aload         9
+        53: iload         11
+        55: aaload
+        56: astore        12
+        58: aload         12
+        60: invokevirtual #321                // Method net/minecraft/client/model/geom/ModelPart$Vertex.worldX:()F
+        63: fstore        13
+        65: aload         12
+        67: invokevirtual #326                // Method net/minecraft/client/model/geom/ModelPart$Vertex.worldY:()F
+        70: fstore        14
+        72: aload         12
+        74: invokevirtual #329                // Method net/minecraft/client/model/geom/ModelPart$Vertex.worldZ:()F
+        77: fstore        15
+        79: aload_1
+        80: invokevirtual #332                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+        83: fload         13
+        85: fload         14
+        87: fload         15
+        89: new           #170                // class org/joml/Vector3f
+        92: dup
+        93: invokespecial #172                // Method org/joml/Vector3f."<init>":()V
+        96: invokevirtual #338                // Method org/joml/Matrix4f.transformPosition:(FFFLorg/joml/Vector3f;)Lorg/joml/Vector3f;
+        99: astore        16
+       101: aload_0
+       102: aload         16
+       104: invokeinterface #344,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       109: iinc          11, 1
+       112: goto          44
+       115: iinc          7, 1
+       118: goto          15
+       121: return
+      LineNumberTable:
+        line 143: 0
+        line 144: 29
+        line 145: 58
+        line 146: 65
+        line 147: 72
+        line 148: 79
+        line 149: 101
+        line 144: 109
+        line 143: 115
+        line 152: 121
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           65      44    13     x   F
+           72      37    14     y   F
+           79      30    15     z   F
+          101       8    16   pos   Lorg/joml/Vector3f;
+           58      51    12 vertex   Lnet/minecraft/client/model/geom/ModelPart$Vertex;
+           36      79     9  arr$   [Lnet/minecraft/client/model/geom/ModelPart$Vertex;
+           41      74    10  len$   I
+           44      71    11    i$   I
+           29      86     8 polygon   Lnet/minecraft/client/model/geom/ModelPart$Polygon;
+            7     114     5  arr$   [Lnet/minecraft/client/model/geom/ModelPart$Polygon;
+           12     109     6  len$   I
+           15     106     7    i$   I
+            0     122     0 output   Ljava/util/function/Consumer;
+            0     122     1  pose   Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+            0     122     2 partPath   Ljava/lang/String;
+            0     122     3 cubeIndex   I
+            0     122     4  cube   Lnet/minecraft/client/model/geom/ModelPart$Cube;
+      StackMapTable: number_of_entries = 4
+        frame_type = 254 /* append */
+          offset_delta = 15
+          locals = [ class "[Lnet/minecraft/client/model/geom/ModelPart$Polygon;", int, int ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 28
+          locals = [ class java/util/function/Consumer, class com/mojang/blaze3d/vertex/PoseStack$Pose, class java/lang/String, int, class net/minecraft/client/model/geom/ModelPart$Cube, class "[Lnet/minecraft/client/model/geom/ModelPart$Polygon;", int, int, class net/minecraft/client/model/geom/ModelPart$Polygon, class "[Lnet/minecraft/client/model/geom/ModelPart$Vertex;", int, int ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 70
+          locals = [ class java/util/function/Consumer, class com/mojang/blaze3d/vertex/PoseStack$Pose, class java/lang/String, int, class net/minecraft/client/model/geom/ModelPart$Cube, class "[Lnet/minecraft/client/model/geom/ModelPart$Polygon;", int, int ]
+          stack = []
+        frame_type = 248 /* chop */
+          offset_delta = 5
+}
+SourceFile: "ModelPart.java"
+NestMembers:
+  net/minecraft/client/model/geom/ModelPart$Vertex
+  net/minecraft/client/model/geom/ModelPart$Polygon
+  net/minecraft/client/model/geom/ModelPart$Cube
+  net/minecraft/client/model/geom/ModelPart$Visitor
+BootstrapMethods:
+  0: #488 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #462 Can\'t find part \u0001
+  1: #494 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #464 (Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+      #465 REF_invokeStatic net/minecraft/client/model/geom/ModelPart.lambda$getExtentsForGui$0:(Ljava/util/function/Consumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+      #464 (Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Ljava/lang/String;ILnet/minecraft/client/model/geom/ModelPart$Cube;)V
+  2: #488 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #468 \u0001/
+  3: #494 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #470 (Ljava/lang/Object;Ljava/lang/Object;)V
+      #471 REF_invokeStatic net/minecraft/client/model/geom/ModelPart.lambda$visit$0:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/model/geom/ModelPart$Visitor;Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+      #474 (Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  4: #494 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #470 (Ljava/lang/Object;Ljava/lang/Object;)V
+      #476 REF_invokeStatic net/minecraft/client/model/geom/ModelPart.lambda$getAllParts$0:(Ljava/util/List;Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+      #474 (Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  5: #494 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #470 (Ljava/lang/Object;Ljava/lang/Object;)V
+      #479 REF_invokeInterface java/util/Map.putIfAbsent:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      #474 (Ljava/lang/String;Lnet/minecraft/client/model/geom/ModelPart;)V
+  6: #494 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #483 (Ljava/lang/Object;)Ljava/lang/Object;
+      #484 REF_invokeInterface java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      #485 (Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+  7: #488 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #486 \u0001\u0001
+InnerClasses:
+  public static final #502= #333 of #118; // Pose=class com/mojang/blaze3d/vertex/PoseStack$Pose of class com/mojang/blaze3d/vertex/PoseStack
+  public static #503= #206 of #7;         // Visitor=class net/minecraft/client/model/geom/ModelPart$Visitor of class net/minecraft/client/model/geom/ModelPart
+  public static #504= #203 of #7;         // Cube=class net/minecraft/client/model/geom/ModelPart$Cube of class net/minecraft/client/model/geom/ModelPart
+  public static #505= #293 of #86;        // Entry=class java/util/Map$Entry of class java/util/Map
+  public static final #506= #316 of #7;   // Polygon=class net/minecraft/client/model/geom/ModelPart$Polygon of class net/minecraft/client/model/geom/ModelPart
+  public static final #507= #322 of #7;   // Vertex=class net/minecraft/client/model/geom/ModelPart$Vertex of class net/minecraft/client/model/geom/ModelPart
+  public static final #512= #508 of #510; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

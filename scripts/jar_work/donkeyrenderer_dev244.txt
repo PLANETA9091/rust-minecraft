@@ -1,0 +1,496 @@
+Classfile jar:file:///home/z/my-project/rust-minecraft/.mc2rs/classpath/client.jar!/net/minecraft/client/renderer/entity/DonkeyRenderer.class
+  Last modified Feb 1, 1980; size 6338 bytes
+  SHA-256 checksum 4030497cdf7b3dfea0b7623a94647fb1c90af7949eaf4761267e681abaa5cd62
+  Compiled from "DonkeyRenderer.java"
+public class net.minecraft.client.renderer.entity.DonkeyRenderer<T extends net.minecraft.world.entity.animal.equine.AbstractChestedHorse> extends net.minecraft.client.renderer.entity.AbstractHorseRenderer<T, net.minecraft.client.renderer.entity.state.DonkeyRenderState, net.minecraft.client.model.animal.equine.DonkeyModel>
+  minor version: 0
+  major version: 69
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #32                         // net/minecraft/client/renderer/entity/DonkeyRenderer
+  super_class: #23                        // net/minecraft/client/renderer/entity/AbstractHorseRenderer
+  interfaces: 0, fields: 2, methods: 10, attributes: 5
+Constant pool:
+    #1 = Class              #2            // net/minecraft/client/model/animal/equine/DonkeyModel
+    #2 = Utf8               net/minecraft/client/model/animal/equine/DonkeyModel
+    #3 = Fieldref           #4.#5         // net/minecraft/client/renderer/entity/DonkeyRenderer$Type.model:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+    #4 = Class              #6            // net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+    #5 = NameAndType        #7:#8         // model:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+    #6 = Utf8               net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+    #7 = Utf8               model
+    #8 = Utf8               Lnet/minecraft/client/model/geom/ModelLayerLocation;
+    #9 = Methodref          #10.#11       // net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+   #10 = Class              #12           // net/minecraft/client/renderer/entity/EntityRendererProvider$Context
+   #11 = NameAndType        #13:#14       // bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+   #12 = Utf8               net/minecraft/client/renderer/entity/EntityRendererProvider$Context
+   #13 = Utf8               bakeLayer
+   #14 = Utf8               (Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+   #15 = Methodref          #1.#16        // net/minecraft/client/model/animal/equine/DonkeyModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+   #16 = NameAndType        #17:#18       // "<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+   #17 = Utf8               <init>
+   #18 = Utf8               (Lnet/minecraft/client/model/geom/ModelPart;)V
+   #19 = Class              #20           // net/minecraft/client/model/animal/equine/BabyDonkeyModel
+   #20 = Utf8               net/minecraft/client/model/animal/equine/BabyDonkeyModel
+   #21 = Methodref          #19.#16       // net/minecraft/client/model/animal/equine/BabyDonkeyModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+   #22 = Methodref          #23.#24       // net/minecraft/client/renderer/entity/AbstractHorseRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+   #23 = Class              #25           // net/minecraft/client/renderer/entity/AbstractHorseRenderer
+   #24 = NameAndType        #17:#26       // "<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+   #25 = Utf8               net/minecraft/client/renderer/entity/AbstractHorseRenderer
+   #26 = Utf8               (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+   #27 = Fieldref           #4.#28        // net/minecraft/client/renderer/entity/DonkeyRenderer$Type.texture:Lnet/minecraft/resources/Identifier;
+   #28 = NameAndType        #29:#30       // texture:Lnet/minecraft/resources/Identifier;
+   #29 = Utf8               texture
+   #30 = Utf8               Lnet/minecraft/resources/Identifier;
+   #31 = Fieldref           #32.#33       // net/minecraft/client/renderer/entity/DonkeyRenderer.adultTexture:Lnet/minecraft/resources/Identifier;
+   #32 = Class              #34           // net/minecraft/client/renderer/entity/DonkeyRenderer
+   #33 = NameAndType        #35:#30       // adultTexture:Lnet/minecraft/resources/Identifier;
+   #34 = Utf8               net/minecraft/client/renderer/entity/DonkeyRenderer
+   #35 = Utf8               adultTexture
+   #36 = Fieldref           #32.#37       // net/minecraft/client/renderer/entity/DonkeyRenderer.babyTexture:Lnet/minecraft/resources/Identifier;
+   #37 = NameAndType        #38:#30       // babyTexture:Lnet/minecraft/resources/Identifier;
+   #38 = Utf8               babyTexture
+   #39 = Class              #40           // net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer
+   #40 = Utf8               net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer
+   #41 = Methodref          #10.#42       // net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getEquipmentRenderer:()Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+   #42 = NameAndType        #43:#44       // getEquipmentRenderer:()Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+   #43 = Utf8               getEquipmentRenderer
+   #44 = Utf8               ()Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+   #45 = InvokeDynamic      #0:#46        // #0:apply:()Ljava/util/function/Function;
+   #46 = NameAndType        #47:#48       // apply:()Ljava/util/function/Function;
+   #47 = Utf8               apply
+   #48 = Utf8               ()Ljava/util/function/Function;
+   #49 = Class              #50           // net/minecraft/client/model/animal/equine/EquineSaddleModel
+   #50 = Utf8               net/minecraft/client/model/animal/equine/EquineSaddleModel
+   #51 = Methodref          #49.#16       // net/minecraft/client/model/animal/equine/EquineSaddleModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+   #52 = Methodref          #39.#53       // net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Ljava/util/function/Function;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+   #53 = NameAndType        #17:#54       // "<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Ljava/util/function/Function;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+   #54 = Utf8               (Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Ljava/util/function/Function;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+   #55 = Methodref          #32.#56       // net/minecraft/client/renderer/entity/DonkeyRenderer.addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+   #56 = NameAndType        #57:#58       // addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+   #57 = Utf8               addLayer
+   #58 = Utf8               (Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+   #59 = Fieldref           #60.#61       // net/minecraft/client/renderer/entity/state/DonkeyRenderState.isBaby:Z
+   #60 = Class              #62           // net/minecraft/client/renderer/entity/state/DonkeyRenderState
+   #61 = NameAndType        #63:#64       // isBaby:Z
+   #62 = Utf8               net/minecraft/client/renderer/entity/state/DonkeyRenderState
+   #63 = Utf8               isBaby
+   #64 = Utf8               Z
+   #65 = Methodref          #60.#66       // net/minecraft/client/renderer/entity/state/DonkeyRenderState."<init>":()V
+   #66 = NameAndType        #17:#67       // "<init>":()V
+   #67 = Utf8               ()V
+   #68 = Methodref          #23.#69       // net/minecraft/client/renderer/entity/AbstractHorseRenderer.extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractHorse;Lnet/minecraft/client/renderer/entity/state/EquineRenderState;F)V
+   #69 = NameAndType        #70:#71       // extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractHorse;Lnet/minecraft/client/renderer/entity/state/EquineRenderState;F)V
+   #70 = Utf8               extractRenderState
+   #71 = Utf8               (Lnet/minecraft/world/entity/animal/equine/AbstractHorse;Lnet/minecraft/client/renderer/entity/state/EquineRenderState;F)V
+   #72 = Methodref          #73.#74       // net/minecraft/world/entity/animal/equine/AbstractChestedHorse.hasChest:()Z
+   #73 = Class              #75           // net/minecraft/world/entity/animal/equine/AbstractChestedHorse
+   #74 = NameAndType        #76:#77       // hasChest:()Z
+   #75 = Utf8               net/minecraft/world/entity/animal/equine/AbstractChestedHorse
+   #76 = Utf8               hasChest
+   #77 = Utf8               ()Z
+   #78 = Fieldref           #60.#79       // net/minecraft/client/renderer/entity/state/DonkeyRenderState.hasChest:Z
+   #79 = NameAndType        #76:#64       // hasChest:Z
+   #80 = Methodref          #32.#81       // net/minecraft/client/renderer/entity/DonkeyRenderer.extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+   #81 = NameAndType        #70:#82       // extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+   #82 = Utf8               (Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+   #83 = Methodref          #32.#84       // net/minecraft/client/renderer/entity/DonkeyRenderer.getTextureLocation:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/resources/Identifier;
+   #84 = NameAndType        #85:#86       // getTextureLocation:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/resources/Identifier;
+   #85 = Utf8               getTextureLocation
+   #86 = Utf8               (Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/resources/Identifier;
+   #87 = Methodref          #32.#88       // net/minecraft/client/renderer/entity/DonkeyRenderer.createRenderState:()Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+   #88 = NameAndType        #89:#90       // createRenderState:()Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+   #89 = Utf8               createRenderState
+   #90 = Utf8               ()Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+   #91 = Fieldref           #60.#92       // net/minecraft/client/renderer/entity/state/DonkeyRenderState.saddle:Lnet/minecraft/world/item/ItemStack;
+   #92 = NameAndType        #93:#94       // saddle:Lnet/minecraft/world/item/ItemStack;
+   #93 = Utf8               saddle
+   #94 = Utf8               Lnet/minecraft/world/item/ItemStack;
+   #95 = Utf8               (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;)V
+   #96 = Utf8               Code
+   #97 = Utf8               LineNumberTable
+   #98 = Utf8               LocalVariableTable
+   #99 = Utf8               this
+  #100 = Utf8               Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+  #101 = Utf8               context
+  #102 = Utf8               Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+  #103 = Utf8               saddleLayer
+  #104 = Utf8               Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;
+  #105 = Utf8               saddleModel
+  #106 = Utf8               adult
+  #107 = Utf8               Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+  #108 = Utf8               baby
+  #109 = Utf8               LocalVariableTypeTable
+  #110 = Utf8               Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+  #111 = Utf8               MethodParameters
+  #112 = Utf8               state
+  #113 = Utf8               Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+  #114 = Utf8               StackMapTable
+  #115 = Class              #116          // net/minecraft/resources/Identifier
+  #116 = Utf8               net/minecraft/resources/Identifier
+  #117 = Utf8               entity
+  #118 = Utf8               Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;
+  #119 = Utf8               partialTicks
+  #120 = Utf8               F
+  #121 = Utf8               TT;
+  #122 = Utf8               Signature
+  #123 = Utf8               (TT;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+  #124 = Utf8               (Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V
+  #125 = Utf8               (Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Lnet/minecraft/resources/Identifier;
+  #126 = Utf8               (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;F)V
+  #127 = Utf8               ()Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+  #128 = Utf8               lambda$new$0
+  #129 = Utf8               (Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/world/item/ItemStack;
+  #130 = Utf8               <T:Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;>Lnet/minecraft/client/renderer/entity/AbstractHorseRenderer<TT;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;Lnet/minecraft/client/model/animal/equine/DonkeyModel;>;
+  #131 = Utf8               SourceFile
+  #132 = Utf8               DonkeyRenderer.java
+  #133 = Utf8               NestMembers
+  #134 = Utf8               BootstrapMethods
+  #135 = MethodType         #136          //  (Ljava/lang/Object;)Ljava/lang/Object;
+  #136 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #137 = MethodHandle       6:#138        // REF_invokeStatic net/minecraft/client/renderer/entity/DonkeyRenderer.lambda$new$0:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/world/item/ItemStack;
+  #138 = Methodref          #32.#139      // net/minecraft/client/renderer/entity/DonkeyRenderer.lambda$new$0:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/world/item/ItemStack;
+  #139 = NameAndType        #128:#129     // lambda$new$0:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/world/item/ItemStack;
+  #140 = MethodType         #129          //  (Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/world/item/ItemStack;
+  #141 = MethodHandle       6:#142        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #142 = Methodref          #143.#144     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #143 = Class              #145          // java/lang/invoke/LambdaMetafactory
+  #144 = NameAndType        #146:#147     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #145 = Utf8               java/lang/invoke/LambdaMetafactory
+  #146 = Utf8               metafactory
+  #147 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #148 = Utf8               InnerClasses
+  #149 = Utf8               Type
+  #150 = Class              #151          // net/minecraft/client/renderer/entity/EntityRendererProvider
+  #151 = Utf8               net/minecraft/client/renderer/entity/EntityRendererProvider
+  #152 = Utf8               Context
+  #153 = Class              #154          // net/minecraft/client/resources/model/EquipmentClientInfo$LayerType
+  #154 = Utf8               net/minecraft/client/resources/model/EquipmentClientInfo$LayerType
+  #155 = Class              #156          // net/minecraft/client/resources/model/EquipmentClientInfo
+  #156 = Utf8               net/minecraft/client/resources/model/EquipmentClientInfo
+  #157 = Utf8               LayerType
+  #158 = Class              #159          // java/lang/invoke/MethodHandles$Lookup
+  #159 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #160 = Class              #161          // java/lang/invoke/MethodHandles
+  #161 = Utf8               java/lang/invoke/MethodHandles
+  #162 = Utf8               Lookup
+{
+  private final net.minecraft.resources.Identifier adultTexture;
+    descriptor: Lnet/minecraft/resources/Identifier;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  private final net.minecraft.resources.Identifier babyTexture;
+    descriptor: Lnet/minecraft/resources/Identifier;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  public net.minecraft.client.renderer.entity.DonkeyRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context, net.minecraft.client.resources.model.EquipmentClientInfo$LayerType, net.minecraft.client.model.geom.ModelLayerLocation, net.minecraft.client.renderer.entity.DonkeyRenderer$Type, net.minecraft.client.renderer.entity.DonkeyRenderer$Type);
+    descriptor: (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=11, locals=6, args_size=6
+         0: aload_0
+         1: aload_1
+         2: new           #1                  // class net/minecraft/client/model/animal/equine/DonkeyModel
+         5: dup
+         6: aload_1
+         7: aload         4
+         9: getfield      #3                  // Field net/minecraft/client/renderer/entity/DonkeyRenderer$Type.model:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        12: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        15: invokespecial #15                 // Method net/minecraft/client/model/animal/equine/DonkeyModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        18: new           #19                 // class net/minecraft/client/model/animal/equine/BabyDonkeyModel
+        21: dup
+        22: aload_1
+        23: aload         5
+        25: getfield      #3                  // Field net/minecraft/client/renderer/entity/DonkeyRenderer$Type.model:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        28: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        31: invokespecial #21                 // Method net/minecraft/client/model/animal/equine/BabyDonkeyModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        34: invokespecial #22                 // Method net/minecraft/client/renderer/entity/AbstractHorseRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+        37: aload_0
+        38: aload         4
+        40: getfield      #27                 // Field net/minecraft/client/renderer/entity/DonkeyRenderer$Type.texture:Lnet/minecraft/resources/Identifier;
+        43: putfield      #31                 // Field adultTexture:Lnet/minecraft/resources/Identifier;
+        46: aload_0
+        47: aload         5
+        49: getfield      #27                 // Field net/minecraft/client/renderer/entity/DonkeyRenderer$Type.texture:Lnet/minecraft/resources/Identifier;
+        52: putfield      #36                 // Field babyTexture:Lnet/minecraft/resources/Identifier;
+        55: aload_0
+        56: new           #39                 // class net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer
+        59: dup
+        60: aload_0
+        61: aload_1
+        62: invokevirtual #41                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getEquipmentRenderer:()Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+        65: aload_2
+        66: invokedynamic #45,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        71: new           #49                 // class net/minecraft/client/model/animal/equine/EquineSaddleModel
+        74: dup
+        75: aload_1
+        76: aload_3
+        77: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        80: invokespecial #51                 // Method net/minecraft/client/model/animal/equine/EquineSaddleModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        83: aconst_null
+        84: invokespecial #52                 // Method net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Ljava/util/function/Function;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+        87: invokevirtual #55                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+        90: pop
+        91: return
+      LineNumberTable:
+        line 20: 0
+        line 21: 12
+        line 22: 28
+        line 20: 34
+        line 25: 37
+        line 26: 46
+        line 28: 55
+        line 31: 77
+        line 28: 87
+        line 34: 91
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      92     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+            0      92     1 context   Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+            0      92     2 saddleLayer   Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;
+            0      92     3 saddleModel   Lnet/minecraft/client/model/geom/ModelLayerLocation;
+            0      92     4 adult   Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+            0      92     5  baby   Lnet/minecraft/client/renderer/entity/DonkeyRenderer$Type;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      92     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+    MethodParameters:
+      Name                           Flags
+      context                        final
+      saddleLayer                    final
+      saddleModel                    final
+      adult                          final
+      baby                           final
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.DonkeyRenderState);
+    descriptor: (Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/resources/Identifier;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_1
+         1: getfield      #59                 // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.isBaby:Z
+         4: ifeq          14
+         7: aload_0
+         8: getfield      #36                 // Field babyTexture:Lnet/minecraft/resources/Identifier;
+        11: goto          18
+        14: aload_0
+        15: getfield      #31                 // Field adultTexture:Lnet/minecraft/resources/Identifier;
+        18: areturn
+      LineNumberTable:
+        line 38: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      19     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+            0      19     1 state   Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      19     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 14 /* same */
+        frame_type = 67 /* same_locals_1_stack_item */
+          stack = [ class net/minecraft/resources/Identifier ]
+    MethodParameters:
+      Name                           Flags
+      state                          final
+
+  public net.minecraft.client.renderer.entity.state.DonkeyRenderState createRenderState();
+    descriptor: ()Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: new           #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         3: dup
+         4: invokespecial #65                 // Method net/minecraft/client/renderer/entity/state/DonkeyRenderState."<init>":()V
+         7: areturn
+      LineNumberTable:
+        line 43: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+
+  public void extractRenderState(T, net.minecraft.client.renderer.entity.state.DonkeyRenderState, float);
+    descriptor: (Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: fload_3
+         4: invokespecial #68                 // Method net/minecraft/client/renderer/entity/AbstractHorseRenderer.extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractHorse;Lnet/minecraft/client/renderer/entity/state/EquineRenderState;F)V
+         7: aload_2
+         8: aload_1
+         9: invokevirtual #72                 // Method net/minecraft/world/entity/animal/equine/AbstractChestedHorse.hasChest:()Z
+        12: putfield      #78                 // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.hasChest:Z
+        15: return
+      LineNumberTable:
+        line 48: 0
+        line 49: 7
+        line 50: 15
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      16     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+            0      16     1 entity   Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;
+            0      16     2 state   Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+            0      16     3 partialTicks   F
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      16     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+            0      16     1 entity   TT;
+    MethodParameters:
+      Name                           Flags
+      entity                         final
+      state                          final
+      partialTicks                   final
+    Signature: #123                         // (TT;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+
+  public void extractRenderState(net.minecraft.world.entity.animal.equine.AbstractHorse, net.minecraft.client.renderer.entity.state.EquineRenderState, float);
+    descriptor: (Lnet/minecraft/world/entity/animal/equine/AbstractHorse;Lnet/minecraft/client/renderer/entity/state/EquineRenderState;F)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: checkcast     #73                 // class net/minecraft/world/entity/animal/equine/AbstractChestedHorse
+         5: aload_2
+         6: checkcast     #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         9: fload_3
+        10: invokevirtual #80                 // Method extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+        13: return
+      LineNumberTable:
+        line 14: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+    MethodParameters:
+      Name                           Flags
+      entity                         final synthetic
+      state                          final synthetic
+      partialTicks                   final synthetic
+
+  public void extractRenderState(net.minecraft.world.entity.LivingEntity, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, float);
+    descriptor: (Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: checkcast     #73                 // class net/minecraft/world/entity/animal/equine/AbstractChestedHorse
+         5: aload_2
+         6: checkcast     #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         9: fload_3
+        10: invokevirtual #80                 // Method extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+        13: return
+      LineNumberTable:
+        line 14: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+    MethodParameters:
+      Name                           Flags
+      entity                         final synthetic
+      state                          final synthetic
+      partialTicks                   final synthetic
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.LivingEntityRenderState);
+    descriptor: (Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Lnet/minecraft/resources/Identifier;
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: checkcast     #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         5: invokevirtual #83                 // Method getTextureLocation:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/resources/Identifier;
+         8: areturn
+      LineNumberTable:
+        line 14: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+    MethodParameters:
+      Name                           Flags
+      state                          final synthetic
+
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+    descriptor: (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;F)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: checkcast     #73                 // class net/minecraft/world/entity/animal/equine/AbstractChestedHorse
+         5: aload_2
+         6: checkcast     #60                 // class net/minecraft/client/renderer/entity/state/DonkeyRenderState
+         9: fload_3
+        10: invokevirtual #80                 // Method extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;F)V
+        13: return
+      LineNumberTable:
+        line 14: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+    MethodParameters:
+      Name                           Flags
+      entity                         final synthetic
+      state                          final synthetic
+      partialTicks                   final synthetic
+
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+    descriptor: ()Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokevirtual #87                 // Method createRenderState:()Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+         4: areturn
+      LineNumberTable:
+        line 14: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/renderer/entity/DonkeyRenderer<TT;>;
+
+  private static net.minecraft.world.item.ItemStack lambda$new$0(net.minecraft.client.renderer.entity.state.DonkeyRenderState);
+    descriptor: (Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/world/item/ItemStack;
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #91                 // Field net/minecraft/client/renderer/entity/state/DonkeyRenderState.saddle:Lnet/minecraft/world/item/ItemStack;
+         4: areturn
+      LineNumberTable:
+        line 30: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0 state   Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;
+}
+Signature: #130                         // <T:Lnet/minecraft/world/entity/animal/equine/AbstractChestedHorse;>Lnet/minecraft/client/renderer/entity/AbstractHorseRenderer<TT;Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;Lnet/minecraft/client/model/animal/equine/DonkeyModel;>;
+SourceFile: "DonkeyRenderer.java"
+NestMembers:
+  net/minecraft/client/renderer/entity/DonkeyRenderer$Type
+BootstrapMethods:
+  0: #141 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #135 (Ljava/lang/Object;)Ljava/lang/Object;
+      #137 REF_invokeStatic net/minecraft/client/renderer/entity/DonkeyRenderer.lambda$new$0:(Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/world/item/ItemStack;
+      #140 (Lnet/minecraft/client/renderer/entity/state/DonkeyRenderState;)Lnet/minecraft/world/item/ItemStack;
+InnerClasses:
+  public static final #149= #4 of #32;    // Type=class net/minecraft/client/renderer/entity/DonkeyRenderer$Type of class net/minecraft/client/renderer/entity/DonkeyRenderer
+  public static #152= #10 of #150;        // Context=class net/minecraft/client/renderer/entity/EntityRendererProvider$Context of class net/minecraft/client/renderer/entity/EntityRendererProvider
+  public static final #157= #153 of #155; // LayerType=class net/minecraft/client/resources/model/EquipmentClientInfo$LayerType of class net/minecraft/client/resources/model/EquipmentClientInfo
+  public static final #162= #158 of #160; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

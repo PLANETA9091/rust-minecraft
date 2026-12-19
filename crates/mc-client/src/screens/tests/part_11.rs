@@ -63094,3 +63094,355 @@ fn the_mount_the_offhand_swap_the_f_key_the_row_banks() {
         "the row the refusal keeps"
     );
 }
+
+#[test]
+fn the_chested_baby_the_dedicated_bake_wears() {
+    // THE BABY STATE (the age word the negative the baby speaks — the
+    // render state's +0.5 the sign keeps)
+    let baby_state = crate::avatar::QuadrupedState {
+        yaw_deg: 0.0,
+        pitch_deg: 0.0,
+        head_yaw_off_deg: 0.0,
+        walk_pos: 0.0,
+        walk_speed: 0.0,
+        age_ticks: -1.0,
+        death_time: 0.0,
+    };
+    // THE DEDICATED BAKE (javap `BabyDonkeyModel.createBabyLayer` the
+    // babydonkeymodel_dev244.txt census banks — the body 8x6x14 the uv
+    // (0, 13) row the offset(1, 14, 0) pivot speaks, NO
+    // MeshTransformer tail the adult's scaling factor the baby bake
+    // never wears)
+    let parts = crate::avatar::build_baby_donkey_parts(&baby_state);
+    assert_eq!(parts.len(), 1, "the body the root's only child wears");
+    let body = &parts[0];
+    assert_eq!(
+        body.pivot,
+        [1.0, 14.0, 0.0],
+        "the body pivot the offset(1, 14, 0) row banks"
+    );
+    assert_eq!(
+        body.cubes[0].tex,
+        (0.0, 13.0),
+        "the body box the (0, 13) uv row banks"
+    );
+    assert_eq!(
+        body.cubes[0].size,
+        [8.0, 6.0, 14.0],
+        "the body box the baby's own extents keeps"
+    );
+    assert_eq!(
+        body.cubes[0].inflate, 0.0,
+        "the baby the inflate never wears"
+    );
+    // THE EIGHT CHILDREN (the tail + the four legs + the head_parts +
+    // the two chest holders the clinit's own walk order banks)
+    assert_eq!(
+        body.children.len(),
+        8,
+        "the body children the createBabyLayer walk banks"
+    );
+    // THE TAIL'S OWN CHAIN (the holder no cube of its own — the
+    // tail_r1 child the 3x3x8 box the zRot -0.7418 fold wears)
+    let tail = &body.children[0];
+    assert!(
+        tail.cubes.is_empty(),
+        "the tail holder the cube never wears"
+    );
+    assert_eq!(
+        tail.pivot,
+        [0.0, -1.5, 6.5],
+        "the tail holder the offset(0, -1.5, 6.5) row banks"
+    );
+    assert_eq!(
+        tail.children.len(),
+        1,
+        "the tail_r1 the chain's child wears"
+    );
+    let tail_r1 = &tail.children[0];
+    assert_eq!(
+        tail_r1.z_rot.to_bits(),
+        (-0.7418f32).to_bits(),
+        "the tail_r1 the zRot fold wears"
+    );
+    assert_eq!(
+        tail_r1.cubes[0].tex,
+        (24.0, 33.0),
+        "the tail box the (24, 33) uv row banks"
+    );
+    assert_eq!(
+        tail_r1.cubes[0].size,
+        [3.0, 3.0, 8.0],
+        "the tail box the baby's own extents keeps"
+    );
+    // THE LEG PAIRS (the 3x8x3 builder the four own texOffs rows the
+    // jittered pivots wear — NO mirror any leg, the shared builder law
+    // the baby's own per-leg uv retires)
+    let legs = [
+        &body.children[1],
+        &body.children[2],
+        &body.children[3],
+        &body.children[4],
+    ];
+    assert_eq!(
+        legs[0].pivot,
+        [2.25, 3.5, 5.25],
+        "the left hind the (2.25, 3.5, 5.25) row banks"
+    );
+    assert_eq!(
+        legs[0].cubes[0].tex,
+        (12.0, 44.0),
+        "the left hind the (12, 44) uv row banks"
+    );
+    assert_eq!(
+        legs[1].pivot,
+        [-2.4, 3.5, 5.4],
+        "the right hind the (-2.4, 3.5, 5.4) row banks"
+    );
+    assert_eq!(
+        legs[1].cubes[0].tex,
+        (0.0, 44.0),
+        "the right hind the (0, 44) uv row banks"
+    );
+    assert_eq!(
+        legs[2].pivot,
+        [2.4, 3.5, -5.3],
+        "the left front the (2.4, 3.5, -5.3) row banks"
+    );
+    assert_eq!(
+        legs[2].cubes[0].tex,
+        (12.0, 33.0),
+        "the left front the (12, 33) uv row banks"
+    );
+    assert_eq!(
+        legs[3].pivot,
+        [-2.4, 3.5, -5.4],
+        "the right front the (-2.4, 3.5, -5.4) row banks"
+    );
+    assert_eq!(
+        legs[3].cubes[0].tex,
+        (0.0, 33.0),
+        "the right front the (0, 33) uv row banks"
+    );
+    for leg in legs {
+        assert_eq!(
+            leg.cubes[0].size,
+            [3.0, 8.0, 3.0],
+            "the leg box the 3x8x3 builder keeps"
+        );
+        assert!(!leg.cubes[0].mirror, "the leg the mirror bit never wears");
+    }
+    // THE HEAD'S OWN CHAIN (the head_parts holder the neck + the head
+    // the ears the chain rides)
+    let head_parts = &body.children[5];
+    assert!(
+        head_parts.cubes.is_empty(),
+        "the head_parts holder the cube never wears"
+    );
+    assert_eq!(
+        head_parts.pivot,
+        [0.0, -3.0, -5.0],
+        "the head_parts the offset(0, -3, -5) row banks"
+    );
+    assert_eq!(
+        head_parts.children.len(),
+        2,
+        "the neck + the head the holder's children wear"
+    );
+    let neck = &head_parts.children[0];
+    assert_eq!(
+        neck.cubes[0].tex,
+        (30.0, 9.0),
+        "the neck box the (30, 9) uv row banks"
+    );
+    assert_eq!(
+        neck.x_rot.to_bits(),
+        0.3927f32.to_bits(),
+        "the neck the 0.3927 bake rot wears"
+    );
+    let head = &head_parts.children[1];
+    assert!(
+        head.cubes.is_empty(),
+        "the head holder the cube never wears"
+    );
+    assert_eq!(
+        head.pivot,
+        [0.0, -5.0, -3.0],
+        "the head holder the offset(0, -5, -3) row banks"
+    );
+    assert_eq!(
+        head.children.len(),
+        3,
+        "the muzzle + the ear pair the holder's children wear"
+    );
+    let muzzle = &head.children[0];
+    assert_eq!(
+        muzzle.cubes[0].tex,
+        (0.0, 0.0),
+        "the muzzle box the (0, 0) uv row banks"
+    );
+    assert_eq!(
+        muzzle.cubes[0].origin,
+        [-4.0, -3.6, -8.4],
+        "the muzzle box the (-4, -3.6, -8.4) origin banks"
+    );
+    assert_eq!(
+        muzzle.cubes[0].size,
+        [6.0, 4.0, 9.0],
+        "the muzzle box the 6x4x9 extents keeps"
+    );
+    assert_eq!(
+        muzzle.pivot,
+        [0.0, -1.0, 1.0],
+        "the muzzle the offsetAndRotation(0, -1, 1, ...) row banks"
+    );
+    assert_eq!(
+        muzzle.x_rot.to_bits(),
+        0.3927f32.to_bits(),
+        "the muzzle the 0.3927 bake rot wears"
+    );
+    let left_ear = &head.children[1];
+    let right_ear = &head.children[2];
+    assert_eq!(
+        left_ear.pivot,
+        [2.0, -3.5, -1.0],
+        "the left ear the (2, -3.5, -1) pivot banks"
+    );
+    assert_eq!(
+        right_ear.pivot,
+        [-2.0, -3.5, -1.0],
+        "the right ear the (-2, -3.5, -1) pivot banks"
+    );
+    assert_eq!(
+        (left_ear.x_rot.to_bits(), left_ear.z_rot.to_bits()),
+        (0.48f32.to_bits(), 0.48f32.to_bits()),
+        "the left ear the +0.48 pair wears"
+    );
+    assert_eq!(
+        (right_ear.x_rot.to_bits(), right_ear.z_rot.to_bits()),
+        (0.48f32.to_bits(), (-0.48f32).to_bits()),
+        "the right ear the mirrored zRot wears"
+    );
+    assert!(
+        !left_ear.cubes[0].mirror,
+        "the left ear the (0, 0) row the unmirrored box wears"
+    );
+    assert!(
+        right_ear.cubes[0].mirror,
+        "the right ear the MIRROR bit the builder's own call banks"
+    );
+    assert_eq!(
+        right_ear.cubes[0].tex,
+        (22.0, 0.0),
+        "the right ear the (22, 0) uv row banks"
+    );
+    // THE CHEST HOLDERS' OWN EMPTINESS (the has_chest word the baby
+    // lane never reads — the foal the chest boxes the mesh never lays)
+    for i in 6..8 {
+        assert!(
+            body.children[i].cubes.is_empty(),
+            "the chest holder the cube never wears"
+        );
+        assert_eq!(
+            body.children[i].pivot,
+            [-1.0, 10.0, 0.0],
+            "the chest holder the offset(-1, 10, 0) row banks"
+        );
+    }
+    // THE TAIL'S OWN KNOB LAW (the -0.7853982 the standing factor
+    // never multiplies — the standing baby's tail the -0.2617994 the
+    // fold wears, the adult's +0.5235988 the contrast keeps)
+    assert_eq!(
+        tail.x_rot.to_bits(),
+        (-0.261_799_4f32).to_bits(),
+        "the baby tail xRot the knob's own fold wears"
+    );
+    // THE HEAD'S OWN SHARED WALK (the SET law the base the same terms
+    // wear — the standing baby's head the 0.5235988 the adult base
+    // keeps)
+    assert_eq!(
+        head_parts.x_rot.to_bits(),
+        0.523_598_8f32.to_bits(),
+        "the baby head xRot the shared base wears"
+    );
+    // THE WALKED BABY (the legs swing the shared terms wear, the tail
+    // drift the pivot pair rides, the head bob the speed fold arms)
+    let walked = crate::avatar::QuadrupedState {
+        walk_pos: 1.0,
+        walk_speed: 1.0,
+        ..baby_state
+    };
+    let walked_parts = crate::avatar::build_baby_donkey_parts(&walked);
+    let walked_tail = &walked_parts[0].children[0];
+    assert_ne!(
+        walked_tail.x_rot.to_bits(),
+        (-0.261_799_4f32).to_bits(),
+        "the walked tail the speed fold rides"
+    );
+    // THE DRIFT THE PIVOT PAIR RIDES (the translateAndRotate law the
+    // translate FIRST the rotation follows — the holder's own pivot
+    // the drift carries: y += speed * 0.5, z += speed * 2 * 0.5)
+    assert_eq!(
+        (
+            walked_tail.pivot[1].to_bits(),
+            walked_tail.pivot[2].to_bits()
+        ),
+        ((-1.5 + 0.5f32).to_bits(), (6.5 + 1.0f32).to_bits()),
+        "the tail drift the pivot pair carries"
+    );
+    assert_ne!(
+        walked_parts[0].children[3].x_rot.to_bits(),
+        0.0f32.to_bits(),
+        "the walked left front the amp fold rides"
+    );
+    assert_ne!(
+        walked_parts[0].children[5].x_rot.to_bits(),
+        0.523_598_8f32.to_bits(),
+        "the walked head the bob fold rides"
+    );
+    // THE QUADS' OWN SPLIT (javap the DonkeyRenderer ctor the
+    // (model, babyModel) pair the super serves — the baby state the
+    // dedicated mesh the ten cubes the six faces each wears; the
+    // has_chest word the baby lane never reads; the adult chested the
+    // thirteen cubes the contrast wears)
+    let donkey = crate::avatar::DonkeyModel::load(&assets_root());
+    let donkey = donkey.expect("the two-skin set the sha1 rows the extract serves");
+    let baby_quads = donkey.quads(&baby_state, false, feet0(), 0.0, 0.0);
+    assert_eq!(
+        baby_quads.len(),
+        6 * 10,
+        "the baby mesh the ten cubes the six faces each wears"
+    );
+    let chested_baby = donkey.quads(&baby_state, true, feet0(), 0.0, 0.0);
+    assert_eq!(
+        chested_baby.len(),
+        6 * 10,
+        "the has_chest word the baby lane never reads"
+    );
+    let adult_state = crate::avatar::QuadrupedState {
+        age_ticks: 1.0,
+        ..baby_state
+    };
+    let adult_chested = donkey.quads(&adult_state, true, feet0(), 0.0, 0.0);
+    assert_eq!(
+        adult_chested.len(),
+        6 * 13,
+        "the adult chested the thirteen cubes the quads wear"
+    );
+    // THE MULE'S OWN SHARED BAKE (javap the LayerDefinitions clinit pc
+    // 2232-2238 the MULE_BABY row the SAME createBabyLayer() call the
+    // DONKEY_BABY row serves — the baby mule the baby donkey's own
+    // geometry the shared bake answers)
+    let mule = crate::avatar::MuleModel::load(&assets_root());
+    let mule = mule.expect("the two-skin set the sha1 rows the extract serves");
+    let mule_baby = mule.quads(&baby_state, true, feet0(), 0.0, 0.0);
+    assert_eq!(
+        mule_baby.len(),
+        6 * 10,
+        "the baby mule the shared bake the ten cubes wears"
+    );
+}
+
+fn feet0() -> crate::math::Vec3 {
+    crate::math::Vec3::new(0.0, 0.0, 0.0)
+}
