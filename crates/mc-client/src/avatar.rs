@@ -3209,9 +3209,24 @@ impl HorseModel {
         cam_yaw: f32,
         cam_pitch: f32,
     ) -> Vec<AvatarQuad> {
-        let parts = build_horse_parts(state);
+        // THE AGE'S OWN MODEL SPLIT (javap the HorseRenderer ctor the
+        // horserenderer_dev245.txt banks — the (model, babyModel) pair
+        // the AbstractHorseRenderer super serves: `new HorseModel(ctx
+        // .bakeLayer(HORSE))` + `new BabyHorseModel(ctx.bakeLayer(
+        // HORSE_BABY))` — the isBaby word the baby pick arms, the
+        // pose-scale fold the model swap REPLACES). The port's own
+        // baby law the age word answers (AgeableMob.isBaby: the age
+        // the negative the baby speaks — the render state's +0.5 the
+        // sign keeps); the HORSE_BABY bake the NO-transform put the
+        // clinit's pc 1977-1982 walk serves (the adult's scaling
+        // 1.1f the baby bake never wears)
+        let parts = if state.age_ticks < 0.0 {
+            build_baby_horse_parts(state)
+        } else {
+            build_horse_parts(state)
+        };
         let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
-        let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 8);
+        let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 11);
         let ident = Mat4::IDENT;
         for part in &parts {
             collect_part(
@@ -4363,6 +4378,232 @@ fn build_horse_parts(state: &QuadrupedState) -> Vec<Part> {
                 ..leg_cube_front
             }],
             children: vec![],
+        },
+    ]
+}
+
+// ===========================================================================
+// THE HORSE BABY (javap 26.2 `BabyHorseModel.createBabyMesh(
+// CubeDeformation)` the babyhorsemodel_dev245.txt census banks — the
+// dedicated foal mesh the dev-244's own precedent the horse lane wears)
+// ===========================================================================
+
+/// THE HORSE BABY'S OWN BAKE (javap 26.2 `BabyHorseModel.createBabyMesh(
+/// CubeDeformation)` the babyhorsemodel_dev245.txt census banks — the
+/// HORSE_BABY ModelLayer the `LayerDefinition.create(mesh, 64, 64)` bake
+/// the clinit's pc 149-162 walk serves, the CubeDeformation.NONE arg the
+/// caller's getstatic keeps, NO MeshTransformer tail the adult's
+/// scaling 1.1f the baby bake never wears [the HORSE put the pc
+/// 1967-1969 apply answers, the HORSE_BABY put the pc 1980-1982 the
+/// bare aload serves]). THE MESH: the body 8x7x14 (uv 0,13) at
+/// PartPose.offset(0, 12.5, 0) — NO rotX the horizontal barrel lays;
+/// the TAIL 3x3x8 (uv 24,34) the body's own child at
+/// offsetAndRotation(0, -1, 7, -0.7418, 0, 0) — the baked -0.7418 rot
+/// the setupAnim's putfield walk REPLACES; the four LEGS 3x9x3 the
+/// per-leg texOffs rows wear (the left_hind (12,46) at offset(2.4, 16,
+/// 5.4), the right_hind (0,46) at (-2.4, 16, 5.4), the left_front
+/// (12,34) at (2.4, 16, -5.4), the right_front (0,34) at (-2.4, 16,
+/// -5.4) — the symmetric ±2.4 x the donkey's jittered pair the horse's
+/// own law retires, NO mirror bit any leg wears — each the OWN uv row
+/// the shared-builder mirror law retires); the HEAD_PARTS 4x8x4 (uv
+/// 30,0) at offsetAndRotation(0, 10, -6, 0.6109, 0, 0) — the baked
+/// 0.6109 rot the head SET law the walk overwrites; the HEAD 6x4x9
+/// (uv 0,0) the head_parts' child at offset(0, -6.0516, -0.2951) no
+/// rot the offset pose speaks, the EAR PAIR the head's own cube
+/// children (the left uv (0,4) 2x3x1 at offsetAndRotation(2, -4.2484,
+/// 1.9451, 0, 0, 0.2618) the +zRot fold wears, the right uv (0,0) at
+/// offsetAndRotation(-2, -4.2484, 1.645, 0, 0, -0.2618) the mirrored
+/// fold the -0.2618 serves — NO mirror bit either ear the per-ear uv
+/// rows the donkey's shared-box mirror law retires). THE KNOBS (the
+/// BabyHorseModel's own overrides the classfile banks): the
+/// getLegStandingYOffset 4.0f + the getLegStandingZOffset 0.0f + the
+/// getLegStandAngle arms the standing blend the offline zero the fold
+/// collapses [the adult's 12.0/4.0/-1.0471976 the base values the
+/// abstract_equine_557.txt census banks]; the TAIL KNOB the
+/// getTailXRotOffset -1.5707964f the walk xRot the standing factor
+/// NEVER multiplies (abstract_equine_557.txt pc 487-504 the SET chain
+/// the getTailXRotOffset call serves): the baby's own tail law
+/// -1.5707964 + 0.5235988 + speed*0.75 the adult's +0.5235988 +
+/// speed*0.75 the contrast wears; the HEAD the SET law the shared
+/// base keeps (the pc 188-220 the putfield without getfield-add — the
+/// baked 0.6109 pose rot the walk overwrites, the SAME 0.5235988 +
+/// pitch base the adult's own terms wear); the animateHeadParts-
+/// Placement's own lerps (the inner -2.0 / the outer +2.0 the horse's
+/// own constants the donkey's -1.2/-3.6 the contrast keeps) the
+/// offline zero blend the fold collapses — the Mth.lerp(0, ...) the
+/// current value keeps. The root's own children the port's top-level
+/// parts vec wears (the body + the four legs + the head_parts the
+/// ModelPart root the identity pivot folds — the tail the body's own
+/// child the donkey's holder chain the horse's direct cube retires).
+pub(crate) fn build_baby_horse_parts(state: &QuadrupedState) -> Vec<Part> {
+    let pos = state.walk_pos;
+    let speed = state.walk_speed;
+    // THE HEAD'S OWN WALK (the SET law the shared base keeps — the
+    // clamp + the pitch rad + the bob the adult terms wear, the baked
+    // 0.6109 rot the putfield walk REPLACES)
+    let head_yaw_deg = state.head_yaw_off_deg.clamp(-20.0, 20.0);
+    let mut pitch_rad = state.pitch_deg * 0.017_453_292;
+    if speed > 0.2 {
+        pitch_rad += mth_cos(pos * 0.8) * 0.15 * speed;
+    }
+    let head_x = 0.523_598_8 + pitch_rad;
+    let head_y = head_yaw_deg * 0.017_453_292;
+    // THE LEGS' OWN WALK (the diagonal phase the shared walk keeps —
+    // the standing knob terms the zero blend collapses)
+    let phase = mth_cos(1.0 * pos * 0.666_199_98 + std::f32::consts::PI);
+    let amp = phase * 0.8 * speed;
+    let hind_l = -phase * 0.5 * speed;
+    let hind_r = phase * 0.5 * speed;
+    // THE TAIL'S OWN KNOB LAW (the -1.5707964 the ldc banks + the
+    // 0.5235988 base + the speed*0.75 drift — the SET chain the
+    // standing factor never multiplies; the baked -0.7418 rot the
+    // putfield walk REPLACES)
+    let tail_x = -1.570_796_4 + 0.523_598_8 + speed * 0.75;
+    // THE AGE'S OWN SCALE (AgeableMob.getScale's own baby arm — the
+    // 0.5 the drift pair multiplies; the baby lane the age word the
+    // caller's split already spoke)
+    let age_scale = if state.age_ticks < 0.0 { 0.5 } else { 1.0 };
+    // THE DRIFT THE PIVOT PAIR RIDES (the translateAndRotate law the
+    // translate FIRST the rotation follows — the tail pivot the drift
+    // carries: y += speed * ageScale, z += speed * 2 * ageScale)
+    let tail_drift_y = speed * age_scale;
+    let tail_drift_z = speed * 2.0 * age_scale;
+    // THE BABY'S OWN LEG CUBE (the 3x9x3 builder the per-leg texOffs
+    // row the caller picks — NO mirror bit any leg wears)
+    let leg_cube = |tex: (f32, f32)| Cube {
+        tex,
+        origin: [-1.5, -1.0, -1.5],
+        size: [3.0, 9.0, 3.0],
+        inflate: 0.0,
+        mirror: false,
+    };
+    // THE BABY'S OWN EAR CUBES (the 2x3x1 pair the per-ear uv rows —
+    // NO mirror bit either ear the donkey's shared-box mirror law
+    // retires)
+    let ear_cube = |tex: (f32, f32), origin: [f32; 3]| Cube {
+        tex,
+        origin,
+        size: [2.0, 3.0, 1.0],
+        inflate: 0.0,
+        mirror: false,
+    };
+    vec![
+        // THE BODY (the horizontal barrel — NO rotX the offset pose
+        // speaks; the TAIL the body's own child the knob fold wears)
+        Part {
+            pivot: [0.0, 12.5, 0.0],
+            x_rot: 0.0,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![Cube {
+                tex: (0.0, 13.0),
+                origin: [-4.0, -3.5, -7.0],
+                size: [8.0, 7.0, 14.0],
+                inflate: 0.0,
+                mirror: false,
+            }],
+            children: vec![Part {
+                // THE TAIL (uv 24,34, 3x3x8 — the baked -0.7418 xRot
+                // the SET chain the knob fold REPLACES, the drift the
+                // pivot pair rides)
+                pivot: [0.0, -1.0 + tail_drift_y, 7.0 + tail_drift_z],
+                x_rot: tail_x,
+                y_rot: 0.0,
+                z_rot: 0.0,
+                cubes: vec![Cube {
+                    tex: (24.0, 34.0),
+                    origin: [-1.5, -1.5, -1.0],
+                    size: [3.0, 3.0, 8.0],
+                    inflate: 0.0,
+                    mirror: false,
+                }],
+                children: vec![],
+            }],
+        },
+        // THE LEG PAIRS (the 3x9x3 builder the four own texOffs rows
+        // the symmetric ±2.4 pivots wear — NO mirror any leg)
+        Part {
+            pivot: [2.4, 16.0, 5.4],
+            x_rot: hind_l,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![leg_cube((12.0, 46.0))],
+            children: vec![],
+        },
+        Part {
+            pivot: [-2.4, 16.0, 5.4],
+            x_rot: hind_r,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![leg_cube((0.0, 46.0))],
+            children: vec![],
+        },
+        Part {
+            pivot: [2.4, 16.0, -5.4],
+            x_rot: amp,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![leg_cube((12.0, 34.0))],
+            children: vec![],
+        },
+        Part {
+            pivot: [-2.4, 16.0, -5.4],
+            x_rot: -amp,
+            y_rot: 0.0,
+            z_rot: 0.0,
+            cubes: vec![leg_cube((0.0, 34.0))],
+            children: vec![],
+        },
+        // THE HEAD_PARTS (uv 30,0, 4x8x4 — the baked 0.6109 rot the
+        // SET law the head base REPLACES; the HEAD the holder's child
+        // the ear pair the chain rides)
+        Part {
+            pivot: [0.0, 10.0, -6.0],
+            x_rot: head_x,
+            y_rot: head_y,
+            z_rot: 0.0,
+            cubes: vec![Cube {
+                tex: (30.0, 0.0),
+                origin: [-2.0, -6.0, -2.0],
+                size: [4.0, 8.0, 4.0],
+                inflate: 0.0,
+                mirror: false,
+            }],
+            children: vec![Part {
+                // THE HEAD (uv 0,0, 6x4x9 — no rot the offset pose
+                // speaks; the EAR PAIR the head's own cube children)
+                pivot: [0.0, -6.0516, -0.2951],
+                x_rot: 0.0,
+                y_rot: 0.0,
+                z_rot: 0.0,
+                cubes: vec![Cube {
+                    tex: (0.0, 0.0),
+                    origin: [-3.0, -3.9484, -6.705],
+                    size: [6.0, 4.0, 9.0],
+                    inflate: 0.0,
+                    mirror: false,
+                }],
+                children: vec![
+                    // THE LEFT EAR (uv 0,4, 2x3x1, zRot +0.2618)
+                    Part {
+                        pivot: [2.0, -4.2484, 1.9451],
+                        x_rot: 0.0,
+                        y_rot: 0.0,
+                        z_rot: 0.2618,
+                        cubes: vec![ear_cube((0.0, 4.0), [-1.0, -2.5, -0.8])],
+                        children: vec![],
+                    },
+                    // THE RIGHT EAR (uv 0,0, 2x3x1, zRot -0.2618)
+                    Part {
+                        pivot: [-2.0, -4.2484, 1.645],
+                        x_rot: 0.0,
+                        y_rot: 0.0,
+                        z_rot: -0.2618,
+                        cubes: vec![ear_cube((0.0, 0.0), [-1.0, -2.5, -0.5])],
+                        children: vec![],
+                    },
+                ],
+            }],
         },
     ]
 }

@@ -1,0 +1,237 @@
+Compiled from "HorseRenderer.java"
+public final class net.minecraft.client.renderer.entity.HorseRenderer extends net.minecraft.client.renderer.entity.AbstractHorseRenderer<net.minecraft.world.entity.animal.equine.Horse, net.minecraft.client.renderer.entity.state.HorseRenderState, net.minecraft.client.model.animal.equine.HorseModel> {
+  private static final java.util.Map<net.minecraft.world.entity.animal.equine.Variant, net.minecraft.client.renderer.entity.HorseRenderer$HorseTextures> LOCATION_BY_VARIANT;
+
+  public net.minecraft.client.renderer.entity.HorseRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #1                  // class net/minecraft/client/model/animal/equine/HorseModel
+         5: dup
+         6: aload_1
+         7: getstatic     #3                  // Field net/minecraft/client/model/geom/ModelLayers.HORSE:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        10: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        13: invokespecial #15                 // Method net/minecraft/client/model/animal/equine/HorseModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        16: new           #19                 // class net/minecraft/client/model/animal/equine/BabyHorseModel
+        19: dup
+        20: aload_1
+        21: getstatic     #21                 // Field net/minecraft/client/model/geom/ModelLayers.HORSE_BABY:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        24: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        27: invokespecial #24                 // Method net/minecraft/client/model/animal/equine/BabyHorseModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        30: invokespecial #25                 // Method net/minecraft/client/renderer/entity/AbstractHorseRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V
+        33: aload_0
+        34: new           #30                 // class net/minecraft/client/renderer/entity/layers/HorseMarkingLayer
+        37: dup
+        38: aload_0
+        39: invokespecial #32                 // Method net/minecraft/client/renderer/entity/layers/HorseMarkingLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+        42: invokevirtual #35                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+        45: pop
+        46: aload_0
+        47: new           #41                 // class net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer
+        50: dup
+        51: aload_0
+        52: aload_1
+        53: invokevirtual #43                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getEquipmentRenderer:()Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+        56: getstatic     #47                 // Field net/minecraft/client/resources/model/EquipmentClientInfo$LayerType.HORSE_BODY:Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;
+        59: invokedynamic #53,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        64: new           #1                  // class net/minecraft/client/model/animal/equine/HorseModel
+        67: dup
+        68: aload_1
+        69: getstatic     #57                 // Field net/minecraft/client/model/geom/ModelLayers.HORSE_ARMOR:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        72: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        75: invokespecial #15                 // Method net/minecraft/client/model/animal/equine/HorseModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+        78: aconst_null
+        79: iconst_2
+        80: invokespecial #60                 // Method net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Ljava/util/function/Function;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;I)V
+        83: invokevirtual #35                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+        86: pop
+        87: aload_0
+        88: new           #41                 // class net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer
+        91: dup
+        92: aload_0
+        93: aload_1
+        94: invokevirtual #43                 // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.getEquipmentRenderer:()Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+        97: getstatic     #63                 // Field net/minecraft/client/resources/model/EquipmentClientInfo$LayerType.HORSE_SADDLE:Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;
+       100: invokedynamic #66,  0             // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+       105: new           #67                 // class net/minecraft/client/model/animal/equine/EquineSaddleModel
+       108: dup
+       109: aload_1
+       110: getstatic     #69                 // Field net/minecraft/client/model/geom/ModelLayers.HORSE_SADDLE:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+       113: invokevirtual #9                  // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+       116: invokespecial #71                 // Method net/minecraft/client/model/animal/equine/EquineSaddleModel."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+       119: aconst_null
+       120: iconst_2
+       121: invokespecial #60                 // Method net/minecraft/client/renderer/entity/layers/SimpleEquipmentLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Ljava/util/function/Function;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;I)V
+       124: invokevirtual #35                 // Method addLayer:(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+       127: pop
+       128: return
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.HorseRenderState);
+    Code:
+         0: getstatic     #72                 // Field LOCATION_BY_VARIANT:Ljava/util/Map;
+         3: aload_1
+         4: getfield      #76                 // Field net/minecraft/client/renderer/entity/state/HorseRenderState.variant:Lnet/minecraft/world/entity/animal/equine/Variant;
+         7: invokeinterface #82,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        12: checkcast     #88                 // class net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures
+        15: astore_2
+        16: aload_1
+        17: getfield      #90                 // Field net/minecraft/client/renderer/entity/state/HorseRenderState.isBaby:Z
+        20: ifeq          30
+        23: aload_2
+        24: getfield      #94                 // Field net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures.baby:Lnet/minecraft/resources/Identifier;
+        27: goto          34
+        30: aload_2
+        31: getfield      #98                 // Field net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures.adult:Lnet/minecraft/resources/Identifier;
+        34: areturn
+
+  public net.minecraft.client.renderer.entity.state.HorseRenderState createRenderState();
+    Code:
+         0: new           #77                 // class net/minecraft/client/renderer/entity/state/HorseRenderState
+         3: dup
+         4: invokespecial #101                // Method net/minecraft/client/renderer/entity/state/HorseRenderState."<init>":()V
+         7: areturn
+
+  public void extractRenderState(net.minecraft.world.entity.animal.equine.Horse, net.minecraft.client.renderer.entity.state.HorseRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: fload_3
+         4: invokespecial #104                // Method net/minecraft/client/renderer/entity/AbstractHorseRenderer.extractRenderState:(Lnet/minecraft/world/entity/animal/equine/AbstractHorse;Lnet/minecraft/client/renderer/entity/state/EquineRenderState;F)V
+         7: aload_2
+         8: aload_1
+         9: invokevirtual #108                // Method net/minecraft/world/entity/animal/equine/Horse.getVariant:()Lnet/minecraft/world/entity/animal/equine/Variant;
+        12: putfield      #76                 // Field net/minecraft/client/renderer/entity/state/HorseRenderState.variant:Lnet/minecraft/world/entity/animal/equine/Variant;
+        15: aload_2
+        16: aload_1
+        17: invokevirtual #114                // Method net/minecraft/world/entity/animal/equine/Horse.getMarkings:()Lnet/minecraft/world/entity/animal/equine/Markings;
+        20: putfield      #118                // Field net/minecraft/client/renderer/entity/state/HorseRenderState.markings:Lnet/minecraft/world/entity/animal/equine/Markings;
+        23: aload_2
+        24: aload_1
+        25: invokevirtual #122                // Method net/minecraft/world/entity/animal/equine/Horse.getBodyArmorItem:()Lnet/minecraft/world/item/ItemStack;
+        28: invokevirtual #126                // Method net/minecraft/world/item/ItemStack.copy:()Lnet/minecraft/world/item/ItemStack;
+        31: putfield      #131                // Field net/minecraft/client/renderer/entity/state/HorseRenderState.bodyArmorItem:Lnet/minecraft/world/item/ItemStack;
+        34: return
+
+  public void extractRenderState(net.minecraft.world.entity.animal.equine.AbstractHorse, net.minecraft.client.renderer.entity.state.EquineRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #109                // class net/minecraft/world/entity/animal/equine/Horse
+         5: aload_2
+         6: checkcast     #77                 // class net/minecraft/client/renderer/entity/state/HorseRenderState
+         9: fload_3
+        10: invokevirtual #135                // Method extractRenderState:(Lnet/minecraft/world/entity/animal/equine/Horse;Lnet/minecraft/client/renderer/entity/state/HorseRenderState;F)V
+        13: return
+
+  public void extractRenderState(net.minecraft.world.entity.LivingEntity, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #109                // class net/minecraft/world/entity/animal/equine/Horse
+         5: aload_2
+         6: checkcast     #77                 // class net/minecraft/client/renderer/entity/state/HorseRenderState
+         9: fload_3
+        10: invokevirtual #135                // Method extractRenderState:(Lnet/minecraft/world/entity/animal/equine/Horse;Lnet/minecraft/client/renderer/entity/state/HorseRenderState;F)V
+        13: return
+
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.LivingEntityRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #77                 // class net/minecraft/client/renderer/entity/state/HorseRenderState
+         5: invokevirtual #138                // Method getTextureLocation:(Lnet/minecraft/client/renderer/entity/state/HorseRenderState;)Lnet/minecraft/resources/Identifier;
+         8: areturn
+
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #109                // class net/minecraft/world/entity/animal/equine/Horse
+         5: aload_2
+         6: checkcast     #77                 // class net/minecraft/client/renderer/entity/state/HorseRenderState
+         9: fload_3
+        10: invokevirtual #135                // Method extractRenderState:(Lnet/minecraft/world/entity/animal/equine/Horse;Lnet/minecraft/client/renderer/entity/state/HorseRenderState;F)V
+        13: return
+
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+    Code:
+         0: aload_0
+         1: invokevirtual #142                // Method createRenderState:()Lnet/minecraft/client/renderer/entity/state/HorseRenderState;
+         4: areturn
+
+  private static net.minecraft.world.item.ItemStack lambda$new$1(net.minecraft.client.renderer.entity.state.HorseRenderState);
+    Code:
+         0: aload_0
+         1: getfield      #146                // Field net/minecraft/client/renderer/entity/state/HorseRenderState.saddle:Lnet/minecraft/world/item/ItemStack;
+         4: areturn
+
+  private static net.minecraft.world.item.ItemStack lambda$new$0(net.minecraft.client.renderer.entity.state.HorseRenderState);
+    Code:
+         0: aload_0
+         1: getfield      #131                // Field net/minecraft/client/renderer/entity/state/HorseRenderState.bodyArmorItem:Lnet/minecraft/world/item/ItemStack;
+         4: areturn
+
+  static {};
+    Code:
+         0: getstatic     #149                // Field net/minecraft/world/entity/animal/equine/Variant.WHITE:Lnet/minecraft/world/entity/animal/equine/Variant;
+         3: new           #88                 // class net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures
+         6: dup
+         7: ldc           #154                // String textures/entity/horse/horse_white.png
+         9: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        12: ldc           #162                // String textures/entity/horse/horse_white_baby.png
+        14: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        17: invokespecial #164                // Method net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+        20: getstatic     #167                // Field net/minecraft/world/entity/animal/equine/Variant.CREAMY:Lnet/minecraft/world/entity/animal/equine/Variant;
+        23: new           #88                 // class net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures
+        26: dup
+        27: ldc           #170                // String textures/entity/horse/horse_creamy.png
+        29: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        32: ldc           #172                // String textures/entity/horse/horse_creamy_baby.png
+        34: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        37: invokespecial #164                // Method net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+        40: getstatic     #174                // Field net/minecraft/world/entity/animal/equine/Variant.CHESTNUT:Lnet/minecraft/world/entity/animal/equine/Variant;
+        43: new           #88                 // class net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures
+        46: dup
+        47: ldc           #177                // String textures/entity/horse/horse_chestnut.png
+        49: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        52: ldc           #179                // String textures/entity/horse/horse_chestnut_baby.png
+        54: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        57: invokespecial #164                // Method net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+        60: getstatic     #181                // Field net/minecraft/world/entity/animal/equine/Variant.BROWN:Lnet/minecraft/world/entity/animal/equine/Variant;
+        63: new           #88                 // class net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures
+        66: dup
+        67: ldc           #184                // String textures/entity/horse/horse_brown.png
+        69: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        72: ldc           #186                // String textures/entity/horse/horse_brown_baby.png
+        74: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        77: invokespecial #164                // Method net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+        80: getstatic     #188                // Field net/minecraft/world/entity/animal/equine/Variant.BLACK:Lnet/minecraft/world/entity/animal/equine/Variant;
+        83: new           #88                 // class net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures
+        86: dup
+        87: ldc           #191                // String textures/entity/horse/horse_black.png
+        89: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        92: ldc           #193                // String textures/entity/horse/horse_black_baby.png
+        94: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        97: invokespecial #164                // Method net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+       100: getstatic     #195                // Field net/minecraft/world/entity/animal/equine/Variant.GRAY:Lnet/minecraft/world/entity/animal/equine/Variant;
+       103: new           #88                 // class net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures
+       106: dup
+       107: ldc           #198                // String textures/entity/horse/horse_gray.png
+       109: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       112: ldc           #200                // String textures/entity/horse/horse_gray_baby.png
+       114: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       117: invokespecial #164                // Method net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+       120: getstatic     #202                // Field net/minecraft/world/entity/animal/equine/Variant.DARK_BROWN:Lnet/minecraft/world/entity/animal/equine/Variant;
+       123: new           #88                 // class net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures
+       126: dup
+       127: ldc           #205                // String textures/entity/horse/horse_darkbrown.png
+       129: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       132: ldc           #207                // String textures/entity/horse/horse_darkbrown_baby.png
+       134: invokestatic  #156                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       137: invokespecial #164                // Method net/minecraft/client/renderer/entity/HorseRenderer$HorseTextures."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V
+       140: invokestatic  #209                // InterfaceMethod java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+       143: invokestatic  #213                // Method com/google/common/collect/Maps.newEnumMap:(Ljava/util/Map;)Ljava/util/EnumMap;
+       146: putstatic     #72                 // Field LOCATION_BY_VARIANT:Ljava/util/Map;
+       149: return
+}
