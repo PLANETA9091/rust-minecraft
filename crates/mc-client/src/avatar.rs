@@ -3084,6 +3084,20 @@ fn build_llama_parts(state: &QuadrupedState) -> Vec<Part> {
 /// DARK_BROWN(6) the Variant clinit's own enum order the javap walk
 /// banks. The load gate every other model speaks: a drifted extract
 /// keeps the horse unseen, the honest missing-asset law.
+/// THE HORSE'S OWN BAKE SCALE (javap the LayerDefinitions clinit
+/// pc 1953-1956 the dev-246 walk banks — the `MeshTransformer.scaling
+/// (1.1f)` the local-75 store the HORSE put's apply call serves: the
+/// `LayerDefinition.apply(transform)` pc 1965-1972 the adult bake
+/// the factor multiplies [the pivots AND the origins AND the sizes
+/// the fold speaks, the inflate + the tex rows the scale never
+/// touches]. The dev-238 bake the RAW createBodyMesh numbers the
+/// census banks — the 1.1 apply the HORSE put re-wears the same
+/// local the undead rows keep BARE [the SKELETON_HORSE/ZOMBIE_HORSE
+/// puts pc 2902-2910/3673-3681 the layerdefinitions_dev246.txt
+/// speaks] — the adult horse the 1.1-folded body the lane now
+/// wears, the undead the bake-raw size the same walk serves.)
+const HORSE_SCALE: f32 = 1.1;
+
 const HORSE_COAT_PNG_SHA1S: [&str; 14] = [
     "1362a4738a42d95e0598086e5c360cba2c77dfd6", // white adult (the Variant-0 row)
     "474358ec9d0d6c2c1fecefbe56019980a0532bd4", // white baby
@@ -3223,7 +3237,169 @@ impl HorseModel {
         let parts = if state.age_ticks < 0.0 {
             build_baby_horse_parts(state)
         } else {
-            build_horse_parts(state)
+            // THE ADULT'S OWN 1.1 BAKE (the HORSE put's scaling apply
+            // the dev-246 lane banks — the HORSE_SCALE const the
+            // every pivot AND origin AND size multiplies; the
+            // HORSE_BABY put the bare aload the baby bake never
+            // wears)
+            build_horse_parts(state, HORSE_SCALE)
+        };
+        let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
+        let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 11);
+        let ident = Mat4::IDENT;
+        for part in &parts {
+            collect_part(
+                part,
+                &ident,
+                &fold_point,
+                &fold_normal,
+                cam_yaw,
+                cam_pitch,
+                &mut out,
+            );
+        }
+        out
+    }
+}
+
+// ===========================================================================
+// THE UNDEAD HORSES (javap 26.2 `UndeadHorseRenderer` +
+// `UndeadHorseRenderer$Type` the dev-246 census banks verbatim off
+// the official jar — the skeleton/zombie rows the equine family the
+// BARE local-9 body the same AbstractEquineModel mesh serves)
+// ===========================================================================
+
+/// THE UNDEAD HORSE SKIN TEXTURES' OWN SHA1S (the 26.2 jar's verbatim
+/// bytes, hashed by scripts over the extracted `entity/horse/
+/// horse_skeleton*.png` + `horse_zombie*.png` rows) — the
+/// UndeadHorseRenderer$Type enum the clinit's ctor walk banks (the
+/// undeadtype_dev246.txt speaks): SKELETON → textures/entity/horse/
+/// horse_skeleton.png + ModelLayers.SKELETON_HORSE, SKELETON_BABY →
+/// horse_skeleton_baby.png + SKELETON_HORSE_BABY, ZOMBIE →
+/// horse_zombie.png + ZOMBIE_HORSE, ZOMBIE_BABY →
+/// horse_zombie_baby.png + ZOMBIE_HORSE_BABY (the renderer's
+/// adultTexture/babyTexture pair the getTextureLocation walk the
+/// isBaby word picks — the four ctors pc 0-81 the clinit's own put
+/// walk keeps). The load gate every other model speaks: a drifted
+/// extract keeps the undead unseen, the honest missing-asset law.
+const UNDEAD_HORSE_PNG_SHA1S: [&str; 4] = [
+    "e3c3dabafbfa336277f3b8e652976ad0cfa405ae", // skeleton adult (the SKELETON row)
+    "10d9a528b2aaebf40f96259e3ad2cee78a194235", // skeleton baby (the SKELETON_BABY row)
+    "88adf93852b7e9fc1ba7ebc8588ce222efbfef27", // zombie adult (the ZOMBIE row)
+    "1f1fa9348b8d158f8e764d40c57a198bbfb590fd", // zombie baby (the ZOMBIE_BABY row)
+];
+
+/// THE UNDEAD HORSE SKIN TEXTURES' OWN RUNTIME PATHS (the bare
+/// entity-mirror layout the assets-cache keeps — the $Type rows the
+/// Identifier.withDefaultNamespace walk serves, the same order the
+/// sha1 table wears).
+const UNDEAD_HORSE_RUNTIME_PATHS: [&str; 4] = [
+    "entity/horse/horse_skeleton.png",
+    "entity/horse/horse_skeleton_baby.png",
+    "entity/horse/horse_zombie.png",
+    "entity/horse/horse_zombie_baby.png",
+];
+
+/// THE UNDEAD HORSE'S OWN MODEL — the four skins the $Type rows
+/// index (the skeleton/zombie pair the adult + baby split answers),
+/// the SAME AbstractEquineModel body the horse's mesh the bare bake
+/// serves: the LayerDefinitions clinit's SKELETON_HORSE AND
+/// ZOMBIE_HORSE puts the BARE local-9 LayerDefinition both register
+/// (the pc 2902-2910 AND 3673-3681 `aload 9` puts the
+/// layerdefinitions_dev246.txt banks — the HORSE put's
+/// `MeshTransformer.scaling(1.1f)` apply pc 1953-1972 the undead
+/// rows NEVER re-wear: the undead the equine body the BAKE-RAW
+/// size the 1.0 fold keeps), the SKELETON_HORSE_BABY AND
+/// ZOMBIE_HORSE_BABY puts the bare local-10 baby mesh the same walk
+/// serves (the pc 2912-2920/3683-3691 `aload 10` puts — the
+/// BabyHorseModel mesh the HORSE_BABY row the same bare body
+/// wears). The UndeadHorseRenderer ctor the (model, babyModel)
+/// pair the same AbstractHorseRenderer super serves (`new
+/// HorseModel(ctx.bakeLayer(type.model))` + `new BabyHorseModel(ctx
+/// .bakeLayer(type.model))` the pc 0-34 walk banks — the is_baby
+/// word the model pick arms, the pose-scale fold the model swap
+/// REPLACES).
+pub struct UndeadHorseModel {
+    /// the four skins the $Type rows keep — the skeleton/zombie
+    /// pair the adult + baby rows the is_baby split answers
+    skins: [Vec<u8>; 4],
+}
+
+impl UndeadHorseModel {
+    /// Load + sha1-verify all four undead rows (the pair the
+    /// renderer wears — one missing row the None keeps, the undead
+    /// never renders). `None` = the undead never renders (the same
+    /// honesty the other paths speak: the renderer must not lie
+    /// about its data).
+    pub fn load(root: &Path) -> Option<UndeadHorseModel> {
+        let mut skins: [Vec<u8>; 4] = Default::default();
+        for (i, (path, sha1)) in UNDEAD_HORSE_RUNTIME_PATHS
+            .iter()
+            .zip(UNDEAD_HORSE_PNG_SHA1S.iter())
+            .enumerate()
+        {
+            let bytes = std::fs::read(root.join(path)).ok()?;
+            let digest = sha1::Sha1::digest(&bytes);
+            if hex::encode(digest) != *sha1 {
+                return None;
+            }
+            let (w, h, rgba) = decode_rgba(&bytes).ok()?;
+            if w != 64 || h != 64 || rgba.len() != 64 * 64 * 4 {
+                return None;
+            }
+            skins[i] = rgba;
+        }
+        Some(UndeadHorseModel { skins })
+    }
+
+    /// The undead skin's pixel at (u, v) — the RGBA row-major words,
+    /// v down (the 64x64 layout's own stride the load verified; u/v
+    /// clamp to the 64 the square layout keeps). The kind word the
+    /// $Type row picks (0 the SKELETON row, 1 the ZOMBIE row), the
+    /// baby the skin's own `_baby` row the is_baby split answers.
+    pub fn pixel(&self, undead: u8, baby: bool, u: f32, v: f32) -> [u8; 4] {
+        let idx = ((undead as usize) * 2 + baby as usize).min(3);
+        let tex = &self.skins[idx];
+        let (uu, vv) = (u.clamp(0.0, 63.999_9), v.clamp(0.0, 63.999_9));
+        let x = uu as usize;
+        let y = vv as usize;
+        let o = (y * 64 + x) * 4;
+        [tex[o], tex[o + 1], tex[o + 2], tex[o + 3]]
+    }
+
+    /// THE POSED RENDER: the world-space textured quads of the
+    /// undead horse at `state` — the SAME entity chain fold the
+    /// avatar speaks (one law, every living model), the equine's
+    /// own parts beneath the BARE 1.0 bake (the $Type rows the
+    /// layerdefinitions_dev246.txt the no-transform puts bank).
+    pub fn quads(
+        &self,
+        state: &QuadrupedState,
+        feet: Vec3,
+        cam_yaw: f32,
+        cam_pitch: f32,
+    ) -> Vec<AvatarQuad> {
+        // THE AGE'S OWN MODEL SPLIT (javap the UndeadHorseRenderer
+        // ctor the undeadrenderer_dev246.txt banks — the (model,
+        // babyModel) pair the AbstractHorseRenderer super serves:
+        // `new HorseModel(ctx.bakeLayer(type.model))` + `new
+        // BabyHorseModel(ctx.bakeLayer(type.model))` — the isBaby
+        // word the baby pick arms, the pose-scale fold the model
+        // swap REPLACES). The port's own baby law the age word
+        // answers (AgeableMob.isBaby: the age the negative the
+        // baby speaks — the render state's +0.5 the sign keeps);
+        // the undead baby rows the BARE local-10 puts the clinit's
+        // pc 2912-2920/3683-3691 walk serves (no transform any
+        // baby layer wears)
+        let parts = if state.age_ticks < 0.0 {
+            build_baby_horse_parts(state)
+        } else {
+            // THE ADULT'S OWN BARE BAKE (the SKELETON_HORSE AND
+            // ZOMBIE_HORSE puts the bare local-9 body both
+            // register — the HORSE row's 1.1 apply the undead
+            // rows never re-wear: the 1.0 fold the bake-raw
+            // size keeps)
+            build_horse_parts(state, 1.0)
         };
         let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
         let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 11);
@@ -4222,10 +4398,21 @@ impl HorseMarkingsModel {
 /// drift the ageScale pair rides — the baby's 0.5 the age split
 /// speaks), the body the stand=0 collapse keeps level (the
 /// *-0.7853982 stand fold the zeros eat).
-fn build_horse_parts(state: &QuadrupedState) -> Vec<Part> {
+fn build_horse_parts(state: &QuadrupedState, s: f32) -> Vec<Part> {
     let pos = state.walk_pos;
     let speed = state.walk_speed;
-    // THE HEAD'S OWN WALK (the clamp + the pitch rad + the bob)
+    // THE BAKE FACTOR'S OWN FOLD (the LayerDefinitions clinit the
+    // dev-246 walk banks — the HORSE put's `MeshTransformer.scaling
+    // (1.1f)` apply pc 1953-1969 the adult bake the factor
+    // multiplies, the SKELETON_HORSE/ZOMBIE_HORSE puts pc 2902-2910/
+    // 3673-3681 the BARE local-9 body the same mesh the undead rows
+    // the 1.0 keep [the caller's own bake factor the every pivot
+    // AND origin AND size multiplies — the donkey's 0.87 fold the
+    // same walk the census banks, the inflate + the tex rows the
+    // scale never touches]; the ANIMATION the fold never re-wears —
+    // the head/leg/tail xRots the rotations the scale never reads,
+    // the tail drift the setupAnim's own delta the walk's raw fold
+    // keeps)
     let head_yaw_deg = state.head_yaw_off_deg.clamp(-20.0, 20.0);
     let mut pitch_rad = state.pitch_deg * 0.017_453_292;
     if speed > 0.2 {
@@ -4246,15 +4433,15 @@ fn build_horse_parts(state: &QuadrupedState) -> Vec<Part> {
     let tail_drift_z = speed * 2.0 * age_scale;
     let leg_cube = Cube {
         tex: (48.0, 21.0),
-        origin: [-3.0, -1.01, -1.0],
-        size: [4.0, 11.0, 4.0],
+        origin: [-3.0 * s, -1.01 * s, -1.0 * s],
+        size: [4.0 * s, 11.0 * s, 4.0 * s],
         inflate: 0.0,
         mirror: false,
     };
     let leg_cube_front = Cube {
         tex: (48.0, 21.0),
-        origin: [-3.0, -1.01, -1.9],
-        size: [4.0, 11.0, 4.0],
+        origin: [-3.0 * s, -1.01 * s, -1.9 * s],
+        size: [4.0 * s, 11.0 * s, 4.0 * s],
         inflate: 0.0,
         mirror: false,
     };
@@ -4263,26 +4450,26 @@ fn build_horse_parts(state: &QuadrupedState) -> Vec<Part> {
         // speaks; the TAIL the body's own child the transform chain
         // folds)
         Part {
-            pivot: [0.0, 11.0, 5.0],
+            pivot: [0.0, 11.0 * s, 5.0 * s],
             x_rot: 0.0,
             y_rot: 0.0,
             z_rot: 0.0,
             cubes: vec![Cube {
                 tex: (0.0, 32.0),
-                origin: [-5.0, -8.0, -17.0],
-                size: [10.0, 10.0, 22.0],
+                origin: [-5.0 * s, -8.0 * s, -17.0 * s],
+                size: [10.0 * s, 10.0 * s, 22.0 * s],
                 inflate: 0.05,
                 mirror: false,
             }],
             children: vec![Part {
-                pivot: [0.0, -5.0, 2.0],
+                pivot: [0.0, -5.0 * s, 2.0 * s],
                 x_rot: tail_x,
                 y_rot: 0.0,
                 z_rot: 0.0,
                 cubes: vec![Cube {
                     tex: (42.0, 36.0),
-                    origin: [-1.5, 0.0 + tail_drift_y, 0.0 + tail_drift_z],
-                    size: [3.0, 14.0, 4.0],
+                    origin: [-1.5 * s, 0.0 + tail_drift_y, 0.0 + tail_drift_z],
+                    size: [3.0 * s, 14.0 * s, 4.0 * s],
                     inflate: 0.0,
                     mirror: false,
                 }],
@@ -4294,43 +4481,43 @@ fn build_horse_parts(state: &QuadrupedState) -> Vec<Part> {
         // walk speaks: the named boxes the head's own cube list
         // folds)
         Part {
-            pivot: [0.0, 4.0, -12.0],
+            pivot: [0.0, 4.0 * s, -12.0 * s],
             x_rot: head_x,
             y_rot: head_y,
             z_rot: 0.0,
             cubes: vec![
                 Cube {
                     tex: (0.0, 13.0),
-                    origin: [-3.0, -11.0, -2.0],
-                    size: [6.0, 5.0, 7.0],
+                    origin: [-3.0 * s, -11.0 * s, -2.0 * s],
+                    size: [6.0 * s, 5.0 * s, 7.0 * s],
                     inflate: 0.0,
                     mirror: false,
                 },
                 Cube {
                     tex: (56.0, 36.0),
-                    origin: [-1.0, -11.0, 5.01],
-                    size: [2.0, 16.0, 2.0],
+                    origin: [-1.0 * s, -11.0 * s, 5.01 * s],
+                    size: [2.0 * s, 16.0 * s, 2.0 * s],
                     inflate: 0.0,
                     mirror: false,
                 },
                 Cube {
                     tex: (0.0, 25.0),
-                    origin: [-2.0, -11.0, -7.0],
-                    size: [4.0, 5.0, 5.0],
+                    origin: [-2.0 * s, -11.0 * s, -7.0 * s],
+                    size: [4.0 * s, 5.0 * s, 5.0 * s],
                     inflate: 0.0,
                     mirror: false,
                 },
                 Cube {
                     tex: (19.0, 16.0),
-                    origin: [0.55, -13.0, 4.0],
-                    size: [2.0, 3.0, 1.0],
+                    origin: [0.55 * s, -13.0 * s, 4.0 * s],
+                    size: [2.0 * s, 3.0 * s, 1.0 * s],
                     inflate: -0.001,
                     mirror: false,
                 },
                 Cube {
                     tex: (19.0, 16.0),
-                    origin: [-2.55, -13.0, 4.0],
-                    size: [2.0, 3.0, 1.0],
+                    origin: [-2.55 * s, -13.0 * s, 4.0 * s],
+                    size: [2.0 * s, 3.0 * s, 1.0 * s],
                     inflate: -0.001,
                     mirror: false,
                 },
@@ -4339,7 +4526,7 @@ fn build_horse_parts(state: &QuadrupedState) -> Vec<Part> {
         },
         // right hind leg (the plain builder's own unwrap — no mirror)
         Part {
-            pivot: [-4.0, 14.0, 7.0],
+            pivot: [-4.0 * s, 14.0 * s, 7.0 * s],
             x_rot: hind_r,
             y_rot: 0.0,
             z_rot: 0.0,
@@ -4348,7 +4535,7 @@ fn build_horse_parts(state: &QuadrupedState) -> Vec<Part> {
         },
         // left hind leg (the mirror's own wrap)
         Part {
-            pivot: [4.0, 14.0, 7.0],
+            pivot: [4.0 * s, 14.0 * s, 7.0 * s],
             x_rot: hind_l,
             y_rot: 0.0,
             z_rot: 0.0,
@@ -4360,7 +4547,7 @@ fn build_horse_parts(state: &QuadrupedState) -> Vec<Part> {
         },
         // right front leg
         Part {
-            pivot: [-4.0, 14.0, -10.0],
+            pivot: [-4.0 * s, 14.0 * s, -10.0 * s],
             x_rot: -amp,
             y_rot: 0.0,
             z_rot: 0.0,
@@ -4369,7 +4556,7 @@ fn build_horse_parts(state: &QuadrupedState) -> Vec<Part> {
         },
         // left front leg (the mirror's own wrap)
         Part {
-            pivot: [4.0, 14.0, -10.0],
+            pivot: [4.0 * s, 14.0 * s, -10.0 * s],
             x_rot: amp,
             y_rot: 0.0,
             z_rot: 0.0,

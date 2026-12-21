@@ -2997,6 +2997,12 @@ fn mob_kind_entity_id(kind: crate::mob::MobKind) -> &'static str {
         // table the selector reads — the mule census the wire name
         // speaks)
         crate::mob::MobKind::Mule => "minecraft:mule",
+        // THE UNDEAD HORSES' OWN IDS (the $Type rows the dev-246
+        // census banks — the wire names the from_wire_name's own
+        // admissions mirror, the type filter's predicate the same
+        // table reads)
+        crate::mob::MobKind::SkeletonHorse => "minecraft:skeleton_horse",
+        crate::mob::MobKind::ZombieHorse => "minecraft:zombie_horse",
     }
 }
 
@@ -9091,6 +9097,14 @@ pub struct App {
     /// the horse never renders, the honest missing-asset law the
     /// other bodies keep)
     pub horse_model: Option<crate::avatar::HorseModel>,
+    /// THE UNDEAD HORSE MODEL'S OWN BAKE (javap `UndeadHorseRenderer`
+    /// the dev-246 census banks — the four skins the $Type rows the
+    /// load sha1-verifies, the horse/baby pair the is_baby split
+    /// answers; the lane wore — the skeleton/zombie skin set the
+    /// UndeadHorseModel.load gate keeps: one missing row the None
+    /// the undead never renders, the honest missing-asset law the
+    /// horse's own lane wears)
+    pub undead_horse_model: Option<crate::avatar::UndeadHorseModel>,
     /// THE DONKEY'S OWN BAKE (javap `DonkeyModel` the 26.2 bytecode
     /// banks — the DONKEY_SCALE bake the whole transform scales: the
     /// long ears the horse's stubs the addOrReplaceChild replace, the
@@ -13916,6 +13930,7 @@ impl App {
             wandering_trader_model: None,
             llama_model: None,
             horse_model: None,
+            undead_horse_model: None,
             donkey_model: None,
             mule_model: None,
             horse_markings_model: None,
@@ -96966,6 +96981,9 @@ impl App {
         if self.horse_model.is_none() {
             self.horse_model = crate::avatar::HorseModel::load(&jar_root);
         }
+        if self.undead_horse_model.is_none() {
+            self.undead_horse_model = crate::avatar::UndeadHorseModel::load(&jar_root);
+        }
         // THE DONKEY'S OWN LAZY LOAD (the two-skin set the same cache
         // keeps — the load's sha1 verdict its own lane, the failed set
         // the honest unseen keeps while the horse draws)
@@ -97110,6 +97128,7 @@ impl App {
         let wandering_trader_model = self.wandering_trader_model.as_ref();
         let llama_model = self.llama_model.as_ref();
         let horse_model = self.horse_model.as_ref();
+        let undead_horse_model = self.undead_horse_model.as_ref();
         let donkey_model = self.donkey_model.as_ref();
         let mule_model = self.mule_model.as_ref();
         let horse_markings_model = self.horse_markings_model.as_ref();
@@ -97455,6 +97474,74 @@ impl App {
                     (
                         quads,
                         Box::new(move |u, v| mule.pixel(baby, u, v)),
+                    )
+                }
+                crate::mob::MobKind::SkeletonHorse => {
+                    // THE SKELETON HORSE'S OWN UNDEAD WALK (javap
+                    // `UndeadHorseRenderer` the 26.2 bytecode the
+                    // dev-246 census banks — the (model, babyModel)
+                    // pair the SKELETON row's layer bakes, the BARE
+                    // local-9 body the `createBodyMesh(CubeDeformation
+                    // .NONE)` mesh the HORSE row's scaling(1.1f) apply
+                    // the undead put never re-wears [the equine body
+                    // the BAKE-RAW size the 1.0 fold serves], the same
+                    // AbstractEquineModel walk the horse's own census
+                    // speaks). THE SKELETON'S OWN TEXTURE ($Type row —
+                    // the `textures/entity/horse/horse_skeleton.png`
+                    // Identifier the clinit pc 7-9 banks, the baby
+                    // pair the horse_skeleton_baby.png row the
+                    // SKELETON_BABY ctor serves, the getTextureLocation
+                    // walk the isBaby word picks).
+                    let Some(undead) = undead_horse_model else {
+                        continue; // the undead skins failed their sha1 — this body stays unseen
+                    };
+                    let state = crate::avatar::QuadrupedState {
+                        yaw_deg: mob.yaw,
+                        pitch_deg: head_pitch,
+                        head_yaw_off_deg: head_yaw,
+                        walk_pos: mob.walk.position_at(self.partial_tick),
+                        walk_speed: mob.walk.speed_at(self.partial_tick),
+                        age_ticks: mob.age_ticks as f32 + 0.5,
+                        death_time: mob.death_time_at(self.partial_tick),
+                    };
+                    let baby = mob.is_baby();
+                    let quads = undead.quads(&state, feet, cam.yaw, cam.pitch);
+                    (
+                        quads,
+                        Box::new(move |u, v| undead.pixel(0, baby, u, v)),
+                    )
+                }
+                crate::mob::MobKind::ZombieHorse => {
+                    // THE ZOMBIE HORSE'S OWN UNDEAD WALK (javap the
+                    // same ctor the dev-246 census banks — the
+                    // ZOMBIE row's layer the SAME bare local-9 body
+                    // the skeleton's row both serves [the pc 3673-3681
+                    // the second aload 9 put the
+                    // layerdefinitions_dev246.txt banks], the walk the
+                    // skeleton's own lane re-wears). THE ZOMBIE'S OWN
+                    // TEXTURE ($Type row — the
+                    // `textures/entity/horse/horse_zombie.png`
+                    // Identifier the clinit pc 49-51 banks, the baby
+                    // pair the horse_zombie_baby.png row the
+                    // ZOMBIE_BABY ctor serves, the getTextureLocation
+                    // walk the isBaby word picks).
+                    let Some(undead) = undead_horse_model else {
+                        continue; // the undead skins failed their sha1 — this body stays unseen
+                    };
+                    let state = crate::avatar::QuadrupedState {
+                        yaw_deg: mob.yaw,
+                        pitch_deg: head_pitch,
+                        head_yaw_off_deg: head_yaw,
+                        walk_pos: mob.walk.position_at(self.partial_tick),
+                        walk_speed: mob.walk.speed_at(self.partial_tick),
+                        age_ticks: mob.age_ticks as f32 + 0.5,
+                        death_time: mob.death_time_at(self.partial_tick),
+                    };
+                    let baby = mob.is_baby();
+                    let quads = undead.quads(&state, feet, cam.yaw, cam.pitch);
+                    (
+                        quads,
+                        Box::new(move |u, v| undead.pixel(1, baby, u, v)),
                     )
                 }
                 crate::mob::MobKind::Sheep => {
@@ -98365,6 +98452,18 @@ impl App {
                 crate::mob::MobKind::Mule => (
                     crate::mob::MULE_WIDTH as f32,
                     crate::mob::MULE_HEIGHT as f32,
+                ),
+                // THE UNDEAD HORSES' OWN SIZED LAW (javap the
+                // registration blocks the dev-246 census banks — the
+                // sized(1.3964844f, 1.6f) pairs the same consts the
+                // bbox walk reads)
+                crate::mob::MobKind::SkeletonHorse => (
+                    crate::mob::SKELETON_HORSE_WIDTH as f32,
+                    crate::mob::SKELETON_HORSE_HEIGHT as f32,
+                ),
+                crate::mob::MobKind::ZombieHorse => (
+                    crate::mob::ZOMBIE_HORSE_WIDTH as f32,
+                    crate::mob::ZOMBIE_HORSE_HEIGHT as f32,
                 ),
             };
             let (bbox_w, bbox_h) = if mob.is_baby() {

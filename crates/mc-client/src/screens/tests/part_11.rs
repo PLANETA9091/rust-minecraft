@@ -63736,3 +63736,418 @@ fn the_horse_baby_the_dedicated_bake_wears() {
 fn feet0() -> crate::math::Vec3 {
     crate::math::Vec3::new(0.0, 0.0, 0.0)
 }
+
+/// THE UNDEAD HORSES' OWN LANES (javap 26.2 `UndeadHorseRenderer` +
+/// `UndeadHorseRenderer$Type` + `SkeletonHorse`/`ZombieHorse` the
+/// dev-246 census banks — the four $Type rows the textures + layers
+/// the clinit's own put walk keeps, the suppliers the skeleton's
+/// 15.0/0.2 AND the zombie's 25.0 base-step pairs speak, the
+/// registration blocks the CREATURE/MONSTER category words serve,
+/// the BARE local-9 body the HORSE row's `MeshTransformer.scaling(
+/// 1.1f)` apply the undead puts pc 2902-2910/3673-3681 never
+/// re-wear, the loot pools the jsons answer, the foods the tags
+/// name, the age-lock the trio the tag carries): the port's own
+/// census the kind rows pin, the UndeadHorseModel the four skins
+/// the sha1 rows keep, the quads the bare body the horse's 1.1
+/// fold the ratio law answers, the baby the bare pair both lanes
+/// share.
+#[test]
+fn the_undead_horse_the_lanes_the_javap_banks() {
+    // THE ADMISSIONS (the wire names the from_wire_name lane draws —
+    // the roundtrip the wire_name row's inverse re-wears)
+    assert_eq!(
+        crate::mob::MobKind::from_wire_name("minecraft:skeleton_horse"),
+        crate::mob::MobKind::SkeletonHorse,
+        "the skeleton_horse word the admission draws"
+    );
+    assert_eq!(
+        crate::mob::MobKind::from_wire_name("minecraft:zombie_horse"),
+        crate::mob::MobKind::ZombieHorse,
+        "the zombie_horse word the admission draws"
+    );
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.wire_name(),
+        "minecraft:skeleton_horse",
+        "the skeleton's own id the registry row speaks"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.wire_name(),
+        "minecraft:zombie_horse",
+        "the zombie's own id the registry row speaks"
+    );
+    // THE CATEGORIES' OWN WORDS (the registration blocks the of()
+    // calls read — the SKELETON_HORSE put pc 5341 the CREATURE
+    // getstatic, the ZOMBIE_HORSE put pc 7087 the MONSTER
+    // getstatic the 26.2 registration the monster lane joins)
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.mob_category(),
+        crate::mob::MobCategory::Creature,
+        "the skeleton's own CREATURE word the registration banks"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.mob_category(),
+        crate::mob::MobCategory::Monster,
+        "the zombie's own MONSTER word the 26.2 registration banks"
+    );
+    // THE TARGET LANES' OWN PEACE (the category word the census
+    // pins — the targetSelector the goal tables gate: the zombie
+    // horse's targetSelector the base table never fills, the
+    // is_monster predicate the attack scan the kind's peace never
+    // arms)
+    assert!(
+        !crate::mob::MobKind::SkeletonHorse.is_monster(),
+        "the skeleton's peace the equine family keeps"
+    );
+    assert!(
+        !crate::mob::MobKind::ZombieHorse.is_monster(),
+        "the zombie horse's peace the goal-table gate keeps"
+    );
+    // THE SUPPLIERS' OWN WORDS (the createAttributes chains the
+    // census banks — the skeleton's 15.0 + 0.2 the two adds serve,
+    // the zombie's 25.0 the base step the supplier keeps)
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.max_health(),
+        15.0,
+        "the skeleton's own frail body the MAX_HEALTH add banks"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.max_health(),
+        25.0,
+        "the zombie's own body the MAX_HEALTH add banks"
+    );
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.movement_speed(),
+        0.20000000298023224,
+        "the skeleton's own step the second add re-arms"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.movement_speed(),
+        0.22499999403953552,
+        "the zombie's base step the supplier keeps"
+    );
+    // THE GOAL TABLE'S OWN ROWS (the base walk both kinds keep —
+    // no PanicGoal the honest absence speaks, the stroll 0.7 the
+    // prio-6 walk serves)
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.panic_speed(),
+        None,
+        "the skeleton's panic absence the goal table keeps"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.panic_speed(),
+        None,
+        "the zombie's panic absence the goal table keeps"
+    );
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.stroll_speed(),
+        0.7,
+        "the skeleton's stroll the base table banks"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.stroll_speed(),
+        0.7,
+        "the zombie's stroll the base table banks"
+    );
+    // THE SIGHT LINE'S OWN FOLD (the eyeHeight(1.52f) the builder
+    // chain both blocks keep — the mule's own 1.52 row the undead
+    // pair the same fold serves)
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.eye_height(),
+        1.52,
+        "the skeleton's sight line the explicit fold answers"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.eye_height(),
+        1.52,
+        "the zombie's sight line the explicit fold answers"
+    );
+    // THE VOICES' OWN ROWS (the getters the SoundEvents serve — the
+    // `entity.skeleton_horse.*` AND `entity.zombie_horse.*` ids the
+    // sounds.json rows bank)
+    use crate::mob::VoiceSlot;
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.voice_event(VoiceSlot::Ambient),
+        "entity.skeleton_horse.ambient",
+        "the skeleton's ambient voice the getter returns"
+    );
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.voice_event(VoiceSlot::Hurt),
+        "entity.skeleton_horse.hurt",
+        "the skeleton's hurt voice the getter returns"
+    );
+    assert_eq!(
+        crate::mob::MobKind::SkeletonHorse.voice_event(VoiceSlot::Death),
+        "entity.skeleton_horse.death",
+        "the skeleton's death voice the getter returns"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.voice_event(VoiceSlot::Ambient),
+        "entity.zombie_horse.ambient",
+        "the zombie's ambient voice the getter returns"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.voice_event(VoiceSlot::Hurt),
+        "entity.zombie_horse.hurt",
+        "the zombie's hurt voice the getter returns"
+    );
+    assert_eq!(
+        crate::mob::MobKind::ZombieHorse.voice_event(VoiceSlot::Death),
+        "entity.zombie_horse.death",
+        "the zombie's death voice the getter returns"
+    );
+    // THE EAT/ANGRY PAIR (the AbstractHorse base's aconst_null the
+    // skeleton's classfile never overrides — the None the honest
+    // absence keeps; the zombie's own getters the horse's null
+    // base REPLACES)
+    let mut skeleton = crate::mob::Zombie::new(11, 0.0, 0.0, 0.0, 11);
+    skeleton.kind = crate::mob::MobKind::SkeletonHorse;
+    assert_eq!(
+        skeleton.eat_voice(),
+        None,
+        "the skeleton's eat word the null base keeps"
+    );
+    assert_eq!(
+        skeleton.angry_voice(),
+        None,
+        "the skeleton's angry word the null base keeps"
+    );
+    let mut zombie = crate::mob::Zombie::new(12, 0.0, 0.0, 0.0, 12);
+    zombie.kind = crate::mob::MobKind::ZombieHorse;
+    assert_eq!(
+        zombie.eat_voice(),
+        Some("entity.zombie_horse.eat"),
+        "the zombie's eat word the own getter serves"
+    );
+    assert_eq!(
+        zombie.angry_voice(),
+        Some("entity.zombie_horse.angry"),
+        "the zombie's angry word the own getter serves"
+    );
+    // THE FOODS' OWN GATES (the tags the is() calls read — the
+    // skeleton the HORSE_FOOD tag the eight rows the horse's lane
+    // shares, the zombie the ZOMBIE_HORSE_FOOD tag the RED
+    // MUSHROOM row the json keeps)
+    assert!(
+        skeleton.is_food("golden_apple") && skeleton.is_food("golden_carrot"),
+        "the skeleton's food gate the HORSE_FOOD tag arms"
+    );
+    assert!(
+        !skeleton.is_food("red_mushroom"),
+        "the skeleton's gate the zombie's tag never names"
+    );
+    assert!(
+        zombie.is_food("red_mushroom"),
+        "the zombie's food gate the RED MUSHROOM row arms"
+    );
+    assert!(
+        !zombie.is_food("golden_apple"),
+        "the zombie's gate the HORSE_FOOD tag never arms"
+    );
+    // THE AGE LOCKS' OWN ROWS (the cannot_be_age_locked.json the
+    // trio the tag NAMES — the undead horses the lock the kinds
+    // refuse, the dandelion age-up the lane never passes)
+    assert!(
+        !skeleton.can_use_golden_dandelion("golden_dandelion"),
+        "the skeleton's lock the tag row refuses"
+    );
+    assert!(
+        !zombie.can_use_golden_dandelion("golden_dandelion"),
+        "the zombie's lock the tag row refuses"
+    );
+    // THE LOOT POOLS' OWN BANDS (the jsons the verbatim reads — the
+    // skeleton's BONE uniform 0..2, the zombie's ROTTEN FLESH
+    // uniform 2..3: the 400-draw sweeps the bands pin)
+    let bone = crate::mob::wire_id("bone").expect("the bone rides the wire");
+    let flesh = crate::mob::wire_id("rotten_flesh").expect("the flesh rides the wire");
+    let mut bone_min = i32::MAX;
+    let mut bone_max = 0i32;
+    for seed in 0u64..400 {
+        let mut body = crate::mob::Zombie::new(13, 0.0, 0.0, 0.0, seed);
+        body.kind = crate::mob::MobKind::SkeletonHorse;
+        body.health = 0.0;
+        for (item, n) in body.death_loot(false) {
+            if item == bone {
+                bone_min = bone_min.min(n);
+                bone_max = bone_max.max(n);
+            }
+        }
+    }
+    // the 0 roll the pool's own empty keeps (the count-0 roll the
+    // loot entry never spawns — the [1, 2] rows the pushed entries
+    // wear, the horse's leather sweep the same law keeps)
+    assert_eq!(
+        (bone_min, bone_max),
+        (1, 2),
+        "the skeleton's bone pool the uniform 0..2 band the sweep pins"
+    );
+    let mut flesh_min = i32::MAX;
+    let mut flesh_max = 0i32;
+    for seed in 0u64..400 {
+        let mut body = crate::mob::Zombie::new(14, 0.0, 0.0, 0.0, seed);
+        body.kind = crate::mob::MobKind::ZombieHorse;
+        body.health = 0.0;
+        for (item, n) in body.death_loot(false) {
+            if item == flesh {
+                flesh_min = flesh_min.min(n);
+                flesh_max = flesh_max.max(n);
+            }
+        }
+    }
+    assert_eq!(
+        (flesh_min, flesh_max),
+        (2, 3),
+        "the zombie's flesh pool the uniform 2..3 band the sweep pins"
+    );
+    // THE BOXES' OWN SIZED PAIRS (the registration blocks the
+    // sized(1.3964844f, 1.6f) pairs the consts bank — the box_for
+    // lane the same table reads)
+    let (w, h) = (
+        crate::mob::SKELETON_HORSE_WIDTH,
+        crate::mob::SKELETON_HORSE_HEIGHT,
+    );
+    assert_eq!(
+        (w, h),
+        (1.3964844, 1.6),
+        "the skeleton's sized pair the registration banks"
+    );
+    assert_eq!(
+        (
+            crate::mob::ZOMBIE_HORSE_WIDTH,
+            crate::mob::ZOMBIE_HORSE_HEIGHT
+        ),
+        (1.3964844, 1.6),
+        "the zombie's sized pair the registration banks"
+    );
+
+    // THE UNDEAD MODEL'S OWN LANE (the four skins the sha1 rows the
+    // load keeps, the pixel + quads walks the bare bake serves)
+    let root = assets_root();
+    let Some(undead) = crate::avatar::UndeadHorseModel::load(&root) else {
+        panic!("the cached extract the four undead rows load");
+    };
+    // THE OPAQUE TEXELS (the four skins the full 64x64 decode wears,
+    // the unused UV margins the vanilla layout's transparency keeps)
+    for kind_word in 0..2u8 {
+        for baby in [false, true] {
+            let mut opaque = 0;
+            for v in 0..64u32 {
+                for u in 0..64u32 {
+                    if undead.pixel(kind_word, baby, u as f32, v as f32)[3] == 255 {
+                        opaque += 1;
+                    }
+                }
+            }
+            // the skeleton_baby's 821 the honest small body keeps (the
+            // threshold the small row the decode still answers)
+            assert!(
+                opaque > 512,
+                "the opaque texels the kind {kind_word} baby {baby} skin wears"
+            );
+        }
+    }
+    // THE DISTINCT SKINS (the skeleton/zombie pair the $Type rows
+    // the texture pick serves — the (7, 13) probe the both skins the
+    // opaque texels the pairwise distinct words wear [the skeleton's
+    // bone-grey the zombie's flesh-green the same uv answers], the
+    // (10, 0) probe the baby split the skeleton_baby's own row
+    // wears [the baby's own shade the adult's bone-grey the split
+    // answers])
+    let skel_adult = undead.pixel(0, false, 7.0, 13.0);
+    let zomb_adult = undead.pixel(1, false, 7.0, 13.0);
+    assert_ne!(
+        skel_adult, zomb_adult,
+        "the skeleton/zombie pair the adult rows the distinct words wear"
+    );
+    assert_eq!(
+        skel_adult[3], 255,
+        "the probe texel the skeleton's opaque body keeps"
+    );
+    let skel_baby = undead.pixel(0, true, 10.0, 0.0);
+    assert_ne!(
+        skel_adult, skel_baby,
+        "the baby row the skeleton's own split wears"
+    );
+    // THE BARE BODY'S OWN WALK (the LayerDefinitions clinit the
+    // SKELETON_HORSE/ZOMBIE_HORSE puts the bare local-9 both
+    // register — the adult the eleven cubes the quads count wears,
+    // the baby the bare local-10 the ten cubes the split answers)
+    let state = crate::avatar::QuadrupedState {
+        yaw_deg: 0.0,
+        pitch_deg: 0.0,
+        head_yaw_off_deg: 0.0,
+        walk_pos: 0.0,
+        walk_speed: 0.0,
+        age_ticks: 1.0,
+        death_time: 0.0,
+    };
+    let quads = undead.quads(&state, feet0(), 0.0, 0.0);
+    assert_eq!(
+        quads.len(),
+        11 * 6,
+        "the bare body the eleven cubes the six faces each wears"
+    );
+    let baby_state = crate::avatar::QuadrupedState {
+        age_ticks: -1.0,
+        ..state
+    };
+    let baby_quads = undead.quads(&baby_state, feet0(), 0.0, 0.0);
+    assert_eq!(
+        baby_quads.len(),
+        10 * 6,
+        "the baby mesh the ten cubes the quads wear"
+    );
+    // THE 1.1 RATIO'S OWN LAW (the HORSE put's scaling apply the
+    // dev-246 lane banks — the horse's adult body the 1.1-folded
+    // bake wears, the undead's the BARE local-9 keeps: the
+    // corresponding points the same state the bake factor alone
+    // moves — the ratio the fold's own 1.1 the every nonzero pair
+    // the bound keeps)
+    let horse = crate::avatar::HorseModel::load(&root)
+        .expect("the fourteen-skin set the sha1 rows the extract serves");
+    let horse_quads = horse.quads(&state, feet0(), 0.0, 0.0);
+    assert_eq!(
+        horse_quads.len(),
+        quads.len(),
+        "the same equine walk the counts share"
+    );
+    // THE WORLD FOLD'S OWN AXES (the entity fold the avatar speaks —
+    // the x/z planes the pure 1/16 scale the bake law re-wears, the y
+    // the flip + the 1.501 anchor the offset the proportionality
+    // breaks — the ratio law the x/z axes the pairs answer)
+    let mut checked = 0usize;
+    for (hq, uq) in horse_quads.iter().zip(quads.iter()) {
+        for (hp, up) in hq.pts.iter().zip(uq.pts.iter()) {
+            for ai in [0usize, 2] {
+                let (hc, uc) = (hp[ai], up[ai]);
+                if uc.abs() > 1.0e-4 {
+                    let ratio = hc / uc;
+                    assert!(
+                        (ratio - 1.1).abs() < 1.0e-3,
+                        "the horse's {hc} the undead's {uc} the 1.1 fold the ratio keeps"
+                    );
+                    checked += 1;
+                }
+            }
+        }
+    }
+    assert!(
+        checked > 500,
+        "the bake factor the {checked} nonzero pairs the ratio law answers"
+    );
+    // THE BABY'S OWN BARE PAIR (the HORSE_BABY put AND the
+    // SKELETON_HORSE_BABY/ZOMBIE_HORSE_BABY puts the bare local-10
+    // all serve — the baby bodies the SAME points the no-transform
+    // law keeps)
+    let horse_baby = horse.quads(&baby_state, feet0(), 0.0, 0.0);
+    assert_eq!(horse_baby.len(), baby_quads.len(), "the same baby mesh");
+    for (hb, ub) in horse_baby.iter().zip(baby_quads.iter()) {
+        for (hp, up) in hb.pts.iter().zip(ub.pts.iter()) {
+            for (hc, uc) in hp.iter().zip(up.iter()) {
+                assert!(
+                    (hc - uc).abs() < 1.0e-5,
+                    "the baby bake the {hc} vs the {uc} the no-transform law keeps"
+                );
+            }
+        }
+    }
+}

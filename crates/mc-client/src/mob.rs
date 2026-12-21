@@ -1531,6 +1531,142 @@ pub enum MobKind {
     /// donkeyrenderer_type_558.txt speaks), the sha1 pins draw,
     /// the wire name the drawn-name honesty the admission rides.
     Mule,
+    /// THE SKELETON HORSE'S OWN KIND (javap 26.2 `SkeletonHorse
+    /// extends AbstractHorse` the equine chain the dev-246 census
+    /// banks — the supplier the skeleton's own createAttributes
+    /// speaks: the `createBaseHorseAttributes` base the chain rides,
+    /// the `add(MAX_HEALTH, 15.0)` the ldc2_w the skeleton's own
+    /// frail body banks, the `add(MOVEMENT_SPEED,
+    /// 0.20000000298023224)` the second add the skeleton's own
+    /// step re-arms — the chested override the family's other rows
+    /// carry the skeleton's supplier never speaks). The registration
+    /// the EntityTypes clinit's SKELETON_HORSE block arms (pc
+    /// 5333-5382 the entitytypes_dev246.txt banks — the
+    /// sized(1.3964844f, 1.6f) pair the equine box the MULE's own
+    /// 1.6 row shares, the eyeHeight(1.52f) the explicit fold the
+    /// sight line answers, the passengerAttachments([1.31875f]) the
+    /// seat height the builder banks, the clientTrackingRange(10)
+    /// the builder keeps, the CREATURE category the of() call
+    /// reads). The goal table the base walk keeps — the skeleton's
+    /// own `addBehaviourGoals` the EMPTY `return` the classfile
+    /// speaks [no behaviour goal the prio walk adds, the
+    /// AbstractHorse super's stroll 0.7 + look + rear table the
+    /// same rows the equine family wears, no PanicGoal the honest
+    /// absence keeps], the `canAgeUp` the `iconst_0` the undead
+    /// never ages the age walk refuses, the `mobInteract` the
+    /// `!isTamed() → PASS` pair the untamed skeleton the tame walk
+    /// never admits, the trap lane the SkeletonTrapGoal the ctor
+    /// banks [the setTrap(true) walk the prio-1 goal the selector
+    /// adds — the trap spawn the wire never serves the offline
+    /// sim the honest absence keeps]. The voices the skeleton's own
+    /// getstatics speak — the SKELETON_HORSE_AMBIENT/HURT/DEATH
+    /// SoundEvents the getters return, the `entity.skeleton_horse.*`
+    /// ids the sounds.json rows bank [the AMBIENT_WATER the
+    /// `isEyeInFluid(WATER)` branch the underwater walk serves —
+    /// the port's VoiceSlot the surface pair the lane keeps, the
+    /// water word the swim lane never banks]; the eat/angry words
+    /// the AbstractHorse base's `aconst_null` pair the skeleton's
+    /// classfile never overrides — the None the honest absence
+    /// keeps. The LOOT the jar's own
+    /// data/minecraft/loot_table/entities/skeleton_horse.json the
+    /// verbatim read — POOL 1 the BONE uniform 0..2 the set_count's
+    /// own band the roll keeps, the looting ench_count_increase the
+    /// client's enchant lane never arms. The age-lock the tag json
+    /// the trio names — data/minecraft/tags/entity_type/
+    /// cannot_be_age_locked.json the skeleton_horse row carries [the
+    /// zombie_horse/villager pair the same tag names], the golden
+    /// dandelion the lock the kind refuses. The undead's own MESH
+    /// the UndeadHorseRenderer$Type the SKELETON row banks — the
+    /// texture `textures/entity/horse/horse_skeleton.png` the
+    /// Identifier serves [the SKELETON_BABY row the
+    /// horse_skeleton_baby.png pair the is_baby split answers], the
+    /// ModelLayers.SKELETON_HORSE layer the clinit's BARE put keeps
+    /// — the local-9 body the `createBodyMesh(CubeDeformation.NONE)`
+    /// mesh the HORSE row's `MeshTransformer.scaling(1.1f)` apply
+    /// the skeleton's put NEVER re-wears [the pc 2902-2910 the
+    /// bare aload 9 the layerdefinitions_dev246.txt speaks, the
+    /// horse's own 1.1 the same local the HORSE put's pc 1953-1969
+    /// apply answers — the undead the equine body the BAKE-RAW
+    /// size serves], the HorseModel/BabyHorseModel pair the
+    /// UndeadHorseRenderer ctor bakes (the same (model, babyModel)
+    /// the AbstractHorseRenderer super serves), the sha1 pins draw,
+    /// the wire name the drawn-name honesty the admission rides.
+    SkeletonHorse,
+    /// THE ZOMBIE HORSE'S OWN KIND (javap 26.2 `ZombieHorse extends
+    /// AbstractHorse` the equine chain the dev-246 census banks —
+    /// the supplier the zombie's own createAttributes speaks: the
+    /// `createBaseHorseAttributes` base the chain rides, the
+    /// `add(MAX_HEALTH, 25.0)` the ldc2_w the zombie's own body
+    /// banks — the MOVEMENT_SPEED add the zombie's createAttributes
+    /// never re-arms, the base's 0.22499999403953552 the supplier
+    /// keeps [the randomizeAttributes the speed draw ALONE
+    /// re-arms: the `generateZombieHorseSpeed(supplier)` fold the
+    /// `(9.0 + next + next + next) / 42.15999984741211` triple
+    /// draw the bytecode keeps, the spawned zombie's step the
+    /// finalize walk banks]). The registration the EntityTypes
+    /// clinit's ZOMBIE_HORSE block arms (pc 7079-7128 the
+    /// entitytypes_dev246.txt banks — the sized(1.3964844f, 1.6f)
+    /// pair the equine box the skeleton's own row shares, the
+    /// eyeHeight(1.52f) the explicit fold answers, the
+    /// passengerAttachments([1.31875f]) the seat height banks, the
+    /// clientTrackingRange(10) the builder keeps, THE MONSTER
+    /// CATEGORY the of() call reads — the 26.2 registration the
+    /// zombie horse the MONSTER lane joins [the skeleton's CREATURE
+    /// row the sibling contrast keeps; the category the port's
+    /// census the registration's own word banks, the target lanes
+    /// the goal tables gate — the zombie horse's targetSelector the
+    /// base table never fills, the mob's peace the equine family
+    /// keeps]). The goal table the base walk + the zombie's own
+    /// `addBehaviourGoals` the pair the classfile speaks — the
+    /// FloatGoal prio-0 + the `TemptGoal(this, 1.25d,
+    /// ZOMBIE_HORSE_FOOD predicate, false)` prio-3 walk the
+    /// bytecode keeps [no stroll the addBehaviourGoals re-adds, the
+    /// AbstractHorse super's stroll 0.7 + look + rear table the
+    /// same rows wear, no PanicGoal the honest absence keeps], the
+    /// `canFallInLove` the `iconst_0` the love lane the zombie
+    /// refuses, the `removeWhenFarAway` the `iconst_1` the despawn
+    /// the zombie admits, the `interact` the
+    /// `setPersistenceRequired` the persistence the pet walk banks.
+    /// The voices the zombie's own getstatics speak — the
+    /// ZOMBIE_HORSE_AMBIENT/HURT/DEATH SoundEvents the getters
+    /// return, the `entity.zombie_horse.*` ids the sounds.json rows
+    /// bank, the ANGRY/EAT pair the zombie's own getters the
+    /// horse's null base REPLACES [the makeMad walk the angry word
+    /// plays, the fedFood walk the eat word serves]. The FOOD the
+    /// `ZOMBIE_HORSE_FOOD` tag the `is(ItemTags.ZOMBIE_HORSE_FOOD)`
+    /// call reads — data/minecraft/tags/item/zombie_horse_food.json
+    /// the RED MUSHROOM row the verbatim read keeps [the horse's
+    /// HORSE_FOOD tag the eight rows the zombie's gate never
+    /// shares]. The LOOT the jar's own
+    /// data/minecraft/loot_table/entities/zombie_horse.json the
+    /// verbatim read — POOL 1 the ROTTEN FLESH uniform 2..3 the
+    /// set_count's own band the roll keeps, the looting
+    /// ench_count_increase the client's enchant lane never arms.
+    /// The age-lock the tag json the trio names — the
+    /// cannot_be_age_locked.json the zombie_horse row carries [the
+    /// skeleton_horse/villager pair the same tag names], the golden
+    /// dandelion the lock the kind refuses. The spawn the plains
+    /// json's MONSTER row the 26.2 keeps — minecraft:zombie_horse
+    /// weight 5 min 1 max 1 the biome table banks [the
+    /// zombie_villager row the same weight the sibling keeps] — the
+    /// spawner's own zombie_horse draw the later round wears [the
+    /// port's monster table the four rendered kinds the draw
+    /// keeps], the jockey the NATURAL finalize's own walk banks —
+    /// the `EntityTypes.ZOMBIE.create(JOCKEY)` zombie the
+    /// `IRON_SPEAR` mainhand the startRiding pair the bytecode
+    /// serves. The undead's own MESH the UndeadHorseRenderer$Type
+    /// the ZOMBIE row banks — the texture
+    /// `textures/entity/horse/horse_zombie.png` the Identifier
+    /// serves [the ZOMBIE_BABY row the horse_zombie_baby.png pair
+    /// the is_baby split answers], the ModelLayers.ZOMBIE_HORSE
+    /// layer the clinit's BARE put keeps — the local-9 body the
+    /// skeleton's SKELETON_HORSE row the SAME local serves [the pc
+    /// 3673-3681 the bare aload 9 the layerdefinitions_dev246.txt
+    /// speaks, the HORSE row's 1.1 apply the zombie's put never
+    /// re-wears], the HorseModel/BabyHorseModel pair the
+    /// UndeadHorseRenderer ctor bakes, the sha1 pins draw, the wire
+    /// name the drawn-name honesty the admission rides.
+    ZombieHorse,
 }
 
 /// THE MOB CATEGORY'S OWN CENSUS SLICE (javap the 26.2 jar the
@@ -1601,6 +1737,19 @@ impl MobKind {
             | MobKind::Spider
             | MobKind::Creeper
             | MobKind::Warden => MobCategory::Monster,
+            // THE UNDEAD HORSES' OWN CATEGORY ROWS (javap the
+            // EntityTypes clinit's registration blocks the 26.2 jar
+            // the dev-246 census banks — the SKELETON_HORSE put pc
+            // 5341 the CREATURE getstatic the of() call reads [the
+            // equine family's own friendly word the horse/donkey/mule
+            // rows the same lane serves], the ZOMBIE_HORSE put pc
+            // 7087 the MONSTER getstatic the 26.2 registration the
+            // zombie horse the monster lane joins [the plains json's
+            // monster row the same category the biome table banks;
+            // the category word the census pins — the TARGET LANES
+            // the goal tables gate, the zombie horse's targetSelector
+            // the base table never fills, the is_monster predicate
+            // the attack scan the kind's peace never arms])
             MobKind::Pig | MobKind::Cow | MobKind::Sheep | MobKind::Chicken | MobKind::Wolf => {
                 MobCategory::Creature
             }
@@ -1639,6 +1788,20 @@ impl MobKind {
             // plains json's creature row the same cap the friendly
             // lane answers)
             MobKind::Donkey => MobCategory::Creature,
+            // THE SKELETON HORSE'S OWN CREATURE WORD (javap the
+            // EntityTypes clinit's SKELETON_HORSE registration pc
+            // 5341-5344 the entitytypes_dev246.txt banks — the
+            // CREATURE getstatic the of() call reads, the equine
+            // family's own friendly word the horse/donkey/mule rows
+            // the same lane serves)
+            MobKind::SkeletonHorse => MobCategory::Creature,
+            // THE ZOMBIE HORSE'S OWN MONSTER WORD (javap the
+            // EntityTypes clinit's ZOMBIE_HORSE registration pc
+            // 7087-7090 the same dump banks — the MONSTER getstatic
+            // the of() call reads, the 26.2 registration the zombie
+            // horse the monster lane joins — the plains json's
+            // monster row the same category the biome table banks)
+            MobKind::ZombieHorse => MobCategory::Monster,
         }
     }
 }
@@ -1705,6 +1868,20 @@ impl MobKind {
             // bake the sha1 the census pins draws, the chest pair
             // the hasChest word the same gate arms)
             MobKind::Mule
+        } else if name == "minecraft:skeleton_horse" {
+            // THE SKELETON HORSE'S OWN ADMISSION (the Add Entity name
+            // the wire's `minecraft:skeleton_horse` word the undead
+            // body the merge renders — the UndeadHorseModel the BARE
+            // local-9 bake the sha1 the census pins draws, the
+            // skeleton skin the $Type row the texture pick serves)
+            MobKind::SkeletonHorse
+        } else if name == "minecraft:zombie_horse" {
+            // THE ZOMBIE HORSE'S OWN ADMISSION (the Add Entity name
+            // the wire's `minecraft:zombie_horse` word the undead
+            // body the merge renders — the UndeadHorseModel the BARE
+            // local-9 bake the same walk serves, the zombie skin the
+            // $Type row the texture pick answers)
+            MobKind::ZombieHorse
         } else {
             MobKind::Zombie
         }
@@ -1738,6 +1915,14 @@ impl MobKind {
             // same table the selector reads — the mule census the
             // wire name speaks)
             MobKind::Mule => "minecraft:mule",
+            // THE UNDEAD HORSES' OWN IDS (the $Type rows the renderer
+            // the dev-246 census banks — the SKELETON/ZOMBIE rows the
+            // ResourceKey pairs the EntityTypeIds registry serves,
+            // the wire names the `minecraft:skeleton_horse` /
+            // `minecraft:zombie_horse` words the from_wire_name's
+            // own admissions mirror)
+            MobKind::SkeletonHorse => "minecraft:skeleton_horse",
+            MobKind::ZombieHorse => "minecraft:zombie_horse",
         }
     }
 
@@ -1848,6 +2033,12 @@ impl MobKind {
             // ldc_w the builder chain keeps, the taller frame the
             // 1.6 height the sight line the explicit fold answers)
             MobKind::Mule => 1.52,
+            // THE UNDEAD HORSES' OWN SIGHT LINE (javap the EntityTypes
+            // clinit's registration blocks the 26.2 jar the dev-246
+            // census banks — the SKELETON_HORSE pc 5356-5359 AND the
+            // ZOMBIE_HORSE pc 7102-7105 the eyeHeight(1.52f) the
+            // ldc_w the SAME builder fold the mule's own row keeps)
+            MobKind::SkeletonHorse | MobKind::ZombieHorse => 1.52,
         }
     }
 
@@ -1939,6 +2130,18 @@ impl MobKind {
             // the 53.0 the same row keeps, the chested randomize
             // the health draw ALONE re-arms)
             MobKind::Mule => 53.0,
+            // THE SKELETON HORSE'S OWN FRAIL BODY (javap
+            // `SkeletonHorse.createAttributes` pc 3-9 the 26.2 jar
+            // the dev-246 census banks — the `createBaseHorseAttributes`
+            // base the chain rides, the `add(MAX_HEALTH, 15.0)` the
+            // ldc2_w the skeleton's own add the supplier banks [the
+            // chested chain's 53.0 the skeleton's own row REPLACES])
+            MobKind::SkeletonHorse => 15.0,
+            // THE ZOMBIE HORSE'S OWN BODY (javap
+            // `ZombieHorse.createAttributes` pc 3-9 the same dump
+            // banks — the base the chain rides, the `add(MAX_HEALTH,
+            // 25.0)` the ldc2_w the zombie's own add answers)
+            MobKind::ZombieHorse => 25.0,
         }
     }
 
@@ -2009,6 +2212,15 @@ impl MobKind {
             // same absence the equine family keeps, the None the
             // honest lane wears)
             MobKind::Mule => None,
+            // THE UNDEAD HORSES' OWN PANIC ABSENCE (javap the goal
+            // tables the dev-246 census banks — the skeleton's own
+            // `addBehaviourGoals` the EMPTY return the classfile
+            // speaks, the zombie's own the Float + Tempt pair the
+            // prio walk adds, the AbstractHorse super's registerGoals
+            // the stroll/look/rear rows the same table serves, NO
+            // PanicGoal the goal table ever names — the None the
+            // equine family's honest lane both kinds keep)
+            MobKind::SkeletonHorse | MobKind::ZombieHorse => None,
         }
     }
 
@@ -2081,6 +2293,23 @@ impl MobKind {
             // REPLACES, the mule's own 0.175 word the supplier
             // registers)
             MobKind::Mule => 0.17499999701976776,
+            // THE SKELETON HORSE'S OWN STEP (javap
+            // `SkeletonHorse.createAttributes` pc 12-18 the dev-246
+            // census banks — the `add(MOVEMENT_SPEED,
+            // 0.20000000298023224)` the second add the skeleton's
+            // own supplier re-arms [the base's 0.225 the skeleton's
+            // own row REPLACES])
+            MobKind::SkeletonHorse => 0.20000000298023224,
+            // THE ZOMBIE HORSE'S OWN BASE STEP (javap
+            // `ZombieHorse.createAttributes` the MOVEMENT_SPEED add
+            // the classfile never speaks — the base's
+            // 0.22499999403953552 the supplier keeps [the
+            // randomizeAttributes the speed draw ALONE re-arms: the
+            // `generateZombieHorseSpeed` fold the
+            // `(9.0 + next + next + next) / 42.15999984741211`
+            // triple draw the spawned body banks, the registered
+            // base the census word serves])
+            MobKind::ZombieHorse => 0.22499999403953552,
         }
     }
 
@@ -2152,6 +2381,14 @@ impl MobKind {
             // WaterAvoidingRandomStrollGoal(this, 0.7d) the prio-7
             // walk the AbstractHorse table keeps)
             MobKind::Mule => 0.7,
+            // THE UNDEAD HORSES' OWN STROLL (javap
+            // `AbstractHorse.registerGoals` pc 55-72 the dev-246
+            // census banks — the `WaterAvoidingRandomStrollGoal
+            // (this, 0.7d)` the prio-6 walk the base table keeps,
+            // the skeleton's empty addBehaviourGoals AND the
+            // zombie's Float/Tempt pair the stroll row never
+            // re-adds — the same 0.7 word both kinds wear)
+            MobKind::SkeletonHorse | MobKind::ZombieHorse => 0.7,
         }
     }
 
@@ -2290,6 +2527,27 @@ impl MobKind {
             (MobKind::Mule, VoiceSlot::Ambient) => "entity.mule.ambient",
             (MobKind::Mule, VoiceSlot::Hurt) => "entity.mule.hurt",
             (MobKind::Mule, VoiceSlot::Death) => "entity.mule.death",
+            // THE SKELETON HORSE'S OWN ROWS (javap
+            // `SkeletonHorse.getAmbientSound`/`getHurtSound`/
+            // `getDeathSound` the 26.2 jar the dev-246 census banks —
+            // the SKELETON_HORSE_AMBIENT/HURT/DEATH SoundEvents the
+            // getters return, the `entity.skeleton_horse.*` ids the
+            // sounds.json rows wear [the AMBIENT_WATER the
+            // `isEyeInFluid(WATER)` branch the underwater walk
+            // serves — the port's VoiceSlot the surface pair the
+            // lane keeps, the water word the swim lane never banks])
+            (MobKind::SkeletonHorse, VoiceSlot::Ambient) => "entity.skeleton_horse.ambient",
+            (MobKind::SkeletonHorse, VoiceSlot::Hurt) => "entity.skeleton_horse.hurt",
+            (MobKind::SkeletonHorse, VoiceSlot::Death) => "entity.skeleton_horse.death",
+            // THE ZOMBIE HORSE'S OWN ROWS (javap
+            // `ZombieHorse.getAmbientSound`/`getHurtSound`/
+            // `getDeathSound` the same dump banks — the
+            // ZOMBIE_HORSE_AMBIENT/HURT/DEATH SoundEvents the
+            // getters return, the `entity.zombie_horse.*` ids the
+            // sounds.json rows wear)
+            (MobKind::ZombieHorse, VoiceSlot::Ambient) => "entity.zombie_horse.ambient",
+            (MobKind::ZombieHorse, VoiceSlot::Hurt) => "entity.zombie_horse.hurt",
+            (MobKind::ZombieHorse, VoiceSlot::Death) => "entity.zombie_horse.death",
         }
     }
 
@@ -2427,6 +2685,21 @@ impl MobKind {
             // Entity.playStepSound(pos, state) base impl the block
             // walk keeps)
             MobKind::Mule => {
+                use mc_registry::generated::block_sounds as bs;
+                let idx = bs::sound_index(under?)?;
+                let (volume, pitch) =
+                    crate::sound::Lane::Step.fold(bs::SOUND_VOLUME[idx], bs::SOUND_PITCH[idx]);
+                Some((crate::sound::Lane::Step.event_of(idx), volume, pitch))
+            }
+            // THE UNDEAD HORSES' OWN BASE LAW — the playStepSound
+            // override neither classfile carries (javap `SkeletonHorse`
+            // AND `ZombieHorse` the 26.2 classfiles the method tables
+            // name not — the equine the base walk the horse's own
+            // absence keeps, the Entity.playStepSound(pos, state)
+            // base impl the block walk serves [the skeleton's WATER
+            // step lanes the swim branch the port's step voice the
+            // land walk keeps])
+            MobKind::SkeletonHorse | MobKind::ZombieHorse => {
                 use mc_registry::generated::block_sounds as bs;
                 let idx = bs::sound_index(under?)?;
                 let (volume, pitch) =
@@ -2731,6 +3004,17 @@ pub const DONKEY_JUMP_STRENGTH: f32 = 0.5;
 /// read).
 pub const MULE_WIDTH: f64 = 1.3964844;
 pub const MULE_HEIGHT: f64 = 1.6;
+
+/// THE UNDEAD HORSES' OWN SIZED PAIRS (javap the EntityTypes clinit's
+/// registration blocks the 26.2 jar the dev-246 census banks — the
+/// SKELETON_HORSE pc 5347-5353 AND the ZOMBIE_HORSE pc 7093-7099
+/// the `sized(1.3964844f, 1.6f)` ldc_w pairs the builder chains
+/// speak, the equine box the mule's own 1.6 row the same fold
+/// serves, the eyeHeight(1.52f) the sight line the census arms)
+pub const SKELETON_HORSE_WIDTH: f64 = 1.3964844;
+pub const SKELETON_HORSE_HEIGHT: f64 = 1.6;
+pub const ZOMBIE_HORSE_WIDTH: f64 = 1.3964844;
+pub const ZOMBIE_HORSE_HEIGHT: f64 = 1.6;
 
 /// THE DONKEY'S OWN HEALTH GENETICS (javap
 /// `AbstractChestedHorse.randomizeAttributes` 0-25 the chested
@@ -6606,6 +6890,11 @@ impl Zombie {
             // chain speaks, the equine box the MULE_ consts bank,
             // the taller frame the 1.6 row wears)
             MobKind::Mule => (MULE_WIDTH, MULE_HEIGHT),
+            // THE UNDEAD HORSES' OWN SIZED LAW (javap the registration
+            // blocks the dev-246 census banks — the sized(1.3964844f,
+            // 1.6f) pairs the same consts the box lanes read)
+            MobKind::SkeletonHorse => (SKELETON_HORSE_WIDTH, SKELETON_HORSE_HEIGHT),
+            MobKind::ZombieHorse => (ZOMBIE_HORSE_WIDTH, ZOMBIE_HORSE_HEIGHT),
         };
         // THE BABY'S OWN DIMENSIONS (javap `Sheep.getDefaultDimensions`
         // the isBaby arm the dump names — the half-sized box the baby
@@ -9404,6 +9693,14 @@ impl Zombie {
             // the `entity.mule.eat` id the sounds.json row wears —
             // NO baby split the mule's own row speaks)
             MobKind::Mule => Some("entity.mule.eat"),
+            // THE ZOMBIE HORSE'S OWN EAT WORD (javap
+            // `ZombieHorse.getEatingSound` the 26.2 bytecode the
+            // dev-246 census banks — the ZOMBIE_HORSE_EAT SoundEvent
+            // the getstatic the body keeps, the `entity.zombie_horse
+            // .eat` id the sounds.json row wears [the horse's baby
+            // split the zombie's own row never wears — the horse's
+            // HORSE_EAT_BABY pair the zombie's gate never shares])
+            MobKind::ZombieHorse => Some("entity.zombie_horse.eat"),
             // the Sheep/Cow the base's own empty playEatingSound law
             // speaks — no eat row the sound sets name
             _ => None,
@@ -9439,6 +9736,15 @@ impl Zombie {
             // keeps, the `entity.mule.angry` id the sounds.json row
             // wears — NO baby split the mule's own row speaks)
             MobKind::Mule => Some("entity.mule.angry"),
+            // THE ZOMBIE HORSE'S OWN ANGRY WORD (javap
+            // `ZombieHorse.getAngrySound` the 26.2 bytecode the
+            // dev-246 census banks — the ZOMBIE_HORSE_ANGRY
+            // SoundEvent the getstatic the body keeps, the
+            // `entity.zombie_horse.angry` id the sounds.json row
+            // wears [the AbstractHorse base's aconst_null the
+            // zombie's own getter REPLACES — the makeMad walk the
+            // angry word plays])
+            MobKind::ZombieHorse => Some("entity.zombie_horse.angry"),
             _ => None,
         }
     }
@@ -10134,6 +10440,20 @@ impl Zombie {
             // never re-speaks — the HORSE_FOOD tag the shared rows
             // answer, the mule the same golden rows the press feeds)
             MobKind::Mule => HORSE_FOOD.contains(&held_item),
+            // THE SKELETON HORSE'S OWN FOOD GATE (javap `SkeletonHorse`
+            // the isFood override the classfile never carries — the
+            // AbstractHorse super's gate the HORSE_FOOD tag the shared
+            // rows answer, the skeleton the same eight rows the
+            // horse's own lane wears)
+            MobKind::SkeletonHorse => HORSE_FOOD.contains(&held_item),
+            // THE ZOMBIE HORSE'S OWN FOOD GATE (javap
+            // `ZombieHorse.isFood` the 26.2 bytecode the dev-246
+            // census banks — the `is(ItemTags.ZOMBIE_HORSE_FOOD)`
+            // call the zombie's own tag reads, the
+            // zombie_horse_food.json the RED MUSHROOM row the
+            // verbatim read keeps [the horse's HORSE_FOOD tag the
+            // eight rows the zombie's gate never shares])
+            MobKind::ZombieHorse => held_item == "red_mushroom",
         }
     }
 
@@ -10381,6 +10701,13 @@ impl Zombie {
             MobKind::Mule => {
                 held_item == "golden_dandelion" && self.age < 0 && self.age_lock_particle_timer == 0
             }
+            // THE UNDEAD HORSES' OWN LOCK (javap the jar's own
+            // cannot_be_age_locked.json the values speak —
+            // zombie_horse/skeleton_horse/villager the trio the tag
+            // NAMES, the undead horses the tag CARRIES: the dandelion
+            // age-up lane the lock the kinds refuse [the horse/
+            // donkey/mule rows the always-pass the contrast keeps])
+            MobKind::SkeletonHorse | MobKind::ZombieHorse => false,
         }
     }
 
@@ -10845,6 +11172,35 @@ impl Zombie {
                         out.push((chest, 1));
                     }
                     self.has_chest = false;
+                }
+            }
+            MobKind::SkeletonHorse => {
+                // THE SKELETON HORSE'S OWN POOL (the jar's
+                // data/minecraft/loot_table/entities/skeleton_horse
+                // .json the verbatim read — POOL 1 the BONE uniform
+                // 0..2 the set_count's own band the roll keeps, the
+                // horse's leather shape the skeleton's own item the
+                // json answers, the looting ench_count_increase the
+                // client's enchant lane never arms)
+                let count = self.rng.next_int_inclusive(0, 2);
+                if count > 0 {
+                    if let Some(item) = wire_id("bone") {
+                        out.push((item, count));
+                    }
+                }
+            }
+            MobKind::ZombieHorse => {
+                // THE ZOMBIE HORSE'S OWN POOL (the jar's
+                // data/minecraft/loot_table/entities/zombie_horse.json
+                // the verbatim read — POOL 1 the ROTTEN FLESH uniform
+                // 2..3 the set_count's own band the roll keeps [the
+                // 2.0 min the zombie's own floor the leather pool's
+                // 0.0 the contrast keeps], the looting
+                // ench_count_increase the client's enchant lane never
+                // arms)
+                let count = self.rng.next_int_inclusive(2, 3);
+                if let Some(item) = wire_id("rotten_flesh") {
+                    out.push((item, count));
                 }
             }
         }
@@ -11840,6 +12196,8 @@ pub fn kind_bb_width(kind: MobKind) -> f64 {
         MobKind::Horse => HORSE_WIDTH,
         MobKind::Donkey => DONKEY_WIDTH,
         MobKind::Mule => MULE_WIDTH,
+        MobKind::SkeletonHorse => SKELETON_HORSE_WIDTH,
+        MobKind::ZombieHorse => ZOMBIE_HORSE_WIDTH,
     }
 }
 
@@ -22351,6 +22709,8 @@ mod tests {
             MobKind::Horse => (HORSE_WIDTH, HORSE_HEIGHT),
             MobKind::Donkey => (DONKEY_WIDTH, DONKEY_HEIGHT),
             MobKind::Mule => (MULE_WIDTH, MULE_HEIGHT),
+            MobKind::SkeletonHorse => (SKELETON_HORSE_WIDTH, SKELETON_HORSE_HEIGHT),
+            MobKind::ZombieHorse => (ZOMBIE_HORSE_WIDTH, ZOMBIE_HORSE_HEIGHT),
         };
         for (k, m) in mobs.iter().enumerate() {
             let (w, h) = dims(m.kind);
