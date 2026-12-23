@@ -9128,6 +9128,14 @@ pub struct App {
     /// the markings pass never renders, the honest missing-asset law
     /// the coat lane keeps)
     pub horse_markings_model: Option<crate::avatar::HorseMarkingsModel>,
+    /// THE EQUINE SADDLE LAYER'S OWN BAKE (javap `SimpleEquipmentLayer`
+    /// + `saddle.json` the 26.2 bytecode banks — the armorCutoutNoCull
+    /// pass the five folder rows the byte-identical texture serves: the
+    /// horse/donkey/mule/skeleton/zombie folders the same sha1 row the
+    /// load gate keeps, the blanket + the wrap rows the ONLY opaque
+    /// texels the decode serves; `None` = the saddle pass never
+    /// renders, the honest missing-asset law the coat lane keeps)
+    pub equine_saddle_model: Option<crate::avatar::EquineSaddleModel>,
     /// THE FOURTH MOB's own WOOL (the SheepFurModel inflate-mesh over
     /// the sheep_wool.png texture — the SheepWoolLayer's own overlay,
     /// the dye tint the DyeColor table multiplies) — loaded lazily
@@ -13934,6 +13942,7 @@ impl App {
             donkey_model: None,
             mule_model: None,
             horse_markings_model: None,
+            equine_saddle_model: None,
             sheep_wool_model: None,
             sheep_wool_undercoat_model: None,
             baby_sheep_model: None,
@@ -97002,6 +97011,17 @@ impl App {
         if self.horse_markings_model.is_none() {
             self.horse_markings_model = crate::avatar::HorseMarkingsModel::load(&jar_root);
         }
+        // THE EQUINE SADDLE LAYER'S OWN LAZY LOAD (the five folder rows
+        // the same cache keeps — the load's sha1 verdict its own lane,
+        // the failed row the honest unseen keeps while the bodies draw;
+        // the byte-identical set the first row's folder the load gate
+        // serves [the kind's own row the saddle arm answers])
+        if self.equine_saddle_model.is_none() {
+            self.equine_saddle_model = crate::avatar::EquineSaddleModel::load(
+                &jar_root,
+                crate::avatar::HORSE_SADDLE_RUNTIME_PATHS[0],
+            );
+        }
         // THE VARIANT SKINS' OWN LAZY WALK (the cold/warm pairs the
         // same cache keeps — each load's sha1 verdict its own lane,
         // the failed variant the honest unseen keeps while the others
@@ -97132,6 +97152,7 @@ impl App {
         let donkey_model = self.donkey_model.as_ref();
         let mule_model = self.mule_model.as_ref();
         let horse_markings_model = self.horse_markings_model.as_ref();
+        let equine_saddle_model = self.equine_saddle_model.as_ref();
         // the variants' honesty is ITS OWN lane: a failed variant skin
         // keeps only that variant's birds unseen, the temperate keeps
         // drawing
@@ -97185,6 +97206,27 @@ impl App {
         // tuple rides the body draw the layer's order speaks, the NONE
         // kind the invisible gate refuses
         let mut markings_overlay: Option<(Vec<crate::avatar::AvatarQuad>, u8, bool)> = None;
+        // THE EQUINE SADDLE LAYER's out-of-band carry (javap the
+        // SimpleEquipmentLayer submit the 26.2 bytecode banks — the
+        // HORSE_SADDLE/DONKEY_SADDLE/MULE_SADDLE layer types the
+        // renderer ctors' own pairs serve, the armorCutoutNoCull pass
+        // the FULL saddle mesh the cutout texture samples): the tuple
+        // rides the body draw the layer's order speaks [the
+        // HorseRenderer's ctor walk the markings FIRST the saddle
+        // LAST adds — the saddle pass the markings' own pixels
+        // overpaint], the EQUIPPABLE's own two gates the submit's
+        // jumps keep (the `Equippable.assetId` empty the saddle-less
+        // stack never arms, the `isBaby && babyModel == null` the
+        // foal's own walk returns — the port's saddled + baby words
+        // the same gates serve), the rein lines the isRidden word
+        // the ridingParts bits answer
+        let mut saddle_overlay: Option<Vec<crate::avatar::AvatarQuad>> = None;
+        // THE RIDDEN MOUNT'S OWN WORD (the EquineSaddleModel
+        // setupAnim's ridingParts walk the vanilla law keeps — the
+        // `left/right_saddle_line.visible = state.isRidden` bits the
+        // pair answers): the id the ride lane's own verdict serves,
+        // the net + the offline rides the same walk answers
+        let ridden_id = self.ride_horse_id();
         // THE UNDERCOAT LAYER's out-of-band carry (the
         // SheepWoolUndercoatLayer's own render order — SheepRenderer's
         // ctor bytecode adds the undercoat layer FIRST (loc 45..48),
@@ -97393,6 +97435,29 @@ impl App {
                             markings_overlay = Some((mk_quads, mob.horse_markings, baby));
                         }
                     }
+                    // THE SADDLE LAYER'S OWN GATE (javap the
+                    // SimpleEquipmentLayer submit the 26.2 bytecode
+                    // banks — the EQUIPPABLE's assetId the saddle.json
+                    // row serves, the `isBaby && babyModel == null`
+                    // walk the foal's own draw returns, the HORSE_SADDLE
+                    // bake the scaling(1.1f) apply the adult row
+                    // multiplies): the equipped ADULT body the overlay
+                    // rides, the rein lines the isRidden word the
+                    // ridingParts bits answer
+                    if mob.saddled && !baby {
+                        if equine_saddle_model.is_some() {
+                            saddle_overlay = Some(crate::avatar::equine_saddle_quads(
+                                &state,
+                                crate::avatar::HORSE_SCALE,
+                                false,
+                                false,
+                                ridden_id == Some(mob.id),
+                                feet,
+                                cam.yaw,
+                                cam.pitch,
+                            ));
+                        }
+                    }
                     (
                         quads,
                         Box::new(move |u, v| horse.pixel(variant, baby, u, v)),
@@ -97432,6 +97497,32 @@ impl App {
                     let baby = mob.is_baby();
                     let has_chest = mob.has_chest;
                     let quads = donkey.quads(&state, has_chest, feet, cam.yaw, cam.pitch);
+                    // THE SADDLE LAYER'S OWN GATE (javap the
+                    // DonkeyRenderer ctor the donkeyrenderer_dev247.txt
+                    // banks — the ONE SimpleEquipmentLayer the
+                    // (DONKEY_SADDLE) ctor arg the registration serves,
+                    // the EquineSaddleModel@DONKEY_SADDLE bake the
+                    // createSaddleLayer(0.87f) call the
+                    // layerdefinitions_dev246.txt row speaks [the
+                    // DONKEY_TRANSFORMER's chest pair + the long ears
+                    // the saddle mesh the modifyMesh walk re-banks —
+                    // the caller's has_chest word the pair's presence
+                    // answers]): the equipped ADULT body the overlay
+                    // rides, the rein lines the isRidden word answers
+                    if mob.saddled && !baby {
+                        if equine_saddle_model.is_some() {
+                            saddle_overlay = Some(crate::avatar::equine_saddle_quads(
+                                &state,
+                                crate::avatar::DONKEY_SCALE,
+                                true,
+                                has_chest,
+                                ridden_id == Some(mob.id),
+                                feet,
+                                cam.yaw,
+                                cam.pitch,
+                            ));
+                        }
+                    }
                     (
                         quads,
                         Box::new(move |u, v| donkey.pixel(baby, u, v)),
@@ -97471,6 +97562,28 @@ impl App {
                     let baby = mob.is_baby();
                     let has_chest = mob.has_chest;
                     let quads = mule.quads(&state, has_chest, feet, cam.yaw, cam.pitch);
+                    // THE SADDLE LAYER'S OWN GATE (javap the
+                    // layerdefinitions_dev246.txt MULE_SADDLE row the
+                    // createSaddleLayer(0.92f) call banks — the MULE
+                    // bake the 0.92 factor the createBodyLayer walk
+                    // re-wears, the same EquineSaddleModel mesh the
+                    // donkey's own layer serves): the equipped ADULT
+                    // body the overlay rides, the rein lines the
+                    // isRidden word answers
+                    if mob.saddled && !baby {
+                        if equine_saddle_model.is_some() {
+                            saddle_overlay = Some(crate::avatar::equine_saddle_quads(
+                                &state,
+                                crate::avatar::MULE_SCALE,
+                                true,
+                                has_chest,
+                                ridden_id == Some(mob.id),
+                                feet,
+                                cam.yaw,
+                                cam.pitch,
+                            ));
+                        }
+                    }
                     (
                         quads,
                         Box::new(move |u, v| mule.pixel(baby, u, v)),
@@ -97506,6 +97619,31 @@ impl App {
                     };
                     let baby = mob.is_baby();
                     let quads = undead.quads(&state, feet, cam.yaw, cam.pitch);
+                    // THE SADDLE LAYER'S OWN GATE (javap the
+                    // UndeadHorseRenderer ctor the undeadrenderer_dev246
+                    // .txt banks — the SimpleEquipmentLayer pair the
+                    // HORSE_SADDLE row the skeleton/zombie
+                    // registrations serve, the SKELETON_HORSE_SADDLE
+                    // AND the ZOMBIE_HORSE_SADDLE puts the BARE
+                    // aload-11 local both register [the 1.1 apply the
+                    // undead rows NEVER re-wear — the BAKE-RAW 1.0 the
+                    // undead lane keeps]): the equipped ADULT body the
+                    // overlay rides, the rein lines the isRidden word
+                    // answers
+                    if mob.saddled && !baby {
+                        if equine_saddle_model.is_some() {
+                            saddle_overlay = Some(crate::avatar::equine_saddle_quads(
+                                &state,
+                                1.0,
+                                false,
+                                false,
+                                ridden_id == Some(mob.id),
+                                feet,
+                                cam.yaw,
+                                cam.pitch,
+                            ));
+                        }
+                    }
                     (
                         quads,
                         Box::new(move |u, v| undead.pixel(0, baby, u, v)),
@@ -97539,6 +97677,28 @@ impl App {
                     };
                     let baby = mob.is_baby();
                     let quads = undead.quads(&state, feet, cam.yaw, cam.pitch);
+                    // THE SADDLE LAYER'S OWN GATE (javap the ZOMBIE
+                    // HORSE row the same walk the skeleton's lane
+                    // re-wears — the ZOMBIE_HORSE_SADDLE put the bare
+                    // aload-11 local the 1.0 fold keeps, the MONSTER
+                    // category's own trap spawns the saddle the
+                    // tamed-lead lane banks): the equipped ADULT body
+                    // the overlay rides, the rein lines the isRidden
+                    // word answers
+                    if mob.saddled && !baby {
+                        if equine_saddle_model.is_some() {
+                            saddle_overlay = Some(crate::avatar::equine_saddle_quads(
+                                &state,
+                                1.0,
+                                false,
+                                false,
+                                ridden_id == Some(mob.id),
+                                feet,
+                                cam.yaw,
+                                cam.pitch,
+                            ));
+                        }
+                    }
                     (
                         quads,
                         Box::new(move |u, v| undead.pixel(1, baby, u, v)),
@@ -98771,6 +98931,34 @@ impl App {
                     1.0,
                     &mut |_tex, u, v| Some(mk.pixel(mk_kind, mk_baby, u, v)),
                 );
+            }
+            // THE EQUINE SADDLE LAYER's own draw (javap the
+            // EquipmentLayerRenderer.renderLayers walk the 26.2
+            // bytecode banks — the `RenderTypes.armorCutoutNoCull(tex)`
+            // static the pass's render type speaks, the FULL saddle
+            // mesh the cutout texture samples: the blanket + the wrap
+            // rows the ONLY opaque texels the 64x64 decode serves, the
+            // body rows the transparent margins the cutout holes keep,
+            // the strict-LESS depth the closer blanket shell the body's
+            // own pixels overpaint [the inflate 0.5 the shell the
+            // near side wins, the far side the body's own depth
+            // answers], the hurt shade the body's mix the layer
+            // multiplies)
+            if let Some(sadd_quads) = saddle_overlay.take() {
+                let sadd = equine_saddle_model.unwrap();
+                let sadd_sampled: Vec<crate::raster::SampledQuad> = sadd_quads
+                    .iter()
+                    .map(|q| crate::raster::SampledQuad {
+                        pts: q.pts,
+                        uv: q.uv,
+                        tex: "",
+                        tint: [q.shade * shade, q.shade * shade, q.shade * shade],
+                    })
+                    .collect();
+                fb.draw_sampled_quads(ctx.proj.mul(&ctx.view), &sadd_sampled, &mut |_tex, u, v| {
+                    let [r, g, b, a] = sadd.pixel(u, v);
+                    Some([r, g, b, a])
+                });
             }
             // THE FLAME FEATURE (the burning mob's own overlay — the
             // vanilla draws the flame feature AFTER the body): the

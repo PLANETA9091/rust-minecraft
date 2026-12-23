@@ -3096,7 +3096,7 @@ fn build_llama_parts(state: &QuadrupedState) -> Vec<Part> {
 /// puts pc 2902-2910/3673-3681 the layerdefinitions_dev246.txt
 /// speaks] — the adult horse the 1.1-folded body the lane now
 /// wears, the undead the bake-raw size the same walk serves.)
-const HORSE_SCALE: f32 = 1.1;
+pub(crate) const HORSE_SCALE: f32 = 1.1;
 
 const HORSE_COAT_PNG_SHA1S: [&str; 14] = [
     "1362a4738a42d95e0598086e5c360cba2c77dfd6", // white adult (the Variant-0 row)
@@ -3420,6 +3420,219 @@ impl UndeadHorseModel {
 }
 
 // ===========================================================================
+// THE EQUINE SADDLE'S OWN LAYER (javap 26.2 `EquineSaddleModel` the
+// equinesaddlemodel_dev247.txt census banks verbatim off the official
+// jar — the SimpleEquipmentLayer the HORSE_SADDLE/DONKEY_SADDLE/
+// MULE_SADDLE layer types the renderer ctors' own pairs serve — the
+// equipped mounts the layers draw)
+// ===========================================================================
+
+/// THE SADDLE TEXTURE'S OWN SHA1 (the 26.2 jar's verbatim bytes — the
+/// equipment json's own rows the `minecraft:saddle` asset id the
+/// `assets/minecraft/equipment/saddle.json` layers speak: the
+/// horse_saddle AND the donkey_saddle AND the mule_saddle AND the
+/// skeleton_horse_saddle AND the zombie_horse_saddle folders the SAME
+/// texture row the byte-identical set keeps [the five `saddle.png`
+/// files one sha1 answers — the 313-byte palette png the 64x64 decode
+/// verifies]). The load gate every other model speaks: a drifted
+/// extract keeps the saddle unseen, the honest missing-asset law.
+pub const HORSE_SADDLE_PNG_SHA1: &str = "0ba762ac7609eca1f1cb9a090184acdbcf4aceb5";
+
+/// THE SADDLE TEXTURES' OWN RUNTIME PATHS (the EquipmentLayerRenderer's
+/// own folder walk the layer type serves — the `textures/entity/
+/// equipment/<folder>/saddle.png` rows the saddle.json's layer keys
+/// keep, the bare jar layout the load root reads): the HORSE row the
+/// horse family's folder answers [the undead pairs the SAME
+/// EquineSaddleModel the UndeadHorseRenderer ctor adds — the
+/// skeleton_horse/zombie_horse folders the same texture row the
+/// $Type rows' own layers speak], the donkey/mule rows the
+/// DonkeyRenderer's (DONKEY_SADDLE, MULE_SADDLE) ctor args wear.
+pub const HORSE_SADDLE_RUNTIME_PATHS: [&str; 5] = [
+    "entity/equipment/horse_saddle/saddle.png",
+    "entity/equipment/donkey_saddle/saddle.png",
+    "entity/equipment/mule_saddle/saddle.png",
+    "entity/equipment/skeleton_horse_saddle/saddle.png",
+    "entity/equipment/zombie_horse_saddle/saddle.png",
+];
+
+/// THE SADDLE CUBE ROWS' OWN OFFSETS (the `EquineSaddleModel
+/// .createSaddleLayer` bytecode the census banks — the seven
+/// addBox walks the shared mesh keeps): the blanket the BODY's own
+/// child (uv 26,0; 10x9x9; inflate 0.5 — PartPose.ZERO the body's
+/// own matrix re-wears), the mouth pair + the head saddle + the
+/// mouth wrap the HEAD_PARTS' own children (uv 29,5 / 1,1 / 19,0 —
+/// the ZERO poses the head's own matrix the cubes re-wear), the
+/// REIN LINES the head's own xRot children (uv 32,2; 0x3x16 — the
+/// -0.5235988 the ±3.1 x split wears, the isRidden gate the
+/// ridingParts bits serve).
+const SADDLE_BLANKET: ([f32; 3], [f32; 3], f32) = ([-5.0, -8.0, -9.0], [10.0, 9.0, 9.0], 0.5);
+const SADDLE_MOUTH_L: ([f32; 3], [f32; 3]) = ([2.0, -9.0, -6.0], [1.0, 2.0, 2.0]);
+const SADDLE_MOUTH_R: ([f32; 3], [f32; 3]) = ([-3.0, -9.0, -6.0], [1.0, 2.0, 2.0]);
+const SADDLE_HEAD_BOX: ([f32; 3], [f32; 3], f32) = ([-3.0, -11.0, -1.9], [6.0, 5.0, 6.0], 0.22);
+const SADDLE_MOUTH_WRAP: ([f32; 3], [f32; 3], f32) = ([-2.0, -11.0, -4.0], [4.0, 5.0, 2.0], 0.2);
+const SADDLE_LINE: (f32, [f32; 3], [f32; 3]) = (-0.523_598_8, [3.1, -6.0, -8.0], [0.0, 3.0, 16.0]);
+
+/// THE EQUINE SADDLE'S OWN MESH CHILDREN (the `createSaddleLayer`'s
+/// seven addBox walks the graft lays — the caller's built parts the
+/// [body, head_parts, legs...] vec the two builders' walk serves:
+/// the blanket cube the BODY's own list folds [the PartPose.ZERO
+/// child the parent's own matrix the fold answers — the tail/chest
+/// children the body's own transforms never disturb], the four ZERO
+/// head children the head_parts' own list folds, the REIN LINES the
+/// xRot children the head's own chain wears [the isRidden word the
+/// caller's gate answers — the ridingParts' visible bits the port's
+/// presence flag serves]). The `s` the caller's own bake factor the
+/// every origin AND size multiplies (the MeshTransformer.scaling law
+/// the HORSE_SADDLE put's aload-75 apply speaks — the inflate the
+/// scale never touches), the lines the gated pair the ride arm lays.
+pub(crate) fn graft_saddle_children(parts: &mut Vec<Part>, s: f32, lines: bool) {
+    let (borigin, bsize, bi) = SADDLE_BLANKET;
+    parts[0].cubes.push(Cube {
+        tex: (26.0, 0.0),
+        origin: [borigin[0] * s, borigin[1] * s, borigin[2] * s],
+        size: [bsize[0] * s, bsize[1] * s, bsize[2] * s],
+        inflate: bi,
+        mirror: false,
+    });
+    let head = &mut parts[1];
+    for (origin, size) in [SADDLE_MOUTH_L, SADDLE_MOUTH_R] {
+        head.cubes.push(Cube {
+            tex: (29.0, 5.0),
+            origin: [origin[0] * s, origin[1] * s, origin[2] * s],
+            size: [size[0] * s, size[1] * s, size[2] * s],
+            inflate: 0.0,
+            mirror: false,
+        });
+    }
+    let (horigin, hsize, hi) = SADDLE_HEAD_BOX;
+    head.cubes.push(Cube {
+        tex: (1.0, 1.0),
+        origin: [horigin[0] * s, horigin[1] * s, horigin[2] * s],
+        size: [hsize[0] * s, hsize[1] * s, hsize[2] * s],
+        inflate: hi,
+        mirror: false,
+    });
+    let (worigin, wsize, wi) = SADDLE_MOUTH_WRAP;
+    head.cubes.push(Cube {
+        tex: (19.0, 0.0),
+        origin: [worigin[0] * s, worigin[1] * s, worigin[2] * s],
+        size: [wsize[0] * s, wsize[1] * s, wsize[2] * s],
+        inflate: wi,
+        mirror: false,
+    });
+    if lines {
+        let (lx, lorigin, lsize) = SADDLE_LINE;
+        for x in [lorigin[0], -lorigin[0]] {
+            head.children.push(Part {
+                pivot: [0.0, 0.0, 0.0],
+                x_rot: lx,
+                y_rot: 0.0,
+                z_rot: 0.0,
+                cubes: vec![Cube {
+                    tex: (32.0, 2.0),
+                    origin: [x * s, lorigin[1] * s, lorigin[2] * s],
+                    size: [lsize[0] * s, lsize[1] * s, lsize[2] * s],
+                    inflate: 0.0,
+                    mirror: false,
+                }],
+                children: vec![],
+            });
+        }
+    }
+}
+
+/// THE SADDLE OVERLAY'S OWN QUADS (the SimpleEquipmentLayer's own
+/// draw walk the port serves — the FULL saddle mesh the armorCutout
+/// NoCull render type samples: the equine body the SAME builders the
+/// body draw wears [the donkey lane the DONKEY_TRANSFORMER's own
+/// chest+ears the saddle mesh the modifyMesh walk re-banks — the
+/// caller's has_chest word the pair's presence answers], the saddle
+/// children the graft lays, the entity folds the body's own chain
+/// the pose keeps). The texture's own transparency the mesh's own
+/// law keeps: the blanket + the wrap rows the ONLY opaque texels the
+/// 64x64 decode serves [the body/legs/tail rows the transparent
+/// margins the cutout holes speak — the body re-walk the invisible
+/// pixels never paint], the zero-width lines the degenerate faces
+/// the raster's area gate skips.
+pub fn equine_saddle_quads(
+    state: &QuadrupedState,
+    s: f32,
+    donkey: bool,
+    has_chest: bool,
+    lines: bool,
+    feet: Vec3,
+    cam_yaw: f32,
+    cam_pitch: f32,
+) -> Vec<AvatarQuad> {
+    let mut parts = if donkey {
+        build_donkey_parts_scaled(state, has_chest, s)
+    } else {
+        build_horse_parts(state, s)
+    };
+    graft_saddle_children(&mut parts, s, lines);
+    let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
+    let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 18);
+    let ident = Mat4::IDENT;
+    for part in &parts {
+        collect_part(
+            part,
+            &ident,
+            &fold_point,
+            &fold_normal,
+            cam_yaw,
+            cam_pitch,
+            &mut out,
+        );
+    }
+    out
+}
+
+/// The equine saddle's model — the 26.2 `saddle.json` texture the
+/// five folder rows load (the EquipmentLayerRenderer's own folder
+/// walk the layer type serves; the byte-identical set one sha1 the
+/// load gate keeps — one drifted extract the honest None the saddle
+/// never paints).
+pub struct EquineSaddleModel {
+    rgba: Vec<u8>,
+}
+
+impl EquineSaddleModel {
+    /// Load + sha1-verify the saddle texture at `path` (the caller's
+    /// own folder row the kind answers). `None` = the saddle never
+    /// paints (the renderer must not lie about its data).
+    pub fn load(root: &Path, path: &str) -> Option<EquineSaddleModel> {
+        let bytes = std::fs::read(root.join(path)).ok()?;
+        let digest = sha1::Sha1::digest(&bytes);
+        if hex::encode(digest) != HORSE_SADDLE_PNG_SHA1 {
+            return None;
+        }
+        let (w, h, rgba) = decode_rgba(&bytes).ok()?;
+        if w != 64 || h != 64 || rgba.len() != 64 * 64 * 4 {
+            return None;
+        }
+        Some(EquineSaddleModel { rgba })
+    }
+
+    /// The texture's pixel at (u, v) — the RGBA row-major words, v
+    /// down (the 64x64 layout's own stride the load verified; u/v
+    /// clamp to the 64 the square layout keeps). The blanket + the
+    /// wrap rows the ONLY opaque texels the decode serves, the body
+    /// rows the transparent margins the cutout holes speak.
+    pub fn pixel(&self, u: f32, v: f32) -> [u8; 4] {
+        let (uu, vv) = (u.clamp(0.0, 63.999_9), v.clamp(0.0, 63.999_9));
+        let x = uu as usize;
+        let y = vv as usize;
+        let o = (y * 64 + x) * 4;
+        [
+            self.rgba[o],
+            self.rgba[o + 1],
+            self.rgba[o + 2],
+            self.rgba[o + 3],
+        ]
+    }
+}
+
+// ===========================================================================
 // THE DONKEY (javap 26.2 `DonkeyModel extends AbstractEquineModel` the
 // donkey_557 census banks verbatim off the official jar — the chested
 // equine the DONKEY_SCALE bake the whole transform scales)
@@ -3453,7 +3666,7 @@ const DONKEY_RUNTIME_PATHS: [&str; 2] = ["entity/horse/donkey.png", "entity/hors
 /// scale never touches — the horse body's 0.05 extend the same word
 /// keeps). The MULE_SCALE 0.92f the sibling constant the same dump
 /// names — the mule the later round wears.
-const DONKEY_SCALE: f32 = 0.87;
+pub(crate) const DONKEY_SCALE: f32 = 0.87;
 
 /// THE MULE'S OWN BAKE SCALE (javap `DonkeyModel.MULE_SCALE` the
 /// ConstantValue float 0.92f the -v dump banks — the SAME
@@ -3464,7 +3677,7 @@ const DONKEY_SCALE: f32 = 0.87;
 /// the cube origins AND the cube sizes the factor multiplies — the
 /// donkey's 0.87 the sibling's own contrast keeps — the
 /// CubeDeformation inflation the scale never touches).
-const MULE_SCALE: f32 = 0.92;
+pub(crate) const MULE_SCALE: f32 = 0.92;
 
 /// The donkey's equine model — the 26.2 `DonkeyModel.createBodyLayer`'s
 /// own numbers, bytecode-proven off the official jar (scripts/
@@ -4398,7 +4611,7 @@ impl HorseMarkingsModel {
 /// drift the ageScale pair rides — the baby's 0.5 the age split
 /// speaks), the body the stand=0 collapse keeps level (the
 /// *-0.7853982 stand fold the zeros eat).
-fn build_horse_parts(state: &QuadrupedState, s: f32) -> Vec<Part> {
+pub(crate) fn build_horse_parts(state: &QuadrupedState, s: f32) -> Vec<Part> {
     let pos = state.walk_pos;
     let speed = state.walk_speed;
     // THE BAKE FACTOR'S OWN FOLD (the LayerDefinitions clinit the

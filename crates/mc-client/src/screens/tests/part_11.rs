@@ -64151,3 +64151,326 @@ fn the_undead_horse_the_lanes_the_javap_banks() {
         }
     }
 }
+
+/// THE EQUINE SADDLE LAYER'S OWN WALK (javap 26.2 `EquineSaddleModel`
+/// + `SimpleEquipmentLayer` + `EquipmentLayerRenderer` the dev-247
+/// census banks verbatim off the official jar — the
+/// HORSE_SADDLE/DONKEY_SADDLE/MULE_SADDLE layer types the renderer
+/// ctors' own pairs serve, the armorCutoutNoCull pass the FULL
+/// saddle mesh the cutout texture samples, the EQUIPPABLE's own two
+/// gates the submit's jumps keep, the ridingParts the isRidden bits
+/// answer): the five folder rows the byte-identical texture the load
+/// sha1-verifies, the blanket + the wrap rows the ONLY opaque texels
+/// the decode serves, the seven addBox walks the graft lays, the
+/// bake scales the layerdefinitions rows keep, the lines the ride
+/// word arms.
+#[test]
+fn the_equine_saddle_the_layer_the_javap_banks() {
+    // THE FIVE FOLDERS' OWN ROWS (the `saddle.json` layers the
+    // EquipmentLayerRenderer's folder walk serves — each kind's own
+    // folder path the byte-identical set one sha1 the load gate
+    // keeps, one drifted extract the honest None the saddle never
+    // paints)
+    let root = assets_root();
+    for path in crate::avatar::HORSE_SADDLE_RUNTIME_PATHS {
+        let Some(model) = crate::avatar::EquineSaddleModel::load(&root, path) else {
+            panic!("the cached extract the {path} row loads");
+        };
+        let _ = model;
+    }
+    let Some(sadd) =
+        crate::avatar::EquineSaddleModel::load(&root, crate::avatar::HORSE_SADDLE_RUNTIME_PATHS[0])
+    else {
+        panic!("the cached extract the horse_saddle row loads");
+    };
+    assert_eq!(
+        crate::avatar::HORSE_SADDLE_PNG_SHA1,
+        "0ba762ac7609eca1f1cb9a090184acdbcf4aceb5",
+        "the five folders' byte-identical row the sha1 pin keeps"
+    );
+    // THE TEXTURE'S OWN ROWS (the 64x64 palette png the decode
+    // verifies — the blanket + the wrap rows the ONLY opaque texels
+    // the cutout pass paints, the body/legs/tail/chest rows the
+    // transparent margins the cutout holes speak [the saddle mesh's
+    // body re-walk the invisible pixels never lays])
+    let mut opaque = 0usize;
+    let mut blanket = 0usize;
+    let mut wrap = 0usize;
+    let mut body_rows = 0usize;
+    let mut chest_rows = 0usize;
+    for v in 0..64u32 {
+        for u in 0..64u32 {
+            let [r, g, b, a] = sadd.pixel(u as f32, v as f32);
+            let _ = (r, g, b);
+            if a > 0 {
+                opaque += 1;
+                if (26..36).contains(&u) && v < 9 {
+                    blanket += 1;
+                }
+                if (19..23).contains(&u) && v < 2 {
+                    wrap += 1;
+                }
+            }
+            if u < 26 && (32..52).contains(&v) && a > 0 {
+                body_rows += 1;
+            }
+            if (26..34).contains(&u) && (21..29).contains(&v) && a > 0 {
+                chest_rows += 1;
+            }
+        }
+    }
+    assert_eq!(
+        opaque, 244,
+        "the opaque set the 244 texels the decode serves"
+    );
+    assert_eq!(
+        blanket, 33,
+        "the blanket row the 33 texels the uv(26,0) walk keeps"
+    );
+    assert_eq!(wrap, 2, "the wrap row the 2 texels the uv(19,0) walk keeps");
+    assert_eq!(body_rows, 0, "the body rows the transparent margins keep");
+    assert_eq!(
+        chest_rows, 0,
+        "the chest uv row the transparent margins keep"
+    );
+    // THE MESH'S OWN PIXELS (the painted rows the leather colors the
+    // blanket's texels speak — the probe pairs the distinct words
+    // wear)
+    let painted = sadd.pixel(35.0, 0.0);
+    assert_eq!(painted, [89, 51, 23, 255], "the blanket's own texel paints");
+    let painted2 = sadd.pixel(27.0, 9.0);
+    assert_eq!(
+        painted2,
+        [111, 66, 31, 255],
+        "the second texel the distinct word wears"
+    );
+    let hole = sadd.pixel(5.0, 40.0);
+    assert_eq!(hole[3], 0, "the body row's texel the cutout hole keeps");
+    // THE GRAFT'S OWN CENSUS (javap `EquineSaddleModel
+    // .createSaddleLayer` the seven addBox walks the census banks —
+    // the blanket the BODY's own child (uv 26,0; 10x9x9; inflate
+    // 0.5), the mouth pair the head's own cubes (uv 29,5; 1x2x2 at
+    // ±3|2, -9, -6), the head saddle the inflate-0.22 row (uv 1,1;
+    // 6x5x6), the mouth wrap the inflate-0.2 row (uv 19,0; 4x5x2),
+    // the rein lines the xRot children the ride word arms [the
+    // ±3.1 x split the -0.5235988 fold wears])
+    let state = crate::avatar::QuadrupedState {
+        yaw_deg: 0.0,
+        pitch_deg: 0.0,
+        head_yaw_off_deg: 0.0,
+        walk_pos: 0.0,
+        walk_speed: 0.0,
+        age_ticks: 0.5,
+        death_time: 0.0,
+    };
+    let s = crate::avatar::HORSE_SCALE;
+    let parts = {
+        let mut p = crate::avatar::build_horse_parts(&state, s);
+        crate::avatar::graft_saddle_children(&mut p, s, false);
+        p
+    };
+    assert_eq!(
+        parts[0].cubes.len(),
+        2,
+        "the body the base + the blanket wears"
+    );
+    let blanket_cube = parts[0]
+        .cubes
+        .iter()
+        .find(|c| c.tex == (26.0, 0.0))
+        .expect("the blanket cube the body's own list folds");
+    for (got, want) in blanket_cube.origin.iter().zip([-5.5, -8.8, -9.9].iter()) {
+        assert!(
+            (got - want).abs() < 1.0e-4,
+            "the 1.1 bake the origins multiply: {got} vs {want}"
+        );
+    }
+    for (got, want) in blanket_cube.size.iter().zip([11.0, 9.9, 9.9].iter()) {
+        assert!(
+            (got - want).abs() < 1.0e-4,
+            "the 1.1 bake the sizes multiply: {got} vs {want}"
+        );
+    }
+    assert!(
+        (blanket_cube.inflate - 0.5).abs() < 1.0e-6,
+        "the inflate the scale never touches"
+    );
+    let head = &parts[1];
+    assert_eq!(
+        head.cubes.len(),
+        9,
+        "the head the five base cubes + the four saddle cubes wears"
+    );
+    let mouths = head.cubes.iter().filter(|c| c.tex == (29.0, 5.0)).count();
+    assert_eq!(mouths, 2, "the mouth pair the head's own cubes wear");
+    let head_saddle = head
+        .cubes
+        .iter()
+        .find(|c| c.tex == (1.0, 1.0))
+        .expect("the head saddle cube the inflate-0.22 row lays");
+    for (got, want) in head_saddle.origin.iter().zip([-3.3, -12.1, -2.09].iter()) {
+        assert!(
+            (got - want).abs() < 1.0e-4,
+            "the head row the 1.1 origins wear: {got} vs {want}"
+        );
+    }
+    assert!(
+        (head_saddle.inflate - 0.22).abs() < 1.0e-6,
+        "the head saddle's inflate the scale never touches"
+    );
+    let wrap_cube = head
+        .cubes
+        .iter()
+        .find(|c| c.tex == (19.0, 0.0))
+        .expect("the mouth wrap cube the inflate-0.2 row lays");
+    assert!(
+        (wrap_cube.inflate - 0.2).abs() < 1.0e-6,
+        "the wrap's inflate the scale never touches"
+    );
+    assert!(
+        head.children.is_empty(),
+        "the lines-false walk the head children never arms"
+    );
+    let lined = {
+        let mut p = crate::avatar::build_horse_parts(&state, s);
+        crate::avatar::graft_saddle_children(&mut p, s, true);
+        p
+    };
+    let lined_head = &lined[1];
+    assert_eq!(
+        lined_head.children.len(),
+        2,
+        "the rein lines the ride word arms"
+    );
+    let line = &lined_head.children[0];
+    assert!(
+        (line.x_rot - (-0.523_598_8)).abs() < 1.0e-6,
+        "the line's xRot the -0.5235988 fold wears"
+    );
+    let line_cube = &line.cubes[0];
+    assert_eq!(
+        line_cube.tex,
+        (32.0, 2.0),
+        "the line's uv row the (32,2) walk keeps"
+    );
+    assert!(
+        (line_cube.size[0]).abs() < 1.0e-6,
+        "the zero-width x the degenerate walk keeps"
+    );
+    assert!(
+        (line_cube.size[1] - 3.3).abs() < 1.0e-4 && (line_cube.size[2] - 17.6).abs() < 1.0e-4,
+        "the zero-width box the 1.1 sizes wear"
+    );
+    // THE OVERLAY'S OWN QUADS (the full saddle mesh the cutout pass
+    // samples — the horse 16 cubes the 96 faces the walk wears, the
+    // lines the +12 faces the ride word answers, the donkey's own
+    // counts the chest pair's presence the transformer walk banks)
+    let horse_saddle_quads =
+        crate::avatar::equine_saddle_quads(&state, s, false, false, false, feet0(), 0.0, 0.0);
+    assert_eq!(
+        horse_saddle_quads.len(),
+        96,
+        "the horse's saddle mesh the 96 faces wears"
+    );
+    let horse_lined =
+        crate::avatar::equine_saddle_quads(&state, s, false, false, true, feet0(), 0.0, 0.0);
+    assert_eq!(
+        horse_lined.len(),
+        108,
+        "the ride word the +12 faces the lines wear"
+    );
+    // THE DONKEY/MULE'S OWN BAKES (javap the layerdefinitions rows
+    // the createSaddleLayer(F) calls bank — the DONKEY_SADDLE row the
+    // 0.87 fload wears, the MULE_SADDLE row the 0.92 fload answers,
+    // the DONKEY_TRANSFORMER's chest pair the has_chest word the
+    // saddle mesh's own walk re-banks)
+    let donkey_quads = crate::avatar::equine_saddle_quads(
+        &state,
+        crate::avatar::DONKEY_SCALE,
+        true,
+        false,
+        false,
+        feet0(),
+        0.0,
+        0.0,
+    );
+    assert_eq!(
+        donkey_quads.len(),
+        96,
+        "the chestless donkey the same 16 cubes wears"
+    );
+    let donkey_chested = crate::avatar::equine_saddle_quads(
+        &state,
+        crate::avatar::DONKEY_SCALE,
+        true,
+        true,
+        false,
+        feet0(),
+        0.0,
+        0.0,
+    );
+    assert_eq!(
+        donkey_chested.len(),
+        108,
+        "the chest pair the +12 faces the transformer wears"
+    );
+    let mule_quads = crate::avatar::equine_saddle_quads(
+        &state,
+        crate::avatar::MULE_SCALE,
+        true,
+        false,
+        false,
+        feet0(),
+        0.0,
+        0.0,
+    );
+    assert_eq!(
+        mule_quads.len(),
+        96,
+        "the mule's 0.92 bake the same face count wears"
+    );
+    let mule_parts = {
+        let mut p =
+            crate::avatar::build_donkey_parts_scaled(&state, false, crate::avatar::MULE_SCALE);
+        crate::avatar::graft_saddle_children(&mut p, crate::avatar::MULE_SCALE, false);
+        p
+    };
+    let mule_blanket = mule_parts[0]
+        .cubes
+        .iter()
+        .find(|c| c.tex == (26.0, 0.0))
+        .expect("the mule's blanket cube the body's own list folds");
+    for (got, want) in mule_blanket.origin.iter().zip([-4.6, -7.36, -8.28].iter()) {
+        assert!(
+            (got - want).abs() < 1.0e-4,
+            "the 0.92 bake the origins multiply: {got} vs {want}"
+        );
+    }
+    // THE UNDEAD'S OWN BARE BAKE (javap the SKELETON_HORSE_SADDLE AND
+    // the ZOMBIE_HORSE_SADDLE puts the BARE aload-11 local both
+    // register — the 1.1 apply the undead rows NEVER re-wear, the
+    // BAKE-RAW 1.0 the undead lane keeps)
+    let undead_quads =
+        crate::avatar::equine_saddle_quads(&state, 1.0, false, false, false, feet0(), 0.0, 0.0);
+    assert_eq!(
+        undead_quads.len(),
+        96,
+        "the undead's bare bake the same 16 cubes wears"
+    );
+    let undead_parts = {
+        let mut p = crate::avatar::build_horse_parts(&state, 1.0);
+        crate::avatar::graft_saddle_children(&mut p, 1.0, false);
+        p
+    };
+    let undead_blanket = undead_parts[0]
+        .cubes
+        .iter()
+        .find(|c| c.tex == (26.0, 0.0))
+        .expect("the undead's blanket cube the bare bake lays");
+    for (got, want) in undead_blanket.origin.iter().zip([-5.0, -8.0, -9.0].iter()) {
+        assert!(
+            (got - want).abs() < 1.0e-4,
+            "the 1.0 bake the raw origins keep: {got} vs {want}"
+        );
+    }
+}
