@@ -6185,6 +6185,14 @@ pub struct Zombie {
     /// honest default = the vanilla client's own: the spawned pig
     /// the empty SADDLE slot carries).
     pub saddled: bool,
+    /// THE BODY ARMOR'S OWN WORD (javap 26.2 the horse armor's
+    /// SimpleEquipmentLayer the HORSE_BODY lambda the render state's
+    /// bodyArmorItem field reads — the Set Equipment store's BODY
+    /// ordinal 6 the merge arms, the bare name the registry resolves;
+    /// the horse-armor family the mapping fn's own strip+rename walk
+    /// the asset table keys). The ctor's honest default = the vanilla
+    /// client's own: the spawned body the empty BODY slot carries.
+    pub body_armor: Option<&'static str>,
     /// THE RIDE-JUMP'S OWN PENDING SCALE (javap `AbstractHorse`
     /// `playerJumpPendingScale` — the field the onPlayerJump walk
     /// banks: the release edge's data word the
@@ -6702,6 +6710,7 @@ impl Zombie {
             crouching: false,
             sheared: false,
             saddled: false,
+            body_armor: None,
             player_jump_pending_scale: 0.0,
             jump_strength: 0.42,
             steering_boosting: false,

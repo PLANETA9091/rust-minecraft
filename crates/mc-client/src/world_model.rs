@@ -2921,6 +2921,21 @@ impl WorldModel {
         [word(2), word(3), word(4), word(5)]
     }
 
+    /// THE BODY-SLOT WORD (the store's BODY ordinal 6 — the 26.2
+    /// `EquipmentSlot` enum's own row the wire's VALUES list banks, the
+    /// animal-armor slot the horse armor's SimpleEquipmentLayer
+    /// HORSE_BODY lambda reads): the same non-empty gate the hands'
+    /// reads keep, the bare name the registry's wire order resolves.
+    /// The never-spoken entity (or the cleared slot) the honest None
+    /// keeps — the bare horse the empty BODY slot carries.
+    pub fn entity_body_armor_word(&self, id: i32) -> Option<&'static str> {
+        let (item_id, count) = *self.entity_equipment.get(&id)?.get(&6)?;
+        if count <= 0 || item_id == 0 {
+            return None;
+        }
+        mc_registry::item_name(item_id).filter(|name| *name != "air")
+    }
+
     /// The mobs' voice mailbox's own drain (`std::mem::take` — the
     /// vanilla `handleEntitySound` plays the voice the moment the
     /// packet lands; the client's lane ships each voice exactly once,

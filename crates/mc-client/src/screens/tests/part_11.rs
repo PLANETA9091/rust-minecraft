@@ -64474,3 +64474,354 @@ fn the_equine_saddle_the_layer_the_javap_banks() {
         );
     }
 }
+
+/// THE EQUINE ARMOR LAYER'S OWN WALK (javap 26.2 the HorseRenderer
+/// ctor's SECOND SimpleEquipmentLayer + the HORSE_ARMOR/
+/// UNDEAD_HORSE_ARMOR bakes + the `createBodyMesh` deform fold the
+/// dev-248 census banks verbatim off the official jar — the HORSE_BODY
+/// layer type the bodyArmorItem lambda serves, the armorCutoutNoCull
+/// pass the FULL armor mesh the cutout texture samples, the LEQUAL
+/// depth func the coplanar body cube the tie answers): the seven
+/// horse_body rows the load sha1-verifies, the head + the body rows
+/// the ONLY painted texels the decode serves, the param cubes the 0.1
+/// fold the overrides wear, the literal cubes the own rows keep, the
+/// bake factors the puts keep, the word the family mapping answers.
+#[test]
+fn the_equine_armor_the_layer_the_javap_banks() {
+    // THE SEVEN ASSETS' OWN ROWS (the `equipment/<asset>.json`
+    // horse_body layers the registry table keys — each row's own png
+    // the load sha1-verifies, one drifted extract the honest None the
+    // armor never paints; the humanoid-only rows the None skips)
+    let root = assets_root();
+    let mut loaded = 0usize;
+    for entry in mc_registry::generated::equipment::EQUIPMENT_ASSETS {
+        let Some(sha1) = entry.horse_body else {
+            continue;
+        };
+        let path = format!(
+            "{}/{}.png",
+            mc_registry::generated::equipment::HORSE_BODY_DIR,
+            entry.name
+        );
+        let Some(model) = crate::avatar::EquineArmorModel::load(&root, &path, sha1) else {
+            panic!("the cached extract the {path} row loads");
+        };
+        loaded += 1;
+        let _ = model;
+    }
+    assert_eq!(
+        loaded, 7,
+        "the horse_body family the seven rows the registry keys"
+    );
+    // THE MAPPING'S OWN LAW (the `Equippable.assetId` the item's own
+    // component speaks — iron_horse_armor → iron, golden_horse_armor
+    // → gold [the equipment/gold.json row the jar's asset dir keeps],
+    // leather_horse_armor → leather, the copper/diamond/netherite
+    // rows the suffix strip answers, the foreign name the honest None
+    // keeps)
+    for (word, want) in [
+        ("iron_horse_armor", "iron"),
+        ("golden_horse_armor", "gold"),
+        ("leather_horse_armor", "leather"),
+        ("copper_horse_armor", "copper"),
+        ("diamond_horse_armor", "diamond"),
+        ("netherite_horse_armor", "netherite"),
+    ] {
+        let got = mc_registry::generated::equipment::find_for_horse_item(word)
+            .unwrap_or_else(|| panic!("the {word} row the family maps"))
+            .name;
+        assert_eq!(got, want, "the {word} item the {want} asset serves");
+    }
+    assert!(
+        mc_registry::generated::equipment::find_for_horse_item("saddle").is_none(),
+        "the foreign name the family never maps"
+    );
+    assert!(
+        mc_registry::generated::equipment::find_for_horse_item("iron").is_none(),
+        "the bare asset name the item word never maps"
+    );
+    // THE TEXTURE'S OWN ROWS (the 64x64 palette png the decode
+    // verifies — the head + the body rows the ONLY painted texels the
+    // cutout pass paints [the legs/tail/mane/ears uv rows the
+    // transparent margins the cutout holes speak — the armor never
+    // plates the legs], the opaque set the 1200 texels the iron row
+    // keeps)
+    let iron_path = format!(
+        "{}/iron.png",
+        mc_registry::generated::equipment::HORSE_BODY_DIR
+    );
+    let Some(iron) = crate::avatar::EquineArmorModel::load(
+        &root,
+        &iron_path,
+        "1d22b95f6674168afd72fe5c77a31fd8602bdd4e",
+    ) else {
+        panic!("the cached extract the iron row loads");
+    };
+    let mut opaque = 0usize;
+    for v in 0..64u32 {
+        for u in 0..64u32 {
+            let [_, _, _, a] = iron.pixel(u as f32, v as f32);
+            if a > 0 {
+                opaque += 1;
+            }
+        }
+    }
+    assert_eq!(
+        opaque, 1200,
+        "the opaque set the 1200 texels the iron row keeps"
+    );
+    assert_eq!(
+        iron.pixel(0.0, 32.0),
+        [125, 125, 125, 255],
+        "the body row's texel paints"
+    );
+    assert_eq!(
+        iron.pixel(7.0, 13.0),
+        [125, 125, 125, 255],
+        "the head row's texel paints"
+    );
+    for (u, v, row) in [
+        (48.0, 21.0, "the legs row"),
+        (42.0, 36.0, "the tail row"),
+        (56.0, 36.0, "the mane row"),
+        (19.0, 16.0, "the ears row"),
+    ] {
+        let hole = iron.pixel(u, v);
+        assert_eq!(hole[3], 0, "the {row}'s texel the cutout hole keeps");
+    }
+    // THE LEATHER PAIR'S OWN COMPOSITE (the json's dyeable law the two
+    // rows serve — the overlay's opaque texel first, the undyed-tinted
+    // base fills the holes: the color_when_undyed the -6265536 word
+    // the humanoid row shares, the 0xFFA06540 unpack the tint law
+    // wears)
+    let leather_path = format!(
+        "{}/leather.png",
+        mc_registry::generated::equipment::HORSE_BODY_DIR
+    );
+    let overlay_path = format!(
+        "{}/leather_overlay.png",
+        mc_registry::generated::equipment::HORSE_BODY_DIR
+    );
+    let Some(leather) = crate::avatar::EquineArmorModel::load(
+        &root,
+        &leather_path,
+        "423ff0eba776fc0c3b8950b236ca6c50261e9546",
+    ) else {
+        panic!("the cached extract the leather row loads");
+    };
+    let Some(overlay) = crate::avatar::EquineArmorModel::load(
+        &root,
+        &overlay_path,
+        "8739dd2a01c96703bb33565bd247d0b76f687fbc",
+    ) else {
+        panic!("the cached extract the leather_overlay row loads");
+    };
+    let mut leather_opaque = 0usize;
+    let mut overlay_opaque = 0usize;
+    for v in 0..64u32 {
+        for u in 0..64u32 {
+            if leather.pixel(u as f32, v as f32)[3] > 0 {
+                leather_opaque += 1;
+            }
+            if overlay.pixel(u as f32, v as f32)[3] > 0 {
+                overlay_opaque += 1;
+            }
+        }
+    }
+    assert_eq!(
+        leather_opaque, 624,
+        "the base's opaque set the 624 texels keeps"
+    );
+    assert_eq!(
+        overlay_opaque, 588,
+        "the overlay's opaque set the 588 texels keeps"
+    );
+    assert_eq!(
+        overlay.pixel(0.0, 32.0),
+        [57, 37, 23, 255],
+        "the overlay's body texel the composite first serves"
+    );
+    assert_eq!(
+        leather.pixel(0.0, 32.0)[3],
+        0,
+        "the base's body texel the overlay fills"
+    );
+    let t = crate::tint::unpack(crate::avatar::LEATHER_UNDYED_COLOR);
+    let [r, g, b, al] = leather.pixel(7.0, 13.0);
+    assert_eq!(
+        [
+            (r as f32 / 255.0 * t[0] * 255.0).round() as u8,
+            (g as f32 / 255.0 * t[1] * 255.0).round() as u8,
+            (b as f32 / 255.0 * t[2] * 255.0).round() as u8,
+            al,
+        ],
+        [44, 28, 18, 255],
+        "the base's tinted texel the undyed color answers"
+    );
+    // THE OVERRIDES' OWN CENSUS (javap `createBodyMesh` the deform fold
+    // the abstractequinemodel_dev248.txt walk banks — the param cubes
+    // the 0.1f the armor bake grows [the head uv (0,13), the mane uv
+    // (56,36), the upper_mouth uv (0,25), the four legs uv (48,21),
+    // the tail uv (42,36)], the BODY uv (0,32) the literal 0.05f row
+    // the armor layer NEVER re-speaks, the two EAR uv (19,16) rows the
+    // literal -0.001f keeps)
+    let state = crate::avatar::QuadrupedState {
+        yaw_deg: 0.0,
+        pitch_deg: 0.0,
+        head_yaw_off_deg: 0.0,
+        walk_pos: 0.0,
+        walk_speed: 0.0,
+        age_ticks: 0.5,
+        death_time: 0.0,
+    };
+    let parts = {
+        let mut p = crate::avatar::build_horse_parts(&state, crate::avatar::HORSE_SCALE);
+        crate::avatar::equine_armor_inflate_overrides(&mut p);
+        p
+    };
+    let inflate_of = |tex: (f32, f32)| -> f32 {
+        let mut found = None;
+        for part in &parts {
+            for cube in &part.cubes {
+                if cube.tex == tex {
+                    found = Some(cube.inflate);
+                }
+            }
+            for child in &part.children {
+                for cube in &child.cubes {
+                    if cube.tex == tex {
+                        found = Some(cube.inflate);
+                    }
+                }
+            }
+        }
+        found.unwrap_or_else(|| panic!("the uv ({}, {}) cube the mesh lays", tex.0, tex.1))
+    };
+    assert!(
+        (inflate_of((0.0, 32.0)) - 0.05).abs() < 1.0e-6,
+        "the body's literal the armor layer never re-speaks"
+    );
+    for tex in [
+        (0.0, 13.0),
+        (56.0, 36.0),
+        (0.0, 25.0),
+        (48.0, 21.0),
+        (42.0, 36.0),
+    ] {
+        assert!(
+            (inflate_of(tex) - 0.1).abs() < 1.0e-6,
+            "the param cube the 0.1 fold the armor bake grows"
+        );
+    }
+    let legs = parts
+        .iter()
+        .filter(|part| part.cubes.iter().any(|c| c.tex == (48.0, 21.0)))
+        .count();
+    assert_eq!(legs, 4, "the four legs the param fold each wears");
+    for part in &parts {
+        for cube in &part.cubes {
+            if cube.tex == (19.0, 16.0) {
+                assert!(
+                    (cube.inflate - (-0.001)).abs() < 1.0e-6,
+                    "the ear's literal the armor layer never re-speaks"
+                );
+            }
+        }
+    }
+    // THE OVERLAY'S OWN QUADS (the full armor mesh the cutout pass
+    // samples — the eleven cubes the 66 faces the walk wears, the
+    // undead's bare bake the same count keeps, the 1.1 ratio the
+    // adult's bake answers)
+    let horse_armor_quads =
+        crate::avatar::equine_armor_quads(&state, crate::avatar::HORSE_SCALE, feet0(), 0.0, 0.0);
+    assert_eq!(
+        horse_armor_quads.len(),
+        66,
+        "the horse's armor mesh the 66 faces wears"
+    );
+    let undead_armor_quads = crate::avatar::equine_armor_quads(&state, 1.0, feet0(), 0.0, 0.0);
+    assert_eq!(
+        undead_armor_quads.len(),
+        66,
+        "the undead's bare bake the same 66 faces wears"
+    );
+    // THE TAIL CORNER'S OWN PIN (the bake law the dev-247 census
+    // keeps — the origins AND the sizes the bake factor multiplies,
+    // the INFLATE the scale never touches: the armor's 0.1 grow the
+    // raw fold wears [the tail's DOWN face the first corner the x1
+    // edge speaks — 1.5x1.1+0.1 the adult's 1.75 answers, 1.5+0.1 the
+    // undead's 1.6 keeps; the vanilla MeshTransformer's own
+    // grown-extent fold the 0.005 model-unit delta the sub-pixel
+    // keeps])
+    let horse_tail = &horse_armor_quads[6];
+    let undead_tail = &undead_armor_quads[6];
+    let hx = horse_tail.pts[0][0] * 16.0;
+    let ux = undead_tail.pts[0][0] * 16.0;
+    assert!(
+        (hx - 1.75).abs() < 1.0e-4 && (ux - 1.6).abs() < 1.0e-4,
+        "the tail corner the {hx}/{ux} pair the bake law pins"
+    );
+    // THE BODY-SLOT WORD'S OWN WALK (the Set Equipment store's BODY
+    // ordinal 6 the accessor reads — the iron word the merge arms,
+    // the SADDLE slot's word the body read never touches, the cleared
+    // slot the honest None keeps)
+    use mc_protocol::play::{EntityEquipment, EquipmentEntry, EquipmentSlot, ItemStack};
+    let mut m = crate::world_model::WorldModel::new();
+    assert_eq!(m.entity_body_armor_word(9), None, "the never-spoken None");
+    let armor_id = mc_registry::item_id_by_name("iron_horse_armor").expect("the registry names");
+    assert!(m.apply(mc_protocol::play::PlayEvent::EntityEquipped(
+        EntityEquipment {
+            entity_id: 9,
+            slots: vec![EquipmentEntry {
+                slot: EquipmentSlot::Body,
+                stack: ItemStack {
+                    count: 1,
+                    item_id: armor_id,
+                    patch: Default::default(),
+                },
+            }],
+        }
+    )));
+    assert_eq!(
+        m.entity_body_armor_word(9),
+        Some("iron_horse_armor"),
+        "the BODY slot the word arms"
+    );
+    let saddle_id = mc_registry::item_id_by_name("saddle").expect("the registry names");
+    assert!(m.apply(mc_protocol::play::PlayEvent::EntityEquipped(
+        EntityEquipment {
+            entity_id: 9,
+            slots: vec![EquipmentEntry {
+                slot: EquipmentSlot::Saddle,
+                stack: ItemStack {
+                    count: 1,
+                    item_id: saddle_id,
+                    patch: Default::default(),
+                },
+            }],
+        }
+    )));
+    assert_eq!(
+        m.entity_body_armor_word(9),
+        Some("iron_horse_armor"),
+        "the SADDLE slot the body read never touches"
+    );
+    assert!(m.apply(mc_protocol::play::PlayEvent::EntityEquipped(
+        EntityEquipment {
+            entity_id: 9,
+            slots: vec![EquipmentEntry {
+                slot: EquipmentSlot::Body,
+                stack: ItemStack {
+                    count: 0,
+                    item_id: 0,
+                    patch: Default::default(),
+                },
+            }],
+        }
+    )));
+    assert_eq!(
+        m.entity_body_armor_word(9),
+        None,
+        "the empty stack the slot clears"
+    );
+}

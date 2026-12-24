@@ -2368,6 +2368,13 @@ pub struct WireMob {
     /// armor walk draws. The never-spoken slot the honest None keeps —
     /// the vanilla server the bare mobs' armor rows never speaks.
     pub armor: [Option<&'static str>; 4],
+    /// THE BODY-SLOT WORD (the Set Equipment store's BODY ordinal 6 —
+    /// the 26.2 animal-armor slot the enum's own row banks, the horse
+    /// armor's SimpleEquipmentLayer HORSE_BODY lambda the render lane
+    /// reads): the same bare-name law the hands' words keep. `None`
+    /// while the server never spoke the slot — the bare horse the
+    /// empty BODY slot carries, the honest None the silence keeps.
+    pub body_armor: Option<&'static str>,
     /// The metadata's own CUSTOM NAME (Entity's DATA_CUSTOM_NAME 2 —
     /// the accessor the class tree lands at 2, the component's plain
     /// text the projection extracts: the TAG_String verbatim, the
@@ -5536,6 +5543,11 @@ impl LiveView {
                     // reads keep, the store's own walk order the
                     // record's armor lane carries)
                     armor: self.model.entity_armor_words(id),
+                    // THE BODY-SLOT WORD (the store's BODY ordinal 6 —
+                    // the animal-armor slot the horse armor's
+                    // HORSE_BODY lambda reads, the same non-empty gate
+                    // the hands' reads keep)
+                    body_armor: self.model.entity_body_armor_word(id),
                     // THE CUSTOM NAME (Entity's DATA_CUSTOM_NAME 2 —
                     // the OPTIONAL_COMPONENT the store keeps, the
                     // plain text the projection extracts: the

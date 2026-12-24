@@ -9136,6 +9136,13 @@ pub struct App {
     /// texels the decode serves; `None` = the saddle pass never
     /// renders, the honest missing-asset law the coat lane keeps)
     pub equine_saddle_model: Option<crate::avatar::EquineSaddleModel>,
+    /// THE EQUINE ARMOR LAYER'S OWN CACHE (the horse_body folder rows
+    /// the registry table keys — each load's sha1 verdict its own
+    /// lane, the failed row the honest unseen keeps while the others
+    /// draw; the leather pair the base + the overlay rows the
+    /// composite serves)
+    pub equine_armor_models:
+        std::collections::HashMap<&'static str, Option<crate::avatar::EquineArmorModel>>,
     /// THE FOURTH MOB's own WOOL (the SheepFurModel inflate-mesh over
     /// the sheep_wool.png texture — the SheepWoolLayer's own overlay,
     /// the dye tint the DyeColor table multiplies) — loaded lazily
@@ -13943,6 +13950,7 @@ impl App {
             mule_model: None,
             horse_markings_model: None,
             equine_saddle_model: None,
+            equine_armor_models: std::collections::HashMap::new(),
             sheep_wool_model: None,
             sheep_wool_undercoat_model: None,
             baby_sheep_model: None,
@@ -70361,6 +70369,11 @@ impl App {
                 // from tick one, the never-spoken rows the honest bare
                 // keeps)
                 m.armor = w.armor;
+                // THE BODY-SLOT WORD rides the spawn (the store's BODY
+                // ordinal 6 the projection resolved — the armored horse
+                // the piece the render lane draws from tick one, the
+                // never-spoken slot the honest bare keeps)
+                m.body_armor = w.body_armor;
                 // THE NAME WORD rides the spawn (the accessor 2 the
                 // projection carried — the jeb_ arm the rainbow gate
                 // reads, the silence the honest unnamed)
@@ -70489,6 +70502,11 @@ impl App {
             // dress the server speaks arms the rows, the empty stack's
             // clear the honest bare keeps)
             m.armor = w.armor;
+            // THE BODY-SLOT WORD rides with the pose (the same binary
+            // assign the armor rows speak — the BODY slot's state the
+            // server's word owns, the empty stack's clear the honest
+            // bare keeps)
+            m.body_armor = w.body_armor;
             // THE VISIBILITY BIT rides with the name (the same binary
             // assign — the server's rename/visibility word replaces
             // the arm the spawn spoke)
@@ -97022,6 +97040,30 @@ impl App {
                 crate::avatar::HORSE_SADDLE_RUNTIME_PATHS[0],
             );
         }
+        // THE EQUINE ARMOR LAYER'S OWN LAZY LOAD (the horse_body folder
+        // rows the registry table keys — the seven assets the
+        // horse_body png the row carries [chainmail + turtle_scute the
+        // humanoid-only rows the None skips], each load's sha1 verdict
+        // its own lane, the failed row the honest unseen keeps while
+        // the others draw; the leather pair the base + the overlay
+        // rows the composite serves)
+        if self.equine_armor_models.is_empty() {
+            for entry in mc_registry::generated::equipment::EQUIPMENT_ASSETS {
+                let Some(sha1) = entry.horse_body else {
+                    continue;
+                };
+                let loaded = crate::avatar::EquineArmorModel::load(
+                    &jar_root,
+                    &format!(
+                        "{}/{}.png",
+                        mc_registry::generated::equipment::HORSE_BODY_DIR,
+                        entry.name
+                    ),
+                    sha1,
+                );
+                self.equine_armor_models.insert(entry.name, loaded);
+            }
+        }
         // THE VARIANT SKINS' OWN LAZY WALK (the cold/warm pairs the
         // same cache keeps — each load's sha1 verdict its own lane,
         // the failed variant the honest unseen keeps while the others
@@ -97153,6 +97195,7 @@ impl App {
         let mule_model = self.mule_model.as_ref();
         let horse_markings_model = self.horse_markings_model.as_ref();
         let equine_saddle_model = self.equine_saddle_model.as_ref();
+        let equine_armor_models = &self.equine_armor_models;
         // the variants' honesty is ITS OWN lane: a failed variant skin
         // keeps only that variant's birds unseen, the temperate keeps
         // drawing
@@ -97221,6 +97264,7 @@ impl App {
         // the same gates serve), the rein lines the isRidden word
         // the ridingParts bits answer
         let mut saddle_overlay: Option<Vec<crate::avatar::AvatarQuad>> = None;
+        let mut armor_overlay: Option<(Vec<crate::avatar::AvatarQuad>, &'static str)> = None;
         // THE RIDDEN MOUNT'S OWN WORD (the EquineSaddleModel
         // setupAnim's ridingParts walk the vanilla law keeps — the
         // `left/right_saddle_line.visible = state.isRidden` bits the
@@ -97458,6 +97502,39 @@ impl App {
                             ));
                         }
                     }
+                    // THE ARMOR LAYER'S OWN GATE (javap the HorseRenderer
+                    // ctor's SECOND SimpleEquipmentLayer the
+                    // horserenderer_dev247.txt rows bank — the HORSE_BODY
+                    // layer type the bodyArmorItem lambda serves, the
+                    // HORSE_ARMOR bake the createBodyMesh(0.1f) mesh the
+                    // layerdefinitions_dev246.txt put row keeps [the
+                    // aload-75 scaling the adult bake the 1.1 factor
+                    // re-wears], the `isBaby && babyModel == null` walk
+                    // the aconst_null the foal's draw returns): the
+                    // armored ADULT body the overlay rides, the asset
+                    // the word's own family row answers
+                    if let Some(word) = mob.body_armor {
+                        if !baby {
+                            if let Some(entry) =
+                                mc_registry::generated::equipment::find_for_horse_item(word)
+                            {
+                                if entry.horse_body.is_some()
+                                    && matches!(equine_armor_models.get(entry.name), Some(Some(_)))
+                                {
+                                    armor_overlay = Some((
+                                        crate::avatar::equine_armor_quads(
+                                            &state,
+                                            crate::avatar::HORSE_SCALE,
+                                            feet,
+                                            cam.yaw,
+                                            cam.pitch,
+                                        ),
+                                        entry.name,
+                                    ));
+                                }
+                            }
+                        }
+                    }
                     (
                         quads,
                         Box::new(move |u, v| horse.pixel(variant, baby, u, v)),
@@ -97644,6 +97721,33 @@ impl App {
                             ));
                         }
                     }
+                    // THE ARMOR LAYER'S OWN GATE (javap the
+                    // UndeadHorseRenderer ctor the FIRST SimpleEquipmentLayer
+                    // the HORSE_BODY lambda serves — the
+                    // UNDEAD_HORSE_ARMOR put the createBodyMesh(0.1f)
+                    // mesh the layerdefinitions_dev246.txt row banks [the
+                    // BARE bake the aload-75 apply the 1.0 keeps], the
+                    // `isBaby && babyModel == null` walk the foal's draw
+                    // returns): the armored ADULT body the overlay
+                    // rides, the asset the word's own family row answers
+                    if let Some(word) = mob.body_armor {
+                        if !baby {
+                            if let Some(entry) =
+                                mc_registry::generated::equipment::find_for_horse_item(word)
+                            {
+                                if entry.horse_body.is_some()
+                                    && matches!(equine_armor_models.get(entry.name), Some(Some(_)))
+                                {
+                                    armor_overlay = Some((
+                                        crate::avatar::equine_armor_quads(
+                                            &state, 1.0, feet, cam.yaw, cam.pitch,
+                                        ),
+                                        entry.name,
+                                    ));
+                                }
+                            }
+                        }
+                    }
                     (
                         quads,
                         Box::new(move |u, v| undead.pixel(0, baby, u, v)),
@@ -97697,6 +97801,31 @@ impl App {
                                 cam.yaw,
                                 cam.pitch,
                             ));
+                        }
+                    }
+                    // THE ARMOR LAYER'S OWN GATE (javap the SAME
+                    // UndeadHorseRenderer ctor row the skeleton's lane
+                    // re-wears — the UNDEAD_HORSE_ARMOR bake the bare
+                    // 1.0 the zombie row both serves, the `isBaby &&
+                    // babyModel == null` walk the foal's draw returns):
+                    // the armored ADULT body the overlay rides, the
+                    // asset the word's own family row answers
+                    if let Some(word) = mob.body_armor {
+                        if !baby {
+                            if let Some(entry) =
+                                mc_registry::generated::equipment::find_for_horse_item(word)
+                            {
+                                if entry.horse_body.is_some()
+                                    && matches!(equine_armor_models.get(entry.name), Some(Some(_)))
+                                {
+                                    armor_overlay = Some((
+                                        crate::avatar::equine_armor_quads(
+                                            &state, 1.0, feet, cam.yaw, cam.pitch,
+                                        ),
+                                        entry.name,
+                                    ));
+                                }
+                            }
                         }
                     }
                     (
@@ -98931,6 +99060,70 @@ impl App {
                     1.0,
                     &mut |_tex, u, v| Some(mk.pixel(mk_kind, mk_baby, u, v)),
                 );
+            }
+            // THE EQUINE ARMOR LAYER's own draw (javap the HorseRenderer
+            // ctor's SECOND SimpleEquipmentLayer the 26.2 bytecode banks
+            // — the `RenderTypes.armorCutoutNoCull(tex)` static the
+            // pass's render type speaks, the FULL armor mesh the cutout
+            // texture samples: the head + the body rows the ONLY painted
+            // texels the 64x64 decode serves [the legs/tail rows the
+            // transparent margins the cutout holes keep — the armor
+            // never plates the legs], the LEQUAL depth func the coplanar
+            // body cube the 0.05 tie answers [the armor bake the body's
+            // own literal the inflate keeps — the wool undercoat's law
+            // the same walk serves], the hurt shade the body's mix the
+            // layer multiplies, the leather the json's dyeable composite
+            // rides [the overlay's opaque texel first, the undyed-tinted
+            // base fills the holes — the color_when_undyed the -6265536
+            // word the 0xFFA06540 row keeps])
+            if let Some((arm_quads, arm_name)) = armor_overlay.take() {
+                let arm_model = self
+                    .equine_armor_models
+                    .get(arm_name)
+                    .and_then(|o| o.as_ref());
+                if let Some(model) = arm_model {
+                    let leather = arm_name == "leather";
+                    let overlay_model = if leather {
+                        self.equine_armor_models
+                            .get("leather_overlay")
+                            .and_then(|o| o.as_ref())
+                    } else {
+                        None
+                    };
+                    let arm_sampled: Vec<crate::raster::SampledQuad> = arm_quads
+                        .iter()
+                        .map(|q| crate::raster::SampledQuad {
+                            pts: q.pts,
+                            uv: q.uv,
+                            tex: "",
+                            tint: [q.shade * shade, q.shade * shade, q.shade * shade],
+                        })
+                        .collect();
+                    fb.draw_sampled_quads_lequal(
+                        ctx.proj.mul(&ctx.view),
+                        &arm_sampled,
+                        &mut |_tex, u, v| {
+                            if leather {
+                                if let Some(ov) = overlay_model {
+                                    let [r, g, b, al] = ov.pixel(u, v);
+                                    if al >= 128 {
+                                        return Some([r, g, b, al]);
+                                    }
+                                }
+                                let [r, g, b, al] = model.pixel(u, v);
+                                let t = crate::tint::unpack(crate::avatar::LEATHER_UNDYED_COLOR);
+                                return Some([
+                                    (r as f32 / 255.0 * t[0] * 255.0).round() as u8,
+                                    (g as f32 / 255.0 * t[1] * 255.0).round() as u8,
+                                    (b as f32 / 255.0 * t[2] * 255.0).round() as u8,
+                                    al,
+                                ]);
+                            }
+                            let [r, g, b, a] = model.pixel(u, v);
+                            Some([r, g, b, a])
+                        },
+                    );
+                }
             }
             // THE EQUINE SADDLE LAYER's own draw (javap the
             // EquipmentLayerRenderer.renderLayers walk the 26.2

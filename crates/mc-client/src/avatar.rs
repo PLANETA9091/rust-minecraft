@@ -3633,6 +3633,123 @@ impl EquineSaddleModel {
 }
 
 // ===========================================================================
+// THE EQUINE ARMOR (javap 26.2 the HorseRenderer ctor's SECOND
+// SimpleEquipmentLayer the horserenderer_dev247.txt rows bank — the
+// HORSE_BODY layer type the bodyArmorItem lambda serves, the armor
+// model the HORSE_ARMOR/UNDEAD_HORSE_ARMOR bakes the
+// layerdefinitions_dev246.txt rows keep: the AbstractEquineModel
+// .createBodyMesh(CubeDeformation(0.1f)) mesh the 64x64 decode
+// verifies, the undead row the BARE bake the 1.0 keeps)
+// ===========================================================================
+
+/// THE ARMOR MESH'S OWN INFLATE OVERRIDES (the `createBodyMesh`
+/// bytecode the abstractequinemodel_dev248.txt walk banks — the
+/// CubeDeformation parameter the ten param cubes fold: the head uv
+/// (0,13), the mane uv (56,36), the upper_mouth uv (0,25), the four
+/// legs uv (48,21), the tail uv (42,36) the parameter VERBATIM carry
+/// [the 0.1f the armor bakes grow — the body bake's own 0.0 rows the
+/// 0.1 answers], the BODY uv (0,32) the LITERAL `new
+/// CubeDeformation(0.05f)` the armor layer NEVER re-speaks, the two
+/// EAR uv (19,16) rows the literal -0.001f keeps — the 26.2 walk the
+/// three literals the param cubes the rest wear). The recursive walk
+/// the tail's own child part folds.
+pub(crate) fn equine_armor_inflate_overrides(parts: &mut [Part]) {
+    for part in parts {
+        for cube in &mut part.cubes {
+            if matches!(
+                cube.tex,
+                (0.0, 13.0) | (56.0, 36.0) | (0.0, 25.0) | (48.0, 21.0) | (42.0, 36.0)
+            ) {
+                cube.inflate = 0.1;
+            }
+        }
+        equine_armor_inflate_overrides(&mut part.children);
+    }
+}
+
+/// THE ARMOR OVERLAY'S OWN QUADS (the SimpleEquipmentLayer's own draw
+/// walk the port serves — the FULL armor mesh the armorCutoutNoCull
+/// render type samples: the equine body the SAME builder the body
+/// draw wears, the bake the caller's own factor multiplies [the
+/// HORSE_ARMOR put the aload-75 scaling(1.1f) apply the adult row
+/// re-wears, the UNDEAD_HORSE_ARMOR put the BARE bake the 1.0 keeps],
+/// the inflate overrides the param cubes the 0.1 fold serves, the
+/// entity folds the body's own chain the pose keeps). The texture's
+/// own transparency the mesh's own law keeps: the armor pngs the
+/// head + the body rows the ONLY painted texels the 64x64 decode
+/// serves [the legs/tail/mane/ears uv rows the transparent margins
+/// the cutout holes speak — the armor never plates the legs].
+pub fn equine_armor_quads(
+    state: &QuadrupedState,
+    s: f32,
+    feet: Vec3,
+    cam_yaw: f32,
+    cam_pitch: f32,
+) -> Vec<AvatarQuad> {
+    let mut parts = build_horse_parts(state, s);
+    equine_armor_inflate_overrides(&mut parts);
+    let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
+    let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 12);
+    let ident = Mat4::IDENT;
+    for part in &parts {
+        collect_part(
+            part,
+            &ident,
+            &fold_point,
+            &fold_normal,
+            cam_yaw,
+            cam_pitch,
+            &mut out,
+        );
+    }
+    out
+}
+
+/// The equine armor's model — one `equipment/<asset>.json` horse_body
+/// row texture the registry table keys (the EquipmentLayerRenderer's
+/// own folder walk the HORSE_BODY layer type serves; the sha1 the
+/// generated row pins — a drifted extract the honest None the armor
+/// never paints).
+pub struct EquineArmorModel {
+    rgba: Vec<u8>,
+}
+
+impl EquineArmorModel {
+    /// Load + sha1-verify the armor texture at `path` (the caller's
+    /// own asset row the sha1 answers). `None` = the armor never
+    /// paints (the renderer must not lie about its data).
+    pub fn load(root: &Path, path: &str, sha1_hex: &str) -> Option<EquineArmorModel> {
+        let bytes = std::fs::read(root.join(path)).ok()?;
+        if hex::encode(sha1::Sha1::digest(&bytes)) != sha1_hex {
+            return None;
+        }
+        let (w, h, rgba) = decode_rgba(&bytes).ok()?;
+        if w != 64 || h != 64 || rgba.len() != 64 * 64 * 4 {
+            return None;
+        }
+        Some(EquineArmorModel { rgba })
+    }
+
+    /// The texture's pixel at (u, v) — the RGBA row-major words, v
+    /// down (the 64x64 layout's own stride the load verified; u/v
+    /// clamp to the 64 the square layout keeps). The head + the body
+    /// rows the ONLY painted texels the decode serves, the legs/tail
+    /// rows the transparent margins the cutout holes speak.
+    pub fn pixel(&self, u: f32, v: f32) -> [u8; 4] {
+        let (uu, vv) = (u.clamp(0.0, 63.999_9), v.clamp(0.0, 63.999_9));
+        let x = uu as usize;
+        let y = vv as usize;
+        let o = (y * 64 + x) * 4;
+        [
+            self.rgba[o],
+            self.rgba[o + 1],
+            self.rgba[o + 2],
+            self.rgba[o + 3],
+        ]
+    }
+}
+
+// ===========================================================================
 // THE DONKEY (javap 26.2 `DonkeyModel extends AbstractEquineModel` the
 // donkey_557 census banks verbatim off the official jar — the chested
 // equine the DONKEY_SCALE bake the whole transform scales)
