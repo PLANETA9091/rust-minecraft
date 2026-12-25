@@ -70374,6 +70374,12 @@ impl App {
                 // the piece the render lane draws from tick one, the
                 // never-spoken slot the honest bare keeps)
                 m.body_armor = w.body_armor;
+                // THE SADDLE-SLOT WORD rides the spawn (the store's
+                // SADDLE ordinal 7 the projection resolved — the
+                // equipped mount the dev-247 overlay's five gates
+                // draw from tick one, the never-spoken slot the
+                // honest bare keeps)
+                m.saddled = w.saddled;
                 // THE NAME WORD rides the spawn (the accessor 2 the
                 // projection carried — the jeb_ arm the rainbow gate
                 // reads, the silence the honest unnamed)
@@ -70507,6 +70513,11 @@ impl App {
             // server's word owns, the empty stack's clear the honest
             // bare keeps)
             m.body_armor = w.body_armor;
+            // THE SADDLE-SLOT WORD rides with the pose (the same
+            // binary assign the body-slot lane speaks — the SADDLE
+            // slot's state the server's word owns, the empty stack's
+            // clear the honest bare keeps)
+            m.saddled = w.saddled;
             // THE VISIBILITY BIT rides with the name (the same binary
             // assign — the server's rename/visibility word replaces
             // the arm the spawn spoke)

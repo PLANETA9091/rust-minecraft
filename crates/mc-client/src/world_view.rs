@@ -2375,6 +2375,17 @@ pub struct WireMob {
     /// while the server never spoke the slot — the bare horse the
     /// empty BODY slot carries, the honest None the silence keeps.
     pub body_armor: Option<&'static str>,
+    /// THE SADDLE-SLOT WORD'S OWN VERDICT (the Set Equipment store's
+    /// SADDLE ordinal 7 — the 26.2 ride slot the enum's own row banks,
+    /// the SimpleEquipmentLayer HORSE_SADDLE lambda the dev-247 layer
+    /// reads, the Equippable's own verdict the projection folds: the
+    /// SADDLE item ALONE the slot's equippable carries, the foreign
+    /// stack's bare word the honest bare keeps): true while the server
+    /// says the mount rides saddled, false while the accessor never
+    /// spoke (or the empty stack the packet cleared it with) — the
+    /// honest bare, the silence never arms. The dev-247 overlay's
+    /// five render gates the bit reads.
+    pub saddled: bool,
     /// The metadata's own CUSTOM NAME (Entity's DATA_CUSTOM_NAME 2 —
     /// the accessor the class tree lands at 2, the component's plain
     /// text the projection extracts: the TAG_String verbatim, the
@@ -5548,6 +5559,13 @@ impl LiveView {
                     // HORSE_BODY lambda reads, the same non-empty gate
                     // the hands' reads keep)
                     body_armor: self.model.entity_body_armor_word(id),
+                    // THE SADDLE-SLOT WORD'S OWN VERDICT (the store's
+                    // SADDLE ordinal 7 the accessor reads — the bare
+                    // name the Equippable's own SADDLE verdict folds:
+                    // the saddle item ALONE the slot's equippable
+                    // carries, the foreign stack the honest bare
+                    // keeps, the cleared slot the None the fold keeps)
+                    saddled: self.model.entity_saddle_word(id) == Some("saddle"),
                     // THE CUSTOM NAME (Entity's DATA_CUSTOM_NAME 2 —
                     // the OPTIONAL_COMPONENT the store keeps, the
                     // plain text the projection extracts: the

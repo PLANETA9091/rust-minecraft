@@ -64825,3 +64825,213 @@ fn the_equine_armor_the_layer_the_javap_banks() {
         "the empty stack the slot clears"
     );
 }
+
+/// THE SADDLE-SLOT WORD'S OWN WIRE WALK (javap 26.2 `EquipmentSlot`
+/// the SADDLE ordinal 7 the wire's VALUES list banks — the store's
+/// slot-7 row the accessor reads, the SimpleEquipmentLayer
+/// HORSE_SADDLE lambda the dev-247 layer reads, the Equippable's own
+/// verdict the projection folds — the saddle item ALONE the slot's
+/// equippable carries): the accessor's own verdicts the store walk
+/// pins, the projection's row the merge arms, the fresh spawn the bit
+/// rides, the cleared slot the honest bare re-wears, the never-spoken
+/// slot the honest bare keeps — the dev-247 overlay's five render
+/// gates the wire's own truth finally reads.
+#[test]
+fn the_saddle_word_the_wire_the_layer_arms() {
+    // THE ACCESSOR'S OWN VERDICTS (the Set Equipment store's SADDLE
+    // ordinal 7 the same non-empty gate the hands' reads keep — the
+    // dev-248 walk's cross-slot isolation the saddle side re-speaks)
+    use mc_protocol::play::{EntityEquipment, EquipmentEntry, EquipmentSlot, ItemStack};
+    let mut m = crate::world_model::WorldModel::new();
+    assert_eq!(m.entity_saddle_word(9), None, "the never-spoken None");
+    let saddle_id = mc_registry::item_id_by_name("saddle").expect("the registry names");
+    let stone_id = mc_registry::item_id_by_name("stone").expect("the registry names");
+    assert!(m.apply(mc_protocol::play::PlayEvent::EntityEquipped(
+        EntityEquipment {
+            entity_id: 9,
+            slots: vec![EquipmentEntry {
+                slot: EquipmentSlot::Saddle,
+                stack: ItemStack {
+                    count: 1,
+                    item_id: saddle_id,
+                    patch: Default::default(),
+                },
+            }],
+        }
+    )));
+    assert_eq!(
+        m.entity_saddle_word(9),
+        Some("saddle"),
+        "the SADDLE slot the word arms"
+    );
+    // the BODY slot's stack the saddle read never touches (the two
+    // words' own isolation the ordinals keep)
+    let armor_id = mc_registry::item_id_by_name("iron_horse_armor").expect("the registry names");
+    assert!(m.apply(mc_protocol::play::PlayEvent::EntityEquipped(
+        EntityEquipment {
+            entity_id: 9,
+            slots: vec![EquipmentEntry {
+                slot: EquipmentSlot::Body,
+                stack: ItemStack {
+                    count: 1,
+                    item_id: armor_id,
+                    patch: Default::default(),
+                },
+            }],
+        }
+    )));
+    assert_eq!(
+        m.entity_saddle_word(9),
+        Some("saddle"),
+        "the BODY slot the saddle read never touches"
+    );
+    assert_eq!(
+        m.entity_body_armor_word(9),
+        Some("iron_horse_armor"),
+        "the body word its own slot reads"
+    );
+    // THE CLEARED SLOT'S OWN WALK (the empty stack the packet cleared
+    // — the honest None the bare mount keeps)
+    assert!(m.apply(mc_protocol::play::PlayEvent::EntityEquipped(
+        EntityEquipment {
+            entity_id: 9,
+            slots: vec![EquipmentEntry {
+                slot: EquipmentSlot::Saddle,
+                stack: ItemStack {
+                    count: 0,
+                    item_id: 0,
+                    patch: Default::default(),
+                },
+            }],
+        }
+    )));
+    assert_eq!(
+        m.entity_saddle_word(9),
+        None,
+        "the empty stack the slot clears"
+    );
+    // THE FOREIGN STACK'S OWN WORD (the stone the wire carried — the
+    // accessor the bare name speaks, the EQUIPPABLE verdict the
+    // projection folds: the stone the slot's equippable never names,
+    // the honest bare the verdict keeps)
+    assert!(m.apply(mc_protocol::play::PlayEvent::EntityEquipped(
+        EntityEquipment {
+            entity_id: 9,
+            slots: vec![EquipmentEntry {
+                slot: EquipmentSlot::Saddle,
+                stack: ItemStack {
+                    count: 1,
+                    item_id: stone_id,
+                    patch: Default::default(),
+                },
+            }],
+        }
+    )));
+    assert_eq!(
+        m.entity_saddle_word(9),
+        Some("stone"),
+        "the foreign stack the word carries"
+    );
+
+    // THE PROJECTION'S OWN FOLD (the word the saddle item ALONE the
+    // bit arms — the horse the slot's equippable rides, the foreign
+    // stack the honest bare keeps): the live view the store merged,
+    // the refresh the row wears
+    let snap = mc_protocol::WorldSnapshot {
+        info: mc_protocol::WorldInfo {
+            entity_id: 17,
+            hardcore: false,
+            dimensions: vec!["mock:test".to_string()],
+            view_distance: 8,
+            simulation_distance: 8,
+            portal_cooldown: 300,
+            current_dimension: "mock:test".to_string(),
+        },
+        player: mc_protocol::PlayerPosition {
+            teleport_id: 42,
+            x: 8.5,
+            y: 64.0,
+            z: 8.5,
+            dx: 0.0,
+            dy: 0.0,
+            dz: 0.0,
+            yaw: 0.0,
+            pitch: 0.0,
+            flags: 0,
+        },
+        chunks: Vec::new(),
+        registry: mc_protocol::RegistryData::default(),
+    };
+    let mut view = crate::world_view::LiveView::from_snapshot(snap, 1);
+    view.model.registry.entity_types = vec!["minecraft:horse".to_string()];
+    view.apply(mc_protocol::play::PlayEvent::Spawn(
+        mc_protocol::play::EntitySpawn {
+            id: 9,
+            uuid: 1,
+            type_id: 0,
+            x: 10.0,
+            y: 64.0,
+            z: 12.0,
+            movement: [0.0; 3],
+            x_rot: 0.0,
+            y_rot: 0.0,
+            y_head_rot: 0.0,
+            data: 0,
+        },
+    ));
+    view.apply(mc_protocol::play::PlayEvent::EntityEquipped(
+        EntityEquipment {
+            entity_id: 9,
+            slots: vec![EquipmentEntry {
+                slot: EquipmentSlot::Saddle,
+                stack: ItemStack {
+                    count: 1,
+                    item_id: saddle_id,
+                    patch: Default::default(),
+                },
+            }],
+        },
+    ));
+    let upd = view.refresh(|_| crate::world::AIR);
+    let h = upd.mobs.iter().find(|m| m.id == 9).unwrap();
+    assert!(h.saddled, "the saddle word the projection arms");
+    // the foreign stack the honest bare keeps (the stone's word the
+    // verdict never arms)
+    view.apply(mc_protocol::play::PlayEvent::EntityEquipped(
+        EntityEquipment {
+            entity_id: 9,
+            slots: vec![EquipmentEntry {
+                slot: EquipmentSlot::Saddle,
+                stack: ItemStack {
+                    count: 1,
+                    item_id: stone_id,
+                    patch: Default::default(),
+                },
+            }],
+        },
+    ));
+    let upd = view.refresh(|_| crate::world::AIR);
+    let h = upd.mobs.iter().find(|m| m.id == 9).unwrap();
+    assert!(!h.saddled, "the foreign stack the honest bare keeps");
+
+    // THE MERGE'S OWN LANES (the spawn the bit rides, the refresh the
+    // clear re-wears — the wire's truth the render gates read, the
+    // dev-247 overlay's five arms the bit draws)
+    let mut app = App::new(3);
+    app.open(ScreenKind::Connect);
+    app.net_world = Some(air_net_world(2, 0));
+    app.enter_network_world(None, Skybox::Overworld, None, None);
+    let mut w = wire_mob_named(7, 10.0, 64.0, 10.0, "minecraft:horse");
+    w.saddled = true;
+    app.live_mobs_updated(vec![w]);
+    assert_eq!(app.net_mobs.len(), 1, "the horse projected");
+    assert!(app.net_mobs[0].saddled, "the spawn merge the bit rides");
+    // the refresh's own clear (the silence the honest bare re-wears —
+    // the server's unsaddle the merge speaks)
+    let w = wire_mob_named(7, 16.0, 64.0, 10.0, "minecraft:horse");
+    app.live_mobs_updated(vec![w]);
+    assert!(
+        !app.net_mobs[0].saddled,
+        "the refresh the honest bare keeps"
+    );
+}

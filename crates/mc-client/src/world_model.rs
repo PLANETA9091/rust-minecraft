@@ -2936,6 +2936,22 @@ impl WorldModel {
         mc_registry::item_name(item_id).filter(|name| *name != "air")
     }
 
+    /// THE SADDLE-SLOT WORD (the store's SADDLE ordinal 7 — the 26.2
+    /// `EquipmentSlot` enum's own row the wire's VALUES list banks, the
+    /// ride slot the SimpleEquipmentLayer HORSE_SADDLE lambda reads):
+    /// the same non-empty gate the hands' reads keep, the bare name the
+    /// registry's wire order resolves. The never-spoken entity (or the
+    /// cleared slot) the honest None keeps — the bare mount the empty
+    /// SADDLE slot carries, the dev-248 walk's cross-slot isolation the
+    /// body read's own lane keeps.
+    pub fn entity_saddle_word(&self, id: i32) -> Option<&'static str> {
+        let (item_id, count) = *self.entity_equipment.get(&id)?.get(&7)?;
+        if count <= 0 || item_id == 0 {
+            return None;
+        }
+        mc_registry::item_name(item_id).filter(|name| *name != "air")
+    }
+
     /// The mobs' voice mailbox's own drain (`std::mem::take` — the
     /// vanilla `handleEntitySound` plays the voice the moment the
     /// packet lands; the client's lane ships each voice exactly once,
