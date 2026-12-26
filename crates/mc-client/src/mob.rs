@@ -1091,6 +1091,33 @@ pub enum MobInteract {
     /// onEquipItem walk plays — entity.pig.saddle the sounds.json
     /// keeps (mob/horse/leather, v0.5 the entry rides).
     Saddle,
+    /// THE EQUINE'S OWN BODY-ARMOR ARM (javap
+    /// `AbstractHorse.mobInteract` 79-106 → `equipBodyArmor` — the
+    /// 26.2 bytecode the item-side arms keep: the
+    /// `isEquippableInSlot(stack, EquipmentSlot.BODY)` the EQUIPPABLE
+    /// component's canBeEquippedBy(CAN_WEAR_HORSE_ARMOR) tag reads
+    /// [the horse + the zombie_horse pair the tag's own json wears —
+    /// the donkey/mule the tag never admits, the ride tail the fall
+    /// answers], the `!isWearingBodyArmor()` the worn hull the gate
+    /// refuses [the hasValidEquippableItemForSlot walk the
+    /// hasItemInSlot + the same predicate pair the body's own word
+    /// re-reads], the server arm `equipBodyArmor(player, stack)` the
+    /// walk serves — `setItemSlotAndDropWhenKilled(BODY,
+    /// stack.consumeAndReturn(1, player))` the pair speaks — the
+    /// setItemSlot the onEquipItem voice plays + the
+    /// setGuaranteedDrop the Mob cast answers, the
+    /// `InteractionResult.SUCCESS` the return carries — the pc 87
+    /// ifeq the non-armor stack the ride tail the fall answers, the
+    /// pc 94 ifne the worn hull the same tail keeps). The consume's
+    /// own walk the caller speaks (the inventory the offline lane's
+    /// stack truth keeps — the shrink the taller stack the tail
+    /// keeps, the empty hand the last armor the (0,0) speaks); the
+    /// equip voice the getEquipSound chain plays — the BODY slot the
+    /// super's component word answers (entity.horse.armor the
+    /// `Item.Properties.horseArmor` builder's setEquipSound
+    /// SoundEvents.HORSE_ARMOR row keeps — the SADDLE slot the
+    /// AbstractHorse override the entity.horse.saddle word serves).
+    BodyArmorEquip,
     /// the FOOD arm the `Animal.mobInteract` super speaks (the 26.2
     /// bytecode: `isFood(item)` hit, the ADULT arm `getAge() == 0 &&
     /// canFallInLove()` — `usePlayerItem` + `setInLove(player)` +
@@ -9758,6 +9785,31 @@ impl Zombie {
         }
     }
 
+    /// THE EQUIP VOICE'S OWN CLASS LAW (javap
+    /// `LivingEntity.onEquipItem` 34-107 the walk the setItemSlot
+    /// chain serves — the `getEquipSound(slot, stack, equippable)`
+    /// the class's own override picks, the seed the RandomSource's
+    /// nextLong carries): the PIG the SADDLE slot the PIG_SADDLE
+    /// word serves [javap `Pig.getEquipSound` 0-18 — the SADDLE
+    /// acmpne the super's component word the fall answers, the
+    /// `entity.pig.saddle` id the sounds.json row wears], the EQUINE
+    /// family the AbstractHorse override the HORSE_SADDLE word
+    /// serves [javap `AbstractHorse.getEquipSound` 0-18 — the same
+    /// SADDLE acmpne law the horse's own classfile banks, the
+    /// Horse/Donkey/Mule/Skeleton/Zombie rows the override's
+    /// inheritance keeps — the `entity.horse.saddle` id the
+    /// `Equippable.saddle()` factory's setEquipSound
+    /// SoundEvents.HORSE_SADDLE row keeps], the BODY slot the
+    /// super's component word answers [the horseArmor builder's
+    /// entity.horse.armor row the SADDLE acmpne never touches — the
+    /// caller's armor walk the word the lane carries]).
+    pub fn saddle_equip_voice(&self) -> &'static str {
+        match self.kind {
+            MobKind::Pig => "entity.pig.saddle",
+            _ => "entity.horse.saddle",
+        }
+    }
+
     /// `LivingEntity.getVoicePitch` — the hurt/death/ambient voices'
     /// pitch law, verbatim: `(r - r) * 0.2 + 1.0` over the entity's
     /// own random stream (the two nextFloat draws in order).
@@ -9903,6 +9955,56 @@ impl Zombie {
                             self.has_chest = true;
                             return MobInteract::ChestEquip;
                         }
+                    }
+                }
+                self.horse_super_chain(held_item, sneak)
+            }
+            // THE SKELETON HORSE'S OWN INTERACT WALK (javap
+            // `SkeletonHorse.mobInteract` 0-17 the 26.2 bytecode the
+            // skeletonhorse_dev246.txt dump keeps — the TAMED gate the
+            // PASS verdict pc 0-10 serves [the wild skeleton the press
+            // the super never reaches — the tame the trap's own
+            // finalize the spawn lanes bank], the tamed body pc 11-17
+            // the AbstractHorse chain serves — the GUI arm, the
+            // item-side arms [the armor lane the CAN_WEAR_HORSE_ARMOR
+            // tag the skeleton never admits — the saddle lane the
+            // CAN_EQUIP_SADDLE tag admits], the ride tail the fall
+            // answers)
+            _ if self.kind == MobKind::SkeletonHorse => {
+                if !self.tamed {
+                    return MobInteract::Pass;
+                }
+                self.horse_super_chain(held_item, sneak)
+            }
+            // THE ZOMBIE HORSE'S OWN INTERACT WALK (javap
+            // `ZombieHorse.mobInteract` 0-98 the 26.2 bytecode the
+            // zombiehorse_dev246.txt dump keeps — the CHESTED polarity
+            // the loc3 word wears [pc 0-26 — the !isBaby &&
+            // isTamed && isSecondaryUseActive triple the AND chain
+            // speaks, the INVERSE of the Horse override's own
+            // pre-check], the vehicle||loc3 body pc 27-44 the super
+            // fall serves, the OWN arms pc 45-91 the non-empty stack
+            // gates: the isFood hit the fedFood arm — the
+            // ZOMBIE_HORSE_FOOD tag the red_mushroom row admits — the
+            // `!isTamed()` the makeMad arm the buck speaks [the
+            // untamed body the armor the equip walk never reaches —
+            // the buck the press answers, the SUCCESS return the
+            // client swing starts], the super fall pc 92-98 the
+            // chain's tail answers [the tamed non-sneak body the
+            // item-side arms the AbstractHorse chain serves — the
+            // armor lane the tamed gate the buck arm's own order
+            // keeps, the saddle lane the hull's bit reads])
+            _ if self.kind == MobKind::ZombieHorse => {
+                let loc3 = !self.is_baby() && self.tamed && sneak;
+                if self.passenger.is_some() || loc3 {
+                    return self.horse_super_chain(held_item, sneak);
+                }
+                if !held_item.is_empty() {
+                    if self.is_food(held_item) {
+                        return self.fed_food(held_item);
+                    }
+                    if !self.tamed {
+                        return MobInteract::MakeMad;
                     }
                 }
                 self.horse_super_chain(held_item, sneak)
@@ -10125,11 +10227,15 @@ impl Zombie {
     /// the isFood hit the feed walk serves, the miss the PASS the
     /// super's tail returns], the TAMED+SNEAK GUI arm pc 21-43 the
     /// openCustomInventoryScreen walk answers, the ITEM-SIDE arms pc
-    /// 44-106 the honest skip keeps [the `stack.interactLivingEntity`
-    /// pc 57-78 the item vocabulary never banks — the leash the
-    /// dispatch's own walk serves BEFORE the table, the BODY-ARMOR
-    /// arm pc 84-106 the armor slot the flags word the later round
-    /// arms — both the fall-through the ride tail keeps], the
+    /// 44-106 the two lanes the round serves [the ITEM-EQUIP lane
+    /// pc 57-78 the `stack.interactLivingEntity` walk — the
+    /// EQUIPPABLE component's equipOnInteract bit the SADDLE item's
+    /// `Equippable.saddle()` factory sets — the equipOnTarget walk
+    /// the hasItemInSlot + the isAlive gates serve, the SUCCESS the
+    /// consumesAction word the arm's own tail serves; the BODY-ARMOR
+    /// arm pc 79-106 the `isEquippableInSlot(stack, BODY)` + the
+    /// `!isWearingBodyArmor()` gate pair the equipBodyArmor walk
+    /// serves — the round's own BodyArmorEquip verdict speaks], the
     /// doPlayerRide fall-through pc 107-115 the ride verdict
     /// answers. The sneak the GUI arm's own gate reads (pc 21-32 —
     /// the `isSecondaryUseActive` word the caller's sneak state
@@ -10158,8 +10264,44 @@ impl Zombie {
         if self.tamed && sneak {
             return MobInteract::OpenInventory;
         }
-        // THE ITEM-SIDE ARMS pc 44-106 the honest skip keeps — the
-        // fall-through the ride tail answers (pc 107-115)
+        // THE ITEM-SIDE ARMS pc 44-106 (the honest skip the round
+        // retires — the two lanes the non-empty stack pc 50-54 gates,
+        // the empty hand the ride tail the fall answers)
+        if !held_item.is_empty() {
+            // pc 57-78: THE ITEM-EQUIP ARM (stack
+            // .interactLivingEntity → ItemStack's EQUIPPABLE
+            // equipOnInteract read → Equippable.equipOnTarget — the
+            // SADDLE item the `Equippable.saddle()` factory banks:
+            // the CAN_EQUIP_SADDLE tag the five equine kinds the
+            // json admits, the `!hasItemInSlot(SADDLE)` the
+            // already-saddled hull the gate refuses [the re-press
+            // the ride tail the fall answers], the isAlive the
+            // corpse the gate refuses; the setItemSlot(SADDLE,
+            // split(1)) the bit the caller's walk arms, the SUCCESS
+            // both sides the return carries — the consumesAction
+            // word pc 68-78 the arm's own tail serves, the BODY
+            // arm the verdict never reaches)
+            if held_item == "saddle" && !self.saddled {
+                return MobInteract::Saddle;
+            }
+            // pc 79-106: THE BODY-ARMOR ARM (the
+            // isEquippableInSlot(stack, BODY) the family word the
+            // registry's own mapping answers — the `_horse_armor`
+            // suffix strip the find_for_horse_item walk serves, the
+            // CAN_WEAR_HORSE_ARMOR tag the horse + the zombie_horse
+            // pair admits [the chested kinds the tag refuses — the
+            // ride tail the fall answers] — the !isWearingBodyArmor
+            // pc 90-94 the worn hull the gate refuses, the
+            // equipBodyArmor walk pc 97-106 the verdict serves)
+            if (self.kind == MobKind::Horse || self.kind == MobKind::ZombieHorse)
+                && mc_registry::generated::equipment::find_for_horse_item(held_item).is_some()
+                && self.body_armor.is_none()
+            {
+                return MobInteract::BodyArmorEquip;
+            }
+        }
+        // THE RIDE TAIL (pc 107-115 — the doPlayerRide fall-through
+        // the non-consuming press answers)
         MobInteract::HorseRide
     }
 

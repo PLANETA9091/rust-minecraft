@@ -55921,14 +55921,14 @@ impl App {
                     // walk falls to the ITEM lane below, the BLOCK
                     // case it never reaches (the vanilla never
                     // places through the body the crosshair picked)
-                    let held = self.held_id().and_then(mc_registry::item_name);
+                    let held_word = self.held_id().and_then(mc_registry::item_name);
                     // THE EMPTY HAND'S OWN WORD (the ride arm the empty
                     // stack speaks — Pig.mobInteract's
                     // `player.getItemInHand(hand)` the EMPTY stack
                     // carries, the isFood false the gate opens): the
                     // sentinel the held lane's miss rides, the chain's
                     // own gates the word answers
-                    let held = held.as_deref().unwrap_or("");
+                    let held = held_word.as_deref().unwrap_or("");
                     // THE LEASH'S OWN ENTITY-INTERACT LANE (javap
                     // `Entity.interact` the lead_use_486 census banks —
                     // the 26.2 dispatch the `Mob.interact`'s own super
@@ -56082,12 +56082,17 @@ impl App {
                         // arm isClientSide ifne -> 79 the same SUCCESS
                         // keeps — the voice+swing the client's own
                         // words). The equip voice the onEquipItem walk
-                        // plays — entity.pig.saddle the sounds.json
-                        // keeps (mob/horse/leather, the v0.5 the entry
-                        // rides).
+                        // plays — the getEquipSound CLASS LAW the
+                        // override picks (javap `Pig.getEquipSound`
+                        // 0-18 the PIG_SADDLE word the SADDLE slot
+                        // serves, javap `AbstractHorse.getEquipSound`
+                        // 0-18 the HORSE_SADDLE word the equine family
+                        // serves — the saddle lane the horse family
+                        // the round arms, the helper the kind's own
+                        // class answers).
                         self.mobs[i].saddled = true;
-                        self.sounds
-                            .play_voice(self.frame, "entity.pig.saddle", 1.0, 1.0);
+                        let equip_voice = self.mobs[i].saddle_equip_voice();
+                        self.sounds.play_voice(self.frame, equip_voice, 1.0, 1.0);
                         // THE SPLIT'S OWN WALK (stack.split(1) the
                         // survival arm speaks): the held lane's own
                         // fallback the milk walk keeps — the live
@@ -56122,6 +56127,69 @@ impl App {
                         }
                         // THE SUCCESS'S OWN SWING (the verdict the
                         // client arm's same SUCCESS keeps)
+                        self.swing.start();
+                        return true;
+                    }
+                    if let crate::mob::MobInteract::BodyArmorEquip = verdict {
+                        // THE EQUINE'S OWN BODY-ARMOR WALK (javap
+                        // `AbstractHorse.mobInteract` 79-106 →
+                        // `equipBodyArmor` — the gates the mob's own
+                        // chain armed kept [the isEquippableInSlot(BODY)
+                        // family word the CAN_WEAR_HORSE_ARMOR tag
+                        // serves, the !isWearingBodyArmor the worn hull
+                        // the gate closes], the server arm
+                        // `setItemSlotAndDropWhenKilled(BODY,
+                        // stack.consumeAndReturn(1, player))` the pair
+                        // speaks — the setItemSlot the onEquipItem
+                        // voice plays [the BODY slot the getEquipSound
+                        // super's component word answers —
+                        // entity.horse.armor the `Item.Properties
+                        // .horseArmor` builder's setEquipSound
+                        // SoundEvents.HORSE_ARMOR row keeps], the
+                        // setGuaranteedDrop the Mob cast answers, the
+                        // InteractionResult.SUCCESS the return carries
+                        // — the pc 103 getstatic the swing the verdict
+                        // starts). The word the BODY slot's own store
+                        // banks — the bare item name the wire's
+                        // `entity_body_armor_word` accessor the same
+                        // bare form reads, the dev-248 render's
+                        // find_for_horse_item family map the asset row
+                        // answers, the dev-247 saddle layer's five
+                        // gates the word the render arms. The consume's
+                        // own walk the inventory-less lane speaks (the
+                        // same lanes the pig's split keeps — the live
+                        // store's word the swap never touches, the
+                        // selected stack the count read answers, the
+                        // `--held-item` stand-in the consume takes —
+                        // nothing replaces it)
+                        self.mobs[i].body_armor = held_word;
+                        self.sounds
+                            .play_voice(self.frame, "entity.horse.armor", 1.0, 1.0);
+                        if self.live_held.is_some() {
+                            // THE WIRE'S OWN STORE (the server's
+                            // consume the truth carries)
+                        } else {
+                            let sel = self.selected_hotbar;
+                            let held_count = self.inventory.items[sel].1;
+                            if held_count > 1 {
+                                // THE TALLER STACK (the
+                                // consumeAndReturn(1) the one takes —
+                                // the tail the hand keeps)
+                                self.inventory.items[sel].1 = held_count - 1;
+                            } else if held_count > 0 {
+                                // THE LAST ARMOR (the consume the whole
+                                // stack speaks — the hand the (0,0)
+                                // empty keeps)
+                                self.inventory.items[sel] = (0, 0);
+                            } else if self.offline_held.is_some() {
+                                // THE STAND-IN'S OWN LEAVE (the consume
+                                // takes the simulated stack — nothing
+                                // replaces it)
+                                self.offline_held = None;
+                            }
+                        }
+                        // THE SUCCESS'S OWN SWING (the verdict the
+                        // pc 103 getstatic keeps)
                         self.swing.start();
                         return true;
                     }

@@ -65035,3 +65035,228 @@ fn the_saddle_word_the_wire_the_layer_arms() {
         "the refresh the honest bare keeps"
     );
 }
+
+/// THE EQUINE'S OWN ITEM ARMS (javap `AbstractHorse.mobInteract` 44-115
+/// the 26.2 bytecode the item-side region the round arms — the pc
+/// 57-78 ITEM-EQUIP lane the SADDLE item's EQUIPPABLE
+/// equipOnInteract walk serves [javap `ItemStack.interactLivingEntity`
+/// 12-45 → `Equippable.equipOnTarget` 0-82 — the isEquippableInSlot
+/// + !hasItemInSlot + isAlive gate trio the PASS verdict refuses, the
+/// setItemSlot(SADDLE, split(1)) the bit the caller's walk arms], the
+/// pc 79-106 BODY-ARMOR arm the isEquippableInSlot(BODY) +
+/// !isWearingBodyArmor gate pair the equipBodyArmor walk serves [the
+/// CAN_WEAR_HORSE_ARMOR tag the horse + the zombie_horse pair admits
+/// — the donkey/mule the tag refuses, the ride tail the fall
+/// answers], the pc 107-115 ride tail the non-consuming press
+/// answers; the UNDEAD WALKS the overrides fold — javap
+/// `SkeletonHorse.mobInteract` 0-17 the !isTamed PASS the wild body
+/// serves, javap `ZombieHorse.mobInteract` 0-98 the chested-polarity
+/// loc3 + the fedFood/makeMad own arms pc 45-91 the super fall pc
+/// 92-98 serves — the armor lane the tamed gate the buck arm's own
+/// order keeps; the EQUIP VOICES the getEquipSound class law picks —
+/// javap `Pig.getEquipSound` the PIG_SADDLE word the SADDLE slot
+/// serves, javap `AbstractHorse.getEquipSound` 0-18 the HORSE_SADDLE
+/// word the equine family serves, the BODY slot the super's
+/// component word answers — entity.horse.armor the
+/// `Item.Properties.horseArmor` builder's setEquipSound row keeps).
+#[test]
+fn the_equine_item_arms_the_right_press_wears() {
+    // THE CHAIN'S OWN VERDICTS (the mob walk the AbstractHorse region
+    // serves — the untamed hull the item arms the press answers: the
+    // vanilla the armor the untamed body the saddle lane equips, the
+    // ride the empty hand the tail serves)
+    let mut horse = crate::mob::Zombie::new(1, 0.0, 64.0, 0.0, 3);
+    horse.kind = crate::mob::MobKind::Horse;
+    assert_eq!(
+        horse.mob_interact("saddle", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::Saddle,
+        "the unsaddled hull the saddle lane the press answers"
+    );
+    assert_eq!(
+        horse.mob_interact("iron_horse_armor", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::BodyArmorEquip,
+        "the bare hull the armor arm the press answers"
+    );
+    // the WORN hulls the gates refuse (the hasItemInSlot SADDLE gate
+    // + the isWearingBodyArmor BODY gate the pair the ride tail the
+    // fall serves — the re-press the mount the vanilla arm speaks)
+    horse.saddled = true;
+    assert_eq!(
+        horse.mob_interact("saddle", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::HorseRide,
+        "the saddled hull the hasItemInSlot gate refuses"
+    );
+    horse.body_armor = Some("iron_horse_armor");
+    assert_eq!(
+        horse.mob_interact("iron_horse_armor", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::HorseRide,
+        "the armored hull the isWearingBodyArmor gate refuses"
+    );
+    // THE CHESTED FAMILY'S OWN LANE (the super fall the chested chain
+    // keeps — the CAN_WEAR_HORSE_ARMOR tag the donkey never admits,
+    // the CAN_EQUIP_SADDLE tag the saddle lane admits)
+    let mut donkey = crate::mob::Zombie::new(2, 0.0, 64.0, 0.0, 3);
+    donkey.kind = crate::mob::MobKind::Donkey;
+    assert_eq!(
+        donkey.mob_interact("iron_horse_armor", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::MakeMad,
+        "the untamed chested hull the buck arm the press answers"
+    );
+    donkey.tamed = true;
+    assert_eq!(
+        donkey.mob_interact("iron_horse_armor", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::HorseRide,
+        "the tamed chested hull the tag refuses — the ride tail answers"
+    );
+    assert_eq!(
+        donkey.mob_interact("saddle", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::Saddle,
+        "the donkey the CAN_EQUIP_SADDLE tag the saddle lane admits"
+    );
+    // THE SKELETON'S OWN WALK (pc 0-10 the !isTamed gate the PASS
+    // verdict serves — the wild skeleton the press the super never
+    // reaches; the tamed body the chain serves — the saddle lane the
+    // CAN_EQUIP_SADDLE tag admits, the armor lane the
+    // CAN_WEAR_HORSE_ARMOR tag the skeleton never admits)
+    let mut skel = crate::mob::Zombie::new(3, 0.0, 64.0, 0.0, 3);
+    skel.kind = crate::mob::MobKind::SkeletonHorse;
+    assert_eq!(
+        skel.mob_interact("iron_horse_armor", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::Pass,
+        "the wild skeleton the PASS verdict serves"
+    );
+    skel.tamed = true;
+    assert_eq!(
+        skel.mob_interact("saddle", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::Saddle,
+        "the tamed skeleton the CAN_EQUIP_SADDLE tag admits"
+    );
+    assert_eq!(
+        skel.mob_interact("iron_horse_armor", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::HorseRide,
+        "the skeleton the CAN_WEAR_HORSE_ARMOR tag refuses — the ride tail answers"
+    );
+    // THE ZOMBIE'S OWN WALK (pc 77-91 the !isTamed gate the makeMad
+    // arm the buck speaks — the untamed body the armor the equip walk
+    // never reaches; the tamed body pc 92-98 the super fall serves —
+    // the armor lane the tamed gate the buck arm's own order keeps;
+    // the sneak the loc3 word the GUI arm answers — the chested
+    // polarity the triple wears)
+    let mut zhorse = crate::mob::Zombie::new(4, 0.0, 64.0, 0.0, 3);
+    zhorse.kind = crate::mob::MobKind::ZombieHorse;
+    assert_eq!(
+        zhorse.mob_interact("iron_horse_armor", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::MakeMad,
+        "the untamed zombie the buck arm the press answers"
+    );
+    zhorse.tamed = true;
+    assert_eq!(
+        zhorse.mob_interact("iron_horse_armor", &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::BodyArmorEquip,
+        "the tamed zombie the armor arm the press answers"
+    );
+    assert_eq!(
+        zhorse.mob_interact_with_sneak("", true, &mut crate::drops::Lcg::new(1)),
+        crate::mob::MobInteract::OpenInventory,
+        "the tamed+sneak body the loc3 word the GUI arm answers"
+    );
+    // THE RIGHT PRESS'S OWN WALK (the app lane the offline authority
+    // serves — the body_armor word the BODY slot's store banks [the
+    // bare item name the wire's entity_body_armor_word accessor the
+    // same bare form reads, the dev-248 render's find_for_horse_item
+    // family map the asset row answers], the voice the onEquipItem
+    // walk plays [the getEquipSound class law the equine body serves
+    // — entity.horse.armor the sounds.json row keeps], the
+    // consumeAndReturn(1) the stack's tail keeps, the swing the
+    // SUCCESS verdict starts)
+    let mut app = App::new(3);
+    app.enter_world();
+    let size = app.offline_world.as_ref().unwrap().size_blocks();
+    let c = size / 2;
+    let top = app.spawn_y;
+    app.offline_camera_updated(crate::camera::Camera {
+        pos: crate::math::Vec3::new(c as f32 + 0.5, top as f32 + 4.0, c as f32 + 0.5),
+        yaw: 0.0,
+        pitch: -std::f32::consts::FRAC_PI_2,
+    });
+    let mut horse = crate::mob::Zombie::new(9, c as f64 + 0.5, top as f64, c as f64 + 0.5, 3);
+    horse.kind = crate::mob::MobKind::Horse;
+    app.mobs.push(horse);
+    assert_eq!(
+        app.pick_mob(&app.mobs),
+        Some(0),
+        "the offline horse the verdict speaks"
+    );
+    let armor_id =
+        mc_registry::item_id_by_name("iron_horse_armor").expect("iron_horse_armor the table draws");
+    app.inventory.items[app.selected_hotbar] = (armor_id, 2);
+    assert!(
+        app.on_right_press(0, 0),
+        "the BodyArmorEquip verdict consumed the press"
+    );
+    assert_eq!(
+        app.mobs[0].body_armor,
+        Some("iron_horse_armor"),
+        "the equipped BODY slot the word banks"
+    );
+    assert!(
+        app.sounds
+            .events
+            .iter()
+            .any(|e| e.starts_with("entity.horse.armor ")),
+        "the equip's own voice the lane carries"
+    );
+    assert_eq!(
+        app.inventory.items[app.selected_hotbar],
+        (armor_id, 1),
+        "the consumeAndReturn(1) the stack's tail keeps"
+    );
+    assert!(app.swing.swinging, "the press swung the arm");
+    // the SECOND press the worn hull the gate refuses — the ride tail
+    // the fall answers (the mount the doPlayerRide walk serves — the
+    // swing the SUCCESS verdict starts, the stack the consume the
+    // re-press never spends)
+    assert!(app.on_right_press(0, 0), "the ride tail the mount consumed");
+    assert!(app.offline_ride.is_some(), "the mount the ride walk armed");
+    assert_eq!(
+        app.inventory.items[app.selected_hotbar],
+        (armor_id, 1),
+        "the re-press the tail keeps — no armor the mount spends"
+    );
+    // THE SADDLE'S OWN PRESS (the ITEM-EQUIP lane the app walk serves
+    // — the unsaddled hull the hasItemInSlot gate opens, the bit the
+    // setItemSlot arms, the voice the getEquipSound class law the
+    // equine body serves — entity.horse.saddle the
+    // `Equippable.saddle()` factory's setEquipSound row keeps — the
+    // split(1) the stack's tail keeps)
+    let mut app = App::new(3);
+    app.enter_world();
+    let top = app.spawn_y;
+    app.offline_camera_updated(crate::camera::Camera {
+        pos: crate::math::Vec3::new(c as f32 + 0.5, top as f32 + 4.0, c as f32 + 0.5),
+        yaw: 0.0,
+        pitch: -std::f32::consts::FRAC_PI_2,
+    });
+    let mut horse = crate::mob::Zombie::new(9, c as f64 + 0.5, top as f64, c as f64 + 0.5, 3);
+    horse.kind = crate::mob::MobKind::Horse;
+    app.mobs.push(horse);
+    let saddle_id = mc_registry::item_id_by_name("saddle").expect("saddle the table draws");
+    app.inventory.items[app.selected_hotbar] = (saddle_id, 2);
+    assert!(
+        app.on_right_press(0, 0),
+        "the Saddle verdict consumed the press"
+    );
+    assert!(app.mobs[0].saddled, "the equipped SADDLE the bit arms");
+    assert!(
+        app.sounds
+            .events
+            .iter()
+            .any(|e| e.starts_with("entity.horse.saddle ")),
+        "the equine equip's own voice the lane carries"
+    );
+    assert_eq!(
+        app.inventory.items[app.selected_hotbar],
+        (saddle_id, 1),
+        "the split(1) the stack's tail keeps"
+    );
+}
