@@ -1280,6 +1280,23 @@ pub enum MobInteract {
     ChestEquip,
 }
 
+/// THE TAME-BY-MOUNT'S OWN WALK VERDICT (javap `RunAroundLikeCrazyGoal
+/// .tick` the three arms the goal clock's own law splits — the
+/// `tame_by_mount_tick` verdict the ride lane's caller speaks):
+/// the GOAL CLOCK'S miss (pc 10-28) OR the tamed/dead gate (pc 0-7)
+/// the walk returns [no state the tick moves], the TAME arm
+/// (pc 78-105) the `tameWithName` verdict carries [the setTamed(true)
+/// the mob walk banked, the event-7 HEART burst the caller spawns,
+/// the ride the caller keeps], the BUCK arm (pc 106-142) the
+/// `modifyTemper(+5)` + the `ejectPassengers()` + the `makeMad()` +
+/// the event-6 SMOKE tail the caller serves [the ride the caller's
+/// eject drops, the angry word the caller's voice speaks].
+pub enum TameRideWalk {
+    Idle,
+    Tamed,
+    Bucked,
+}
+
 impl MobInteract {
     /// THE VERDICT'S OWN LOVE WORD — the setInLove arm the
     /// SUCCESS_SERVER verdict carries (the swing the
@@ -3064,9 +3081,25 @@ pub fn donkey_generate_max_health(rng: &mut Lcg) -> f32 {
 /// steering the super's walk serves, the jump the getJumpPower fold
 /// the chested row's FIXED 0.5 the donkey answers, the saddle the
 /// CAN_EQUIP_SADDLE tag both kinds carry — the controlled predicate
-/// and the ride lanes the family's own gate reads).
+/// and the ride lanes the family's own gate reads). THE UNDEAD PAIR
+/// the row extends (javap `SkeletonHorse extends AbstractHorse` +
+/// `ZombieHorse extends AbstractHorse` the skeletonhorse_562/
+/// zombiehorse_562 dumps' own class headers speak — NEITHER body
+/// re-rides the interface set, the family's fifth AND sixth rows the
+/// inheritance keeps): the mount lane's own kind gate the pair now
+/// answers [the wild skeleton the `!isTamed → PASS` override the
+/// mobInteract walk keeps — the trap-tamed body alone the ride tail
+/// serves, the untamed zombie the super fall the tame-by-mount ride
+/// the temper walk arms].
 pub fn is_jumpable_mount(kind: MobKind) -> bool {
-    matches!(kind, MobKind::Horse | MobKind::Donkey | MobKind::Mule)
+    matches!(
+        kind,
+        MobKind::Horse
+            | MobKind::Donkey
+            | MobKind::Mule
+            | MobKind::SkeletonHorse
+            | MobKind::ZombieHorse
+    )
 }
 
 /// THE TRADER LLAMA'S OWN DESPAWN SEED (javap `TraderLlama.<init>`
@@ -10305,6 +10338,67 @@ impl Zombie {
         MobInteract::HorseRide
     }
 
+    /// THE TAME-BY-MOUNT'S OWN VERDICT (javap `RunAroundLikeCrazyGoal
+    /// .tick` the 26.2 bytecode keeps verbatim — the goal the
+    /// AbstractHorse.registerGoals' prio-1 lane registers, the
+    /// canUse walk `!isMobControlled && !isTamed && isVehicle` the
+    /// armed ride the caller's own belief answers): the TAMED gate
+    /// pc 0-7 the walk never opens, the adjustedTickDelay(50) gate
+    /// pc 10-28 the `nextInt(50) != 0` arm the goal clock's own
+    /// 1-in-50 tick law keeps [the ~2.5s ride window the gate
+    /// spreads], the first passenger's Player instanceof pc 44-48
+    /// the caller's ride the rider's own word keeps, the temper
+    /// pair pc 56-71 the `getTemper()` + the `getMaxTemper()` reads
+    /// the HORSE_MAX_TEMPER 100 const banks, the TAME arm pc 78-105
+    /// the `nextInt(maxTemper) < temper` roll the
+    /// `tameWithName(player)` walk serves [the setOwner +
+    /// `setTamed(true)` + the TAME_ANIMAL trigger + the event-7
+    /// HEART broadcast the tame tail speaks — the burst the
+    /// caller's own walk spawns], the BUCK arm pc 106-114 the
+    /// `modifyTemper(+5)` the Mth.clamp fold [0, HORSE_MAX_TEMPER]
+    /// answers + pc 115-142 the `ejectPassengers()` + the
+    /// `makeMad()` + the event-6 SMOKE broadcast the tail speaks
+    /// [the angry word the caller's voice walk serves, the burst
+    /// the caller's particles spawn]. THE UNDEAD MOUNT'S OWN LANE
+    /// the round serves (the SkeletonHorse/ZombieHorse pair the
+    /// matches! arm reads — the wild skeleton the PASS override the
+    /// mount never arms so the walk the trap-tamed body alone
+    /// could meet, the untamed zombie the super fall the ride the
+    /// temper loop arms [the 1.20.3 tame-by-riding law the pair's
+    /// own classfiles keep]); the horse AND the chested family the
+    /// walk never arms (the goal the family's bodies carry — the
+    /// own loop the NEXT lane wears, the honest split the ride
+    /// lanes' deterministic streams keep). The caller the BUCKED
+    /// word the ride's own eject serves.
+    pub fn tame_by_mount_tick(&mut self, rng: &mut Lcg) -> TameRideWalk {
+        if !matches!(self.kind, MobKind::SkeletonHorse | MobKind::ZombieHorse) {
+            return TameRideWalk::Idle;
+        }
+        // THE TAMED GATE pc 0-7 (the tamed body the walk never opens
+        // — the controlled ride the goal's canUse refuses) + THE
+        // ALIVE GATE (the dead hull the goal never ticks)
+        if self.tamed || self.health <= 0.0 {
+            return TameRideWalk::Idle;
+        }
+        // THE GOAL CLOCK pc 10-28 (the adjustedTickDelay(50) the
+        // nextInt(50) != 0 arm keeps — the miss the walk returns)
+        if rng.next_int(50) != 0 {
+            return TameRideWalk::Idle;
+        }
+        // THE TAME ARM pc 78-105 (the nextInt(maxTemper) < temper
+        // roll the tameWithName walk serves — the setTamed(true) the
+        // port's own word banks, the owner the local body's rider IS)
+        if rng.next_int(HORSE_MAX_TEMPER as u64) < self.temper {
+            self.tamed = true;
+            return TameRideWalk::Tamed;
+        }
+        // THE BUCK ARM pc 106-114 (the modifyTemper(+5) the clamp
+        // [0, HORSE_MAX_TEMPER] fold answers — the eject + the
+        // makeMad + the event-6 tail the caller serves)
+        self.temper = (self.temper + 5).clamp(0, HORSE_MAX_TEMPER);
+        TameRideWalk::Bucked
+    }
+
     /// THE TAME WALK'S OWN ROLL (javap `Wolf.tryToTame` the 26.2
     /// bytecode keeps verbatim — the `random.nextInt(3) == 0` the
     /// walk opens: the SUCCESS arm `tame(player)` rides (the
@@ -12349,6 +12443,39 @@ pub fn kind_bb_width(kind: MobKind) -> f64 {
         MobKind::Mule => MULE_WIDTH,
         MobKind::SkeletonHorse => SKELETON_HORSE_WIDTH,
         MobKind::ZombieHorse => ZOMBIE_HORSE_WIDTH,
+    }
+}
+
+/// THE BODY'S OWN HEIGHT (the box_for match's own consts the helper
+/// reads — the `getBbHeight` word the ride lane's seat pick serves:
+/// the mount's PASSENGER attachment the EntityAttachments fallback
+/// lambda$static$1 keeps verbatim `Vec3(0, height, 0)`, the FULL
+/// height the kind's own sized row carries — the EntityTypes clinit's
+/// sized pairs the box_for's own arms read [the horse the 1.4 row
+/// keeps, the DONKEY the chested family's 1.5 the taller frame wears,
+/// the MULE + the undead pair the 1.6 rows the same fold serves — the
+/// adult body the row answers, the baby half-fold the box_for's own
+/// walk keeps]). The mount lane the helper's kind row reads — the
+/// donkey-or-horse pair the old pick wore the walk retires.
+pub fn kind_bb_height(kind: MobKind) -> f64 {
+    match kind {
+        MobKind::Sheep => SHEEP_HEIGHT,
+        MobKind::Cow => COW_HEIGHT,
+        MobKind::Pig => PIG_HEIGHT,
+        MobKind::Chicken => CHICKEN_HEIGHT,
+        MobKind::Zombie => ZOMBIE_HEIGHT,
+        MobKind::Skeleton => SKELETON_HEIGHT,
+        MobKind::Spider => SPIDER_HEIGHT,
+        MobKind::Creeper => CREEPER_HEIGHT,
+        MobKind::Wolf => WOLF_HEIGHT,
+        MobKind::Warden => crate::sculk::WARDEN_MOB_HEIGHT as f64,
+        MobKind::WanderingTrader => WANDERING_TRADER_HEIGHT,
+        MobKind::TraderLlama => TRADER_LLAMA_HEIGHT,
+        MobKind::Horse => HORSE_HEIGHT,
+        MobKind::Donkey => DONKEY_HEIGHT,
+        MobKind::Mule => MULE_HEIGHT,
+        MobKind::SkeletonHorse => SKELETON_HORSE_HEIGHT,
+        MobKind::ZombieHorse => ZOMBIE_HORSE_HEIGHT,
     }
 }
 

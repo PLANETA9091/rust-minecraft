@@ -65260,3 +65260,381 @@ fn the_equine_item_arms_the_right_press_wears() {
         "the split(1) the stack's tail keeps"
     );
 }
+
+/// THE UNDEAD MOUNT'S OWN RIDE WALK (javap 26.2 the rideable family
+/// the AbstractHorse chain the six rows keep — the SkeletonHorse AND
+/// the ZombieHorse bodies the `extends AbstractHorse` headers speak,
+/// NEITHER classfile re-rides the `PlayerRideableJumping` set the
+/// mount lane's own kind gate reads; the `RunAroundLikeCrazyGoal
+/// .tick` the goal clock's own law the tame-by-mount walk serves —
+/// the 1-in-50 gate the nextInt(50) != 0 arm keeps, the TAME arm the
+/// `nextInt(maxTemper) < temper` roll the tameWithName walk answers,
+/// the BUCK arm the modifyTemper(+5) + the ejectPassengers + the
+/// makeMad tail the ride lane's eject serves; the KIND'S OWN BOX the
+/// seat pick reads — the mule AND the undead pair the 1.6 rows the
+/// EntityTypes clinit's own sized words keep, the donkey-or-horse
+/// pair the old pick wore the walk retires).
+#[test]
+fn the_undead_mount_the_ride_the_temper_wears() {
+    // LAW ARM A — THE FAMILY'S OWN ROW (the matches! extension the
+    // five kinds the pairs admit, the non-mount kinds the row
+    // refuses)
+    for kind in [
+        crate::mob::MobKind::Horse,
+        crate::mob::MobKind::Donkey,
+        crate::mob::MobKind::Mule,
+        crate::mob::MobKind::SkeletonHorse,
+        crate::mob::MobKind::ZombieHorse,
+    ] {
+        assert!(
+            crate::mob::is_jumpable_mount(kind),
+            "the family's own row the kind admits"
+        );
+    }
+    for kind in [
+        crate::mob::MobKind::Pig,
+        crate::mob::MobKind::Sheep,
+        crate::mob::MobKind::Cow,
+        crate::mob::MobKind::Chicken,
+        crate::mob::MobKind::Wolf,
+        crate::mob::MobKind::Zombie,
+        crate::mob::MobKind::Skeleton,
+        crate::mob::MobKind::Spider,
+        crate::mob::MobKind::Creeper,
+        crate::mob::MobKind::Warden,
+        crate::mob::MobKind::WanderingTrader,
+        crate::mob::MobKind::TraderLlama,
+    ] {
+        assert!(
+            !crate::mob::is_jumpable_mount(kind),
+            "the non-mount kind the row refuses"
+        );
+    }
+    // LAW ARM B — THE BOX WALK (the kind's own height row the helper
+    // reads — the sized pairs the box_for's own arms keep)
+    assert_eq!(
+        crate::mob::kind_bb_height(crate::mob::MobKind::Horse),
+        crate::mob::HORSE_HEIGHT,
+        "the horse's own row the 1.4 pair keeps"
+    );
+    assert_eq!(
+        crate::mob::kind_bb_height(crate::mob::MobKind::Donkey),
+        crate::mob::DONKEY_HEIGHT,
+        "the chested family's 1.5 row keeps"
+    );
+    assert_eq!(
+        crate::mob::kind_bb_height(crate::mob::MobKind::Mule),
+        crate::mob::MULE_HEIGHT,
+        "the mule's own row the 1.6 pair keeps"
+    );
+    assert_eq!(
+        crate::mob::kind_bb_height(crate::mob::MobKind::SkeletonHorse),
+        crate::mob::SKELETON_HORSE_HEIGHT,
+        "the undead pair the 1.6 rows keep"
+    );
+    assert_eq!(
+        crate::mob::kind_bb_height(crate::mob::MobKind::ZombieHorse),
+        crate::mob::ZOMBIE_HORSE_HEIGHT,
+        "the undead pair the 1.6 rows keep"
+    );
+    assert_eq!(
+        crate::mob::kind_bb_height(crate::mob::MobKind::Pig),
+        crate::mob::PIG_HEIGHT,
+        "the helper's own row the every-kind walk reads"
+    );
+    // LAW ARM C — THE MOUNT'S OWN SEAT (the undead ride the kind's
+    // own 1.6 row the OfflineRide banks — the HORSE_HEIGHT 1.4 the
+    // old else-arm wore the walk retires)
+    let mut app = App::new(3);
+    app.enter_world();
+    let size = app.offline_world.as_ref().unwrap().size_blocks();
+    let c = size / 2;
+    let top = app.spawn_y;
+    let mut zhorse = crate::mob::Zombie::new(7, c as f64 + 0.5, top as f64, c as f64 + 0.5, 3);
+    zhorse.kind = crate::mob::MobKind::ZombieHorse;
+    zhorse.on_ground = true;
+    app.mobs.push(zhorse);
+    let carried_y = top as f64 + crate::mob::ZOMBIE_HORSE_HEIGHT as f32 as f64;
+    app.body = Some(crate::body::PlayerBody::new(
+        c as f64 + 0.5,
+        carried_y,
+        c as f64 + 0.5,
+        0.0,
+        90.0,
+    ));
+    assert!(
+        app.mount_offline_horse(7),
+        "the undead ride the family row arms"
+    );
+    let ride = app.offline_ride.as_ref().unwrap();
+    assert_eq!(ride.vehicle_id, 7, "the mount the id the ride banks");
+    assert_eq!(
+        ride.ride_height,
+        crate::mob::ZOMBIE_HORSE_HEIGHT as f32,
+        "the undead seat the kind's own box carries"
+    );
+    // THE MULE'S OWN SEAT (the taller frame the 1.6 row carries — the
+    // 1.4 the old pick wore the mule's mount never wears)
+    let mut app = App::new(4);
+    app.enter_world();
+    let size2 = app.offline_world.as_ref().unwrap().size_blocks();
+    let c2 = size2 / 2;
+    let top2 = app.spawn_y;
+    let mut mule = crate::mob::Zombie::new(8, c2 as f64 + 0.5, top2 as f64, c2 as f64 + 0.5, 3);
+    mule.kind = crate::mob::MobKind::Mule;
+    mule.on_ground = true;
+    app.mobs.push(mule);
+    let carried_y = top2 as f64 + crate::mob::MULE_HEIGHT as f32 as f64;
+    app.body = Some(crate::body::PlayerBody::new(
+        c2 as f64 + 0.5,
+        carried_y,
+        c2 as f64 + 0.5,
+        0.0,
+        0.0,
+    ));
+    assert!(
+        app.mount_offline_horse(8),
+        "the mule ride the family row arms"
+    );
+    assert_eq!(
+        app.offline_ride.as_ref().unwrap().ride_height,
+        crate::mob::MULE_HEIGHT as f32,
+        "the mule seat the 1.6 row keeps"
+    );
+    // LAW ARM D — THE WALK'S OWN VERDICTS (the direct fn the seeded
+    // walks pin): the IDLE arms the gates keep — the tamed body the
+    // walk never opens, the dead hull the goal never ticks, the
+    // horse family's own kinds the round's lane never arms
+    let mut z = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 3);
+    z.kind = crate::mob::MobKind::ZombieHorse;
+    z.tamed = true;
+    assert!(
+        matches!(
+            z.tame_by_mount_tick(&mut crate::drops::Lcg::new(1)),
+            crate::mob::TameRideWalk::Idle
+        ),
+        "the tamed body the walk never opens"
+    );
+    z.tamed = false;
+    z.health = 0.0;
+    assert!(
+        matches!(
+            z.tame_by_mount_tick(&mut crate::drops::Lcg::new(1)),
+            crate::mob::TameRideWalk::Idle
+        ),
+        "the dead hull the goal never ticks"
+    );
+    z.health = 20.0;
+    z.kind = crate::mob::MobKind::Horse;
+    assert!(
+        matches!(
+            z.tame_by_mount_tick(&mut crate::drops::Lcg::new(1)),
+            crate::mob::TameRideWalk::Idle
+        ),
+        "the family's own lane the walk never arms — the horse's own loop the NEXT lane wears"
+    );
+    z.kind = crate::mob::MobKind::SkeletonHorse;
+    assert!(
+        matches!(
+            z.tame_by_mount_tick(&mut crate::drops::Lcg::new(1)),
+            crate::mob::TameRideWalk::Idle
+        ),
+        "the skeleton's body the walk never arms — the wild PASS the mount never took"
+    );
+    z.kind = crate::mob::MobKind::ZombieHorse;
+    // THE GOAL CLOCK'S OWN LAW (the 1-in-50 gate the 500-seed sweep
+    // pins — the BUCK arm the temper-0 body the +5 walk banks, the
+    // TAME arm the roll never speaks)
+    let mut bucked = 0;
+    let mut tamed = 0;
+    for seed in 0..500u64 {
+        let mut z = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 3);
+        z.kind = crate::mob::MobKind::ZombieHorse;
+        z.temper = 0;
+        match z.tame_by_mount_tick(&mut crate::drops::Lcg::new(seed)) {
+            crate::mob::TameRideWalk::Idle => {}
+            crate::mob::TameRideWalk::Tamed => tamed += 1,
+            crate::mob::TameRideWalk::Bucked => {
+                bucked += 1;
+                assert_eq!(z.temper, 5, "the modifyTemper the +5 walk banks");
+            }
+        }
+    }
+    assert!(
+        bucked >= 2 && bucked <= 40,
+        "the 1-in-50 gate law the band keeps [got {bucked}]"
+    );
+    assert_eq!(tamed, 0, "the temper-0 body the tame arm never rolls");
+    // THE TAME ARM'S OWN ROLL (the temper-100 body the gate's own
+    // fire the tameWithName walk answers — the setTamed(true) the
+    // walk banks, the +5 the walk never spends)
+    for seed in 0..500u64 {
+        let mut z = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 3);
+        z.kind = crate::mob::MobKind::ZombieHorse;
+        z.temper = 100;
+        match z.tame_by_mount_tick(&mut crate::drops::Lcg::new(seed)) {
+            crate::mob::TameRideWalk::Idle => {}
+            crate::mob::TameRideWalk::Tamed => {
+                assert!(z.tamed, "the tame arm the setTamed(true) banks");
+                assert_eq!(z.temper, 100, "the tame arm the temper keeps");
+                tamed += 1;
+            }
+            crate::mob::TameRideWalk::Bucked => {
+                panic!("the temper-100 body the tame arm always rolls")
+            }
+        }
+    }
+    assert!(
+        tamed >= 2,
+        "the gate's own fire the tame arm answers [got {tamed}]"
+    );
+    // THE CEILING'S OWN CLIMB (the seeded loop the body walks — every
+    // BUCKED walk the +5 the clamp bound keeps, the temper-100 body
+    // the next fire the TAME arm answers)
+    let mut z = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 3);
+    z.kind = crate::mob::MobKind::ZombieHorse;
+    let mut rng = crate::drops::Lcg::new(7);
+    let mut saw_buck = false;
+    let mut saw_tame = false;
+    for _ in 0..4000 {
+        match z.tame_by_mount_tick(&mut rng) {
+            crate::mob::TameRideWalk::Idle => {}
+            crate::mob::TameRideWalk::Tamed => {
+                saw_tame = true;
+                break;
+            }
+            crate::mob::TameRideWalk::Bucked => {
+                saw_buck = true;
+                assert!(
+                    z.temper > 0 && z.temper <= crate::mob::HORSE_MAX_TEMPER,
+                    "the clamp bound the walk keeps [got {}]",
+                    z.temper
+                );
+                assert!(z.temper % 5 == 0, "the +5 steps the climb keeps");
+            }
+        }
+    }
+    assert!(saw_buck, "the climb the buck arms walked");
+    assert!(saw_tame, "the temper roll the tame arm answers");
+    assert!(z.tamed, "the tame the setTamed(true) banks");
+    assert!(
+        z.temper <= crate::mob::HORSE_MAX_TEMPER,
+        "the clamp bound the whole walk keeps [got {}]",
+        z.temper
+    );
+    // LAW ARM E — THE APP LANE (the ride's own walk the update
+    // serves): the BUCK the untamed body the eject + the +5 climb
+    // answers, the SMOKE burst the event-6 walk spawns, the angry
+    // word the voice lane plays
+    let mut app = App::new(11);
+    app.enter_world();
+    let size3 = app.offline_world.as_ref().unwrap().size_blocks();
+    let c3 = size3 / 2;
+    let top3 = app.spawn_y;
+    let mut zhorse = crate::mob::Zombie::new(7, c3 as f64 + 0.5, top3 as f64, c3 as f64 + 0.5, 3);
+    zhorse.kind = crate::mob::MobKind::ZombieHorse;
+    zhorse.on_ground = true;
+    app.mobs.push(zhorse);
+    let carried_y = top3 as f64 + crate::mob::ZOMBIE_HORSE_HEIGHT as f32 as f64;
+    app.body = Some(crate::body::PlayerBody::new(
+        c3 as f64 + 0.5,
+        carried_y,
+        c3 as f64 + 0.5,
+        0.0,
+        0.0,
+    ));
+    assert!(app.mount_offline_horse(7), "the ride armed");
+    let mut fired = false;
+    for _ in 0..400 {
+        app.update();
+        if app.offline_ride.is_none() {
+            fired = true;
+            break;
+        }
+    }
+    assert!(fired, "the goal clock's own fire the buck answers");
+    assert!(
+        !app.mobs[0].tamed,
+        "the temper-0 body the tame arm never rolls"
+    );
+    assert_eq!(
+        app.mobs[0].temper, 5,
+        "the modifyTemper the first fire the +5 banks"
+    );
+    assert!(
+        !app.particles.is_empty(),
+        "the event-6 smoke the burst spawns"
+    );
+    assert!(
+        app.sounds
+            .events
+            .iter()
+            .any(|e| e.starts_with("entity.zombie_horse.angry ")),
+        "the makeMad walk's angry word the voice lane plays"
+    );
+    // THE TAME'S OWN APP LANE (the temper-100 body the tame arm the
+    // ride keeps — the HEART burst the event-7 walk spawns, the ride
+    // the tame arm never drops)
+    let mut app = App::new(12);
+    app.enter_world();
+    let size4 = app.offline_world.as_ref().unwrap().size_blocks();
+    let c4 = size4 / 2;
+    let top4 = app.spawn_y;
+    let mut zhorse = crate::mob::Zombie::new(7, c4 as f64 + 0.5, top4 as f64, c4 as f64 + 0.5, 3);
+    zhorse.kind = crate::mob::MobKind::ZombieHorse;
+    zhorse.temper = 100;
+    zhorse.on_ground = true;
+    app.mobs.push(zhorse);
+    let carried_y = top4 as f64 + crate::mob::ZOMBIE_HORSE_HEIGHT as f32 as f64;
+    app.body = Some(crate::body::PlayerBody::new(
+        c4 as f64 + 0.5,
+        carried_y,
+        c4 as f64 + 0.5,
+        0.0,
+        0.0,
+    ));
+    assert!(app.mount_offline_horse(7), "the ride armed");
+    let mut tamed = false;
+    for _ in 0..400 {
+        app.update();
+        if app.mobs[0].tamed {
+            tamed = true;
+            break;
+        }
+    }
+    assert!(tamed, "the temper-100 body the tame arm answers");
+    assert!(app.offline_ride.is_some(), "the tame arm the ride keeps");
+    assert!(
+        !app.particles.is_empty(),
+        "the event-7 heart the burst spawns"
+    );
+    // THE STEERING'S OWN UNDEAD ROW (the tamed+saddled body the
+    // controlled gate the impulse serves — the family's fifth row
+    // the tickRidden walk reads)
+    let mut app = App::new(13);
+    app.enter_world();
+    let size5 = app.offline_world.as_ref().unwrap().size_blocks();
+    let c5 = size5 / 2;
+    let top5 = app.spawn_y;
+    let mut zhorse = crate::mob::Zombie::new(7, c5 as f64 + 0.5, top5 as f64, c5 as f64 + 0.5, 3);
+    zhorse.kind = crate::mob::MobKind::ZombieHorse;
+    zhorse.tamed = true;
+    zhorse.saddled = true;
+    zhorse.on_ground = true;
+    app.mobs.push(zhorse);
+    let carried_y = top5 as f64 + crate::mob::ZOMBIE_HORSE_HEIGHT as f32 as f64;
+    app.body = Some(crate::body::PlayerBody::new(
+        c5 as f64 + 0.5,
+        carried_y,
+        c5 as f64 + 0.5,
+        0.0,
+        0.0,
+    ));
+    assert!(app.mount_offline_horse(7), "the ride armed");
+    app.on_movement_input(1.0, 0.0, false, false, false);
+    app.update();
+    assert!(
+        app.mobs[0].vx + app.mobs[0].vz != 0.0,
+        "the controlled gate the undead row the impulse arms"
+    );
+}

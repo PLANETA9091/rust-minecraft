@@ -16147,6 +16147,39 @@ impl App {
                     b.sprinting = false;
                     b.want_crouch = false;
                 } else if self.offline_ride.is_some() {
+                    // THE UNDEAD MOUNT'S OWN TAME WALK (javap
+                    // `RunAroundLikeCrazyGoal.tick` the 26.2 bytecode
+                    // the goal clock's own law keeps — the walk the
+                    // ride's own body the aiStep lane serves BEFORE the
+                    // steering arms speak: the TAMED gate the walk
+                    // never opens, the adjustedTickDelay(50) the
+                    // nextInt(50) != 0 arm the 1-in-50 tick law keeps,
+                    // the TAME arm the tameWithName verdict banks [the
+                    // event-7 HEART burst the caller's walk spawns, the
+                    // ride the tame arm keeps], the BUCK arm the
+                    // modifyTemper(+5) + the ejectPassengers + the
+                    // makeMad tail answers [the event-6 SMOKE burst +
+                    // the angry word the walk plays, the ride the
+                    // eject tail drops]). The disjoint fields the
+                    // call's own borrows keep (the body's mut borrow
+                    // the walk never touches — the ride's id the gate
+                    // reads BEFORE the seat borrow binds, the eject
+                    // the tail's own write the NLL serves); the horse
+                    // AND the pig rides the walk never opens (the
+                    // honest undead split the streams' determinism
+                    // keeps — no rng the Idle arms the family rides
+                    // spend).
+                    let bucked = undead_mount_tame_walk(
+                        &mut self.mobs,
+                        &mut self.mob_rng,
+                        &mut self.particles,
+                        &mut self.sounds,
+                        self.frame,
+                        self.offline_ride
+                            .as_ref()
+                            .map(|r| r.vehicle_id)
+                            .unwrap_or(0),
+                    );
                     // THE OFFLINE POSITIONRIDER (the same law the wire
                     // lane speaks — the LOCAL hull the pose IS the
                     // word, no snapshot the stale walk must fall back
@@ -16176,7 +16209,7 @@ impl App {
                         if let Some(pig) = self
                             .mobs
                             .iter_mut()
-                            .find(|m| m.id == vid && m.saddled && m.health > 0.0)
+                            .find(|m| !bucked && m.id == vid && m.saddled && m.health > 0.0)
                         {
                             // THE TICKRIDDEN SNAP (javap Pig.tickRidden
                             // 6-37 — the setRot the RIDER's own look
@@ -16223,7 +16256,11 @@ impl App {
                     // forward input the body's own word carries, the
                     // block jump factor the horse's feet block speaks
                     // (the same registry walk the body's lane wears).
-                    if let Some(h) = self.mobs.iter_mut().find(|m| controlled_horse(m, vid)) {
+                    if let Some(h) = self
+                        .mobs
+                        .iter_mut()
+                        .find(|m| !bucked && controlled_horse(m, vid))
+                    {
                         // THE STEERING'S OWN SNAP (javap
                         // `LivingEntity.tickRidden` pcs 0-13 — the super's
                         // setRot the RIDER's own look carries: the yaw the
@@ -16295,7 +16332,7 @@ impl App {
                     let mut ride_pitch = 1.0f32;
                     let mut ride_pose = (0.0f64, 0.0f64, 0.0f64);
                     if let Some(w) = world {
-                        if let Some(pig) = self.mobs.iter_mut().find(|m| m.id == vid) {
+                        if let Some(pig) = self.mobs.iter_mut().find(|m| !bucked && m.id == vid) {
                             ride_words = Some([
                                 // THE STATELESS AMBIENT BANK (the
                                 // pre-tick order the vehicle lane's
@@ -16509,6 +16546,27 @@ impl App {
                     b.jumping = false;
                     b.sprinting = false;
                     b.want_crouch = false;
+                    // THE BUCK'S OWN EJECT TAIL (javap
+                    // `RunAroundLikeCrazyGoal.tick` pc 115-119 — the
+                    // `ejectPassengers()` the buck arm's own walk
+                    // speaks: the ride the drop hands the body back at
+                    // the carried pose [the seat the pose block one
+                    // more tick banks — the vanilla eject the
+                    // dismount position the next tick's standing walk
+                    // the body answers], the standing walk the next
+                    // tick resumes, the drag the cart law clears — the
+                    // direct field writes the disjoint borrows keep,
+                    // the body's own mut borrow the walk never
+                    // touches). The MOB LOOP's own tick the eject this
+                    // frame serves (the ridden skip the cleared ride
+                    // never arms — the vehicle the loop's own walk
+                    // ticks, the branch's own tick the bucked gate
+                    // skipped — the single tick the vanilla order
+                    // keeps).
+                    if bucked {
+                        self.offline_ride = None;
+                        self.offline_cart_drag = None;
+                    }
                 } else if let Some(w) = world {
                     // THE SPRINT TRIGGER (the audited 26.2 aiStep law —
                     // the law's own doc the four beats wear): the raw
@@ -77312,15 +77370,16 @@ impl App {
             return false;
         };
         let yaw = mob.yaw;
-        // THE RIDE HEIGHT THE KIND'S OWN BOX SPEAKS (the horse the 1.4
+        // THE RIDE HEIGHT THE KIND'S OWN BOX SPEAKS (the box walk the
+        // kind table's own consts read — the PASSENGER attachment the
+        // `Vec3(0, height, 0)` fallback keeps verbatim, the FULL
+        // height the kind's own sized row carries: the horse the 1.4
         // row keeps, the DONKEY the chested family's 1.5 the taller
-        // frame wears — the seat the passenger attachment's own height
-        // the kind's box answers)
-        let ride_height = if mob.kind == crate::mob::MobKind::Donkey {
-            crate::mob::DONKEY_HEIGHT as f32
-        } else {
-            crate::mob::HORSE_HEIGHT as f32
-        };
+        // frame wears, the MULE + the SKELETON/ZOMBIE pair the 1.6
+        // rows the EntityTypes clinit's own sized words keep — the
+        // donkey-or-horse pair the old pick wore the walk retires,
+        // the undead mount the mule's own row the seat answers)
+        let ride_height = crate::mob::kind_bb_height(mob.kind) as f32;
         self.offline_ride = Some(crate::world_view::OfflineRide {
             vehicle_id: id,
             seat_x: 0.0,
@@ -106611,6 +106670,66 @@ fn controlled_horse(m: &crate::mob::Zombie, id: i32) -> bool {
         && crate::mob::is_jumpable_mount(m.kind)
         && m.saddled
         && m.health > 0.0
+}
+
+/// THE UNDEAD MOUNT'S OWN TAME WALK (javap `RunAroundLikeCrazyGoal
+/// .tick` the 26.2 bytecode the goal clock's own law keeps — the
+/// caller's ride branch the walk the vehicle's aiStep lane serves
+/// BEFORE the steering arms speak): the mob's own
+/// `tame_by_mount_tick` verdict the rolls decide — the TAMED arm the
+/// `tameWithName` walk banks [the setTamed(true) the mob walk
+/// carried, the event-7 HEART burst the handleEntityEvent walk
+/// spawns — the SEVEN-particle walk the body's own registration box
+/// spreads over, the ride the tame arm keeps], the BUCK arm the
+/// `modifyTemper(+5)` + the `ejectPassengers()` + the `makeMad()`
+/// tail serves [the event-6 SMOKE burst the spawnTamingParticles
+/// walk spawns, the angry word the makeSound walk plays — the
+/// `entity.zombie_horse.angry` row the kind's own getter keeps, the
+/// `None` the skeleton's base row the silence keeps], the IDLE arm
+/// the goal clock's own miss (the `nextInt(50) != 0` arm) OR the
+/// tamed/dead gate the walk returns. The `false` word both the
+/// ride-keeping arms carry, the `true` word the BUCK arm the
+/// caller's own eject tail serves. The disjoint fields the free fn's
+/// own parameters keep (the caller's live body borrow the walk never
+/// touches — the mobs + the rng + the particles + the sounds the
+/// split borrows serve, the ride the caller's tail writes).
+fn undead_mount_tame_walk(
+    mobs: &mut [crate::mob::Zombie],
+    rng: &mut crate::drops::Lcg,
+    particles: &mut Vec<crate::particles::Particle>,
+    sounds: &mut crate::sound::BlockSounds,
+    frame: u64,
+    vid: i32,
+) -> bool {
+    let Some(mob) = mobs.iter_mut().find(|m| m.id == vid) else {
+        return false;
+    };
+    let verdict = mob.tame_by_mount_tick(rng);
+    let bbox = mob.box_for();
+    let angry = mob.angry_voice();
+    match verdict {
+        crate::mob::TameRideWalk::Idle => false,
+        // THE TAME ARM'S OWN TAIL (the event-7 HEART broadcast the
+        // handleEntityEvent walk serves — the burst the love lane's
+        // own walk re-wears)
+        crate::mob::TameRideWalk::Tamed => {
+            let burst = crate::particles::heart_burst(bbox, rng);
+            particles.extend(burst);
+            false
+        }
+        // THE BUCK ARM'S OWN TAIL (the event-6 SMOKE broadcast +
+        // the makeSound(getAngrySound()) walk — the burst the taming
+        // smoke lane's own walk re-wears, the word the kind's own
+        // getter keeps)
+        crate::mob::TameRideWalk::Bucked => {
+            let burst = crate::particles::taming_smoke_burst(bbox, rng);
+            particles.extend(burst);
+            if let Some(word) = angry {
+                sounds.play_voice(frame, word, 1.0, 1.0);
+            }
+            true
+        }
+    }
 }
 
 /// THE RIDE-JUMP'S OWN CHARGE LAW (javap `LocalPlayer.aiStep` pcs
