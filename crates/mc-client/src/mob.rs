@@ -10358,20 +10358,30 @@ impl Zombie {
     /// `modifyTemper(+5)` the Mth.clamp fold [0, HORSE_MAX_TEMPER]
     /// answers + pc 115-142 the `ejectPassengers()` + the
     /// `makeMad()` + the event-6 SMOKE broadcast the tail speaks
-    /// [the angry word the caller's voice walk serves, the burst
-    /// the caller's particles spawn]. THE UNDEAD MOUNT'S OWN LANE
-    /// the round serves (the SkeletonHorse/ZombieHorse pair the
-    /// matches! arm reads — the wild skeleton the PASS override the
-    /// mount never arms so the walk the trap-tamed body alone
-    /// could meet, the untamed zombie the super fall the ride the
-    /// temper loop arms [the 1.20.3 tame-by-riding law the pair's
-    /// own classfiles keep]); the horse AND the chested family the
-    /// walk never arms (the goal the family's bodies carry — the
-    /// own loop the NEXT lane wears, the honest split the ride
-    /// lanes' deterministic streams keep). The caller the BUCKED
-    /// word the ride's own eject serves.
+    /// the caller's particles spawn]. THE HORSE FAMILY'S OWN LANE
+    /// the round serves (the five-kind family the matches! arm
+    /// reads — the horse AND the chested pair AND the undead pair
+    /// the goal's own bodies are, the `registerGoals` prio-1 the
+    /// RunAroundLikeCrazyGoal row the abstracthorse_562.txt dump
+    /// banks). THE STUB LAW the `AbstractHorse.isMobControlled()`
+    /// 26.2 bytecode keeps (the `iconst_0` the constant-false stub
+    /// speaks — the goal's `!isMobControlled` arm the trip never
+    /// takes, the saddle the tame walk's own gate NEVER wears [the
+    /// untamed saddled body the ride AND the steer the temper
+    /// window keeps — the `getControllingPassenger` the isSaddled
+    /// word alone reads, the isTamed the passenger law never
+    /// asks]); the trap-tamed skeleton the setTamed(true) word the
+    /// walk's own tamed gate refuses. The caller the BUCKED word
+    /// the ride's own eject serves.
     pub fn tame_by_mount_tick(&mut self, rng: &mut Lcg) -> TameRideWalk {
-        if !matches!(self.kind, MobKind::SkeletonHorse | MobKind::ZombieHorse) {
+        if !matches!(
+            self.kind,
+            MobKind::Horse
+                | MobKind::Donkey
+                | MobKind::Mule
+                | MobKind::SkeletonHorse
+                | MobKind::ZombieHorse
+        ) {
             return TameRideWalk::Idle;
         }
         // THE TAMED GATE pc 0-7 (the tamed body the walk never opens

@@ -16147,29 +16147,35 @@ impl App {
                     b.sprinting = false;
                     b.want_crouch = false;
                 } else if self.offline_ride.is_some() {
-                    // THE UNDEAD MOUNT'S OWN TAME WALK (javap
+                    // THE HORSE FAMILY'S OWN TAME WALK (javap
                     // `RunAroundLikeCrazyGoal.tick` the 26.2 bytecode
                     // the goal clock's own law keeps — the walk the
                     // ride's own body the aiStep lane serves BEFORE the
-                    // steering arms speak: the TAMED gate the walk
-                    // never opens, the adjustedTickDelay(50) the
-                    // nextInt(50) != 0 arm the 1-in-50 tick law keeps,
-                    // the TAME arm the tameWithName verdict banks [the
-                    // event-7 HEART burst the caller's walk spawns, the
-                    // ride the tame arm keeps], the BUCK arm the
+                    // steering arms speak: the five-kind family the
+                    // walk's own row admits [the horse AND the chested
+                    // pair AND the undead pair the goal's own bodies
+                    // are], the TAMED gate the walk never opens, the
+                    // adjustedTickDelay(50) the nextInt(50) != 0 arm
+                    // the 1-in-50 tick law keeps, the TAME arm the
+                    // tameWithName verdict banks [the event-7 HEART
+                    // burst the caller's walk spawns, the ride the
+                    // tame arm keeps], the BUCK arm the
                     // modifyTemper(+5) + the ejectPassengers + the
                     // makeMad tail answers [the event-6 SMOKE burst +
                     // the angry word the walk plays, the ride the
-                    // eject tail drops]). The disjoint fields the
-                    // call's own borrows keep (the body's mut borrow
-                    // the walk never touches — the ride's id the gate
-                    // reads BEFORE the seat borrow binds, the eject
-                    // the tail's own write the NLL serves); the horse
-                    // AND the pig rides the walk never opens (the
-                    // honest undead split the streams' determinism
-                    // keeps — no rng the Idle arms the family rides
-                    // spend).
-                    let bucked = undead_mount_tame_walk(
+                    // eject tail drops]). THE STUB LAW the saddle the
+                    // walk's own gate never wears (the
+                    // `isMobControlled` iconst_0 the goal's arm never
+                    // trips — the untamed saddled body the ride AND
+                    // the steer the temper window keeps). The pig's
+                    // ride the family gate the idle never draws (the
+                    // honest every-kind row the walks' deterministic
+                    // streams keep). The disjoint fields the call's
+                    // own borrows keep (the body's mut borrow the walk
+                    // never touches — the ride's id the gate reads
+                    // BEFORE the seat borrow binds, the eject the
+                    // tail's own write the NLL serves).
+                    let bucked = mount_tame_walk(
                         &mut self.mobs,
                         &mut self.mob_rng,
                         &mut self.particles,
@@ -106672,10 +106678,14 @@ fn controlled_horse(m: &crate::mob::Zombie, id: i32) -> bool {
         && m.health > 0.0
 }
 
-/// THE UNDEAD MOUNT'S OWN TAME WALK (javap `RunAroundLikeCrazyGoal
+/// THE HORSE FAMILY'S OWN TAME WALK (javap `RunAroundLikeCrazyGoal
 /// .tick` the 26.2 bytecode the goal clock's own law keeps — the
 /// caller's ride branch the walk the vehicle's aiStep lane serves
-/// BEFORE the steering arms speak): the mob's own
+/// BEFORE the steering arms speak): the five-kind family the walk's
+/// own row admits (the horse AND the chested pair AND the undead
+/// pair the goal's own bodies are — the `isMobControlled` iconst_0
+/// stub the saddle's gate never wears, the bare AND the saddled
+/// bodies the same clock the same verdicts serve), the mob's own
 /// `tame_by_mount_tick` verdict the rolls decide — the TAMED arm the
 /// `tameWithName` walk banks [the setTamed(true) the mob walk
 /// carried, the event-7 HEART burst the handleEntityEvent walk
@@ -106684,16 +106694,22 @@ fn controlled_horse(m: &crate::mob::Zombie, id: i32) -> bool {
 /// `modifyTemper(+5)` + the `ejectPassengers()` + the `makeMad()`
 /// tail serves [the event-6 SMOKE burst the spawnTamingParticles
 /// walk spawns, the angry word the makeSound walk plays — the
-/// `entity.zombie_horse.angry` row the kind's own getter keeps, the
-/// `None` the skeleton's base row the silence keeps], the IDLE arm
-/// the goal clock's own miss (the `nextInt(50) != 0` arm) OR the
-/// tamed/dead gate the walk returns. The `false` word both the
-/// ride-keeping arms carry, the `true` word the BUCK arm the
-/// caller's own eject tail serves. The disjoint fields the free fn's
-/// own parameters keep (the caller's live body borrow the walk never
-/// touches — the mobs + the rng + the particles + the sounds the
-/// split borrows serve, the ride the caller's tail writes).
-fn undead_mount_tame_walk(
+/// `entity.horse.angry` row the kind's own getter keeps, the
+/// `entity.baby_horse.angry` id the foal's own branch banks, the
+/// `entity.donkey.angry` + the `entity.mule.angry` ids the chested
+/// pair's getters keep, the `entity.zombie_horse.angry` the undead
+/// row speaks, the `None` the skeleton's base row the silence
+/// keeps], the IDLE arm the goal clock's own miss (the
+/// `nextInt(50) != 0` arm) OR the tamed/dead gate the walk returns.
+/// The pig's ride the family gate the idle never draws (the honest
+/// every-kind row the walks' deterministic streams keep). The
+/// `false` word both the ride-keeping arms carry, the `true` word
+/// the BUCK arm the caller's own eject tail serves. The disjoint
+/// fields the free fn's own parameters keep (the caller's live body
+/// borrow the walk never touches — the mobs + the rng + the
+/// particles + the sounds the split borrows serve, the ride the
+/// caller's tail writes).
+fn mount_tame_walk(
     mobs: &mut [crate::mob::Zombie],
     rng: &mut crate::drops::Lcg,
     particles: &mut Vec<crate::particles::Particle>,
