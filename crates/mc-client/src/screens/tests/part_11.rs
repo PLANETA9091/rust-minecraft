@@ -65951,3 +65951,332 @@ fn the_horse_family_the_tame_ride_the_goal_wears() {
         );
     }
 }
+
+/// THE SKELETON TRAP'S OWN CLOCK + GOAL (javap `SkeletonTrapGoal` +
+/// `SkeletonHorse.aiStep` the 26.2 bytecode keeps verbatim — the
+/// skeletonhorse_564 + the skeletontrap_562 dumps the lane banks,
+/// the thunderstorm's own spawn arm the ServerLevel.tickThunder's
+/// EVENT walk arms, the goal the flag's own registered word serves):
+/// the clock's own count the discard crossing answers, the canUse
+/// walk the 10-block gate answers, the tick the three words serves,
+/// the spawn walk the rider + the three pushed bodies banks, the
+/// persistence bit the despawn the law never answers.
+#[test]
+fn the_skeleton_trap_the_clock_the_goal_wears() {
+    // LAW ARM A — THE CLOCK'S OWN COUNT (the unpersisted trap body
+    // the post-increment walks, the persistence gate the count
+    // refuses, the 18000 crossing the discard verdict answers)
+    let mut z = crate::mob::Zombie::new(1, 0.0, 0.0, 0.0, 3);
+    z.kind = crate::mob::MobKind::SkeletonHorse;
+    z.trap = true;
+    for i in 0..5 {
+        assert!(
+            !z.skeleton_trap_ai_step(),
+            "the below-ceiling body the walk never discards"
+        );
+        assert_eq!(z.trap_time, i + 1, "the post-increment the count banks");
+    }
+    z.persistence_required = true;
+    assert!(
+        !z.skeleton_trap_ai_step(),
+        "the persistence gate the count refuses"
+    );
+    assert_eq!(z.trap_time, 5, "the gated body the count keeps");
+    z.persistence_required = false;
+    z.trap_time = crate::mob::SKELETON_TRAP_MAX_LIFE;
+    assert!(
+        z.skeleton_trap_ai_step(),
+        "the 18000 crossing the discard walk answers"
+    );
+    assert_eq!(
+        z.trap_time,
+        crate::mob::SKELETON_TRAP_MAX_LIFE + 1,
+        "the post-increment the crossing keeps"
+    );
+    // the unflagged body the count never serves (the ctor's own
+    // false the goal never arms)
+    let mut z2 = crate::mob::Zombie::new(2, 0.0, 0.0, 0.0, 3);
+    z2.kind = crate::mob::MobKind::SkeletonHorse;
+    assert!(
+        !z2.skeleton_trap_ai_step(),
+        "the unflagged body the clock never serves"
+    );
+    assert_eq!(z2.trap_time, 0, "the fresh body the zero keeps");
+    // LAW ARM B — THE SETTER'S OWN PAIR (the same-value arm the
+    // no-op return serves, the write the flag banks)
+    let mut z3 = crate::mob::Zombie::new(3, 0.0, 0.0, 0.0, 3);
+    z3.kind = crate::mob::MobKind::SkeletonHorse;
+    z3.set_trap(true);
+    assert!(z3.trap, "the TRUE arm the flag arms");
+    z3.set_trap(true);
+    assert!(z3.trap, "the same-value arm the flag keeps");
+    z3.set_trap(false);
+    assert!(!z3.trap, "the FALSE arm the goal drops");
+    // LAW ARM C — THE CAN-USE'S OWN GATE (the alive player the
+    // within-10 fold answers, the beyond body the false keeps, the
+    // dead hull the walk refuses)
+    let mut z4 = crate::mob::Zombie::new(4, 0.0, 0.0, 0.0, 3);
+    z4.kind = crate::mob::MobKind::SkeletonHorse;
+    let near = crate::mob::PlayerView {
+        x: 5.0,
+        y: 0.0,
+        z: 0.0,
+        eye_y: 1.62,
+        dead: false,
+        width: 0.6,
+        height: 1.8,
+        held_item_id: None,
+    };
+    assert!(
+        z4.skeleton_trap_can_use(&near),
+        "the 25.0 fold the within-10 arm answers"
+    );
+    let far = crate::mob::PlayerView {
+        x: 11.0,
+        y: 0.0,
+        z: 0.0,
+        eye_y: 1.62,
+        dead: false,
+        width: 0.6,
+        height: 1.8,
+        held_item_id: None,
+    };
+    assert!(
+        !z4.skeleton_trap_can_use(&far),
+        "the 121.0 fold the beyond body refuses"
+    );
+    let dead = crate::mob::PlayerView {
+        x: 5.0,
+        y: 0.0,
+        z: 0.0,
+        eye_y: 1.62,
+        dead: true,
+        width: 0.6,
+        height: 1.8,
+        held_item_id: None,
+    };
+    assert!(
+        !z4.skeleton_trap_can_use(&dead),
+        "the dead hull the goal's own gate refuses"
+    );
+    // LAW ARM D — THE GOAL TICK'S OWN THREE WORDS (the setTrap(false)
+    // + the setTamed(true) + the setAge(0) head the walk serves, the
+    // disarm the re-serve refuses, the dead hull the walk never
+    // opens)
+    let mut z5 = crate::mob::Zombie::new(5, 0.0, 0.0, 0.0, 3);
+    z5.kind = crate::mob::MobKind::SkeletonHorse;
+    z5.trap = true;
+    z5.age = 42;
+    assert!(z5.skeleton_trap_goal_tick(), "the trap body the tick fires");
+    assert!(!z5.trap, "the setTrap(false) the goal drops");
+    assert!(z5.tamed, "the setTamed(true) the tame walks");
+    assert_eq!(z5.age, 0, "the setAge(0) the age banks");
+    assert!(
+        !z5.skeleton_trap_goal_tick(),
+        "the disarmed body the re-serve refuses"
+    );
+    let mut z6 = crate::mob::Zombie::new(6, 0.0, 0.0, 0.0, 3);
+    z6.kind = crate::mob::MobKind::SkeletonHorse;
+    z6.trap = true;
+    z6.health = 0.0;
+    assert!(
+        !z6.skeleton_trap_goal_tick(),
+        "the dead hull the goal never opens"
+    );
+    // LAW ARM E — THE SPAWN WALK'S OWN BODIES (the rider + the three
+    // pushed horse/rider pairs the walk banks — the rider the bow +
+    // the iron helmet + the persistence wears, the horses the
+    // finalize wire the tamed + the persistence + the jump draw
+    // keep, the push the ORIGINAL horse's own seed-3 triangle draws
+    // serve)
+    let mut mobs = Vec::new();
+    let mut trap = crate::mob::Zombie::new(7, 100.5, 64.0, 200.5, 3);
+    trap.kind = crate::mob::MobKind::SkeletonHorse;
+    trap.trap = true;
+    mobs.push(trap);
+    let mut next_id = 100;
+    let n = crate::mob::skeleton_trap_spawn_walk(
+        &mut mobs,
+        &mut next_id,
+        &mut crate::drops::Lcg::new(11),
+        7,
+    );
+    assert_eq!(n, 7, "the walk the seven bodies banks");
+    assert_eq!(mobs.len(), 8, "the vec the eight bodies keeps");
+    // THE TRAP HORSE'S OWN LINK (the passenger the startRiding walk
+    // arms)
+    assert_eq!(
+        mobs[0].passenger,
+        Some(100),
+        "the startRiding pair the links wear"
+    );
+    let rider = mobs.iter().find(|m| m.id == 100).unwrap();
+    assert_eq!(rider.kind, crate::mob::MobKind::Skeleton);
+    assert_eq!(
+        rider.health,
+        crate::mob::MobKind::Skeleton.max_health(),
+        "the rider the kind's own health wears"
+    );
+    assert_eq!(rider.held_weapon, Some("bow"), "the bow the hand wears");
+    assert!(
+        rider.persistence_required,
+        "the setPersistenceRequired the walk arms"
+    );
+    assert_eq!(
+        rider.armor[3],
+        Some("iron_helmet"),
+        "the HEAD-empty gate the iron helmet arms"
+    );
+    assert_eq!(
+        rider.vehicle,
+        Some(7),
+        "the mount's own id the link carries"
+    );
+    assert_eq!(rider.x, 100.5, "the setPos the trap horse's own x keeps");
+    assert_eq!(rider.y, 64.0, "the setPos the trap horse's own y keeps");
+    assert_eq!(rider.z, 200.5, "the setPos the trap horse's own z keeps");
+    // THE PUSHED BODIES' OWN PINS (the ids the counter's own walk
+    // serves, the triangle draws the ORIGINAL horse's own seed-3 rng
+    // keeps — two per body the port's own stand-in wears)
+    let mut expect = crate::drops::Lcg::new(3);
+    for (hid, rid) in [(101, 102), (103, 104), (105, 106)] {
+        let tx = expect.triangle(crate::mob::SKELETON_TRAP_PUSH_DELTA);
+        let tz = expect.triangle(crate::mob::SKELETON_TRAP_PUSH_DELTA);
+        let h = mobs.iter().find(|m| m.id == hid).unwrap();
+        assert_eq!(h.kind, crate::mob::MobKind::SkeletonHorse);
+        assert_eq!(h.health, crate::mob::MobKind::SkeletonHorse.max_health());
+        assert!(
+            h.tamed,
+            "the finalize wire's setTamed(true) the pushed body wears"
+        );
+        assert!(
+            h.persistence_required,
+            "the finalize wire's setPersistenceRequired the body arms"
+        );
+        assert_eq!(h.passenger, Some(rid), "the rider pair the links wear");
+        assert!(
+            h.jump_strength >= 0.4 && h.jump_strength <= 1.0,
+            "the finalize's own jump draw the band keeps"
+        );
+        assert_eq!(h.x, 100.5, "the setPos the trap horse's own x keeps");
+        assert_eq!(h.y, 64.0, "the setPos the trap horse's own y keeps");
+        assert_eq!(h.z, 200.5, "the setPos the trap horse's own z keeps");
+        assert_eq!(h.vx, tx, "the triangle x the push law banks");
+        assert_eq!(h.vz, tz, "the triangle z the push law banks");
+        let r2 = mobs.iter().find(|m| m.id == rid).unwrap();
+        assert_eq!(r2.kind, crate::mob::MobKind::Skeleton);
+        assert_eq!(r2.vehicle, Some(hid), "the pushed mount's own link wears");
+        assert_eq!(r2.armor[3], Some("iron_helmet"));
+    }
+    // LAW ARM F — THE PERSISTENCE'S OWN DESPAWN GATE (the far body
+    // the distance band discards, the persistent body the walk
+    // never answers)
+    let far_view = crate::mob::PlayerView {
+        x: 500.0,
+        y: 0.0,
+        z: 500.0,
+        eye_y: 1.62,
+        dead: false,
+        width: 0.6,
+        height: 1.8,
+        held_item_id: None,
+    };
+    let mut z7 = crate::mob::Zombie::new(7, 0.0, 0.0, 0.0, 3);
+    assert!(
+        z7.check_despawn(Some(&far_view)),
+        "the far band the unpersisted body discards"
+    );
+    z7.persistence_required = true;
+    assert!(
+        !z7.check_despawn(Some(&far_view)),
+        "the persistent body the despawn the walk refuses"
+    );
+    // LAW ARM G — THE APP LANE'S OWN TRIGGER (the trap-flagged body
+    // the player's own approach arms — the goal the canUse walk
+    // fires, the three words the caller's serve banks, the spawn
+    // walk the rider + the pushed bodies the same tick answers, the
+    // ride links the seat the skeleton horse's own attachment
+    // carries)
+    let mut app = App::new(21);
+    app.enter_world();
+    let size9 = app.offline_world.as_ref().unwrap().size_blocks();
+    let c9 = size9 / 2;
+    let top9 = app.spawn_y;
+    let mut horse = crate::mob::Zombie::new(70, c9 as f64 + 0.5, top9 as f64, c9 as f64 + 0.5, 3);
+    horse.kind = crate::mob::MobKind::SkeletonHorse;
+    horse.trap = true;
+    horse.on_ground = true;
+    app.mobs.push(horse);
+    app.body = Some(crate::body::PlayerBody::new(
+        c9 as f64 + 0.5,
+        top9 as f64,
+        c9 as f64 + 0.5,
+        0.0,
+        0.0,
+    ));
+    app.update();
+    let mount = &app.mobs[0];
+    assert!(
+        !mount.trap,
+        "the goal's own setTrap(false) the caller serves"
+    );
+    assert!(mount.tamed, "the goal's own setTamed(true) banks");
+    assert_eq!(mount.age, 0, "the goal's own setAge(0) banks");
+    assert_eq!(
+        mount.trap_time, 0,
+        "the disarmed body the clock never counts"
+    );
+    assert_eq!(mount.passenger, Some(1), "the first rider's own id banks");
+    assert_eq!(app.mobs.len(), 8, "the vec the eight bodies keeps");
+    let r3 = app
+        .mobs
+        .iter()
+        .find(|m| m.id == mount.passenger.unwrap())
+        .unwrap();
+    assert_eq!(r3.kind, crate::mob::MobKind::Skeleton);
+    assert_eq!(r3.vehicle, Some(70));
+    assert!(
+        (r3.x - mount.x).abs() < 1.0e-9,
+        "the seat the mount's own x keeps"
+    );
+    assert!(
+        (r3.z - mount.z).abs() < 1.0e-9,
+        "the seat the mount's own z keeps"
+    );
+    assert!(
+        (r3.y - (mount.y + crate::mob::UNDEAD_HORSE_PASSENGER_ATTACHMENT)).abs() < 1.0e-9,
+        "the seat the skeleton horse's own attachment lifts"
+    );
+    let horses = app
+        .mobs
+        .iter()
+        .filter(|m| m.kind == crate::mob::MobKind::SkeletonHorse)
+        .count();
+    assert_eq!(horses, 4, "the pushed bodies the four mounts keep");
+    let skeletons = app
+        .mobs
+        .iter()
+        .filter(|m| m.kind == crate::mob::MobKind::Skeleton)
+        .count();
+    assert_eq!(skeletons, 4, "the riders the four bodies keep");
+    for h in app
+        .mobs
+        .iter()
+        .filter(|m| m.kind == crate::mob::MobKind::SkeletonHorse && m.id != 70)
+    {
+        assert!(
+            h.tamed && h.persistence_required,
+            "the pushed body the finalize wire wears"
+        );
+        let rr = app
+            .mobs
+            .iter()
+            .find(|m| m.id == h.passenger.unwrap())
+            .unwrap();
+        assert_eq!(rr.kind, crate::mob::MobKind::Skeleton);
+        assert!(
+            (rr.x - h.x).abs() < 1.0e-9,
+            "the pushed pair the same-tick seat serves"
+        );
+    }
+}

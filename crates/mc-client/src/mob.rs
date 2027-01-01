@@ -3060,6 +3060,28 @@ pub const SKELETON_HORSE_HEIGHT: f64 = 1.6;
 pub const ZOMBIE_HORSE_WIDTH: f64 = 1.3964844;
 pub const ZOMBIE_HORSE_HEIGHT: f64 = 1.6;
 
+/// THE UNDEAD MOUNT'S OWN SEAT (javap the 26.2 EntityTypes clinit's
+/// ZOMBIE_HORSE/SKELETON_HORSE rows — the `passengerAttachments(
+/// [1.31875f])` the builder chains keep, the skeleton rider's own
+/// seat the startRiding pair the trap goal's walk serves; the equine
+/// box the SKELETON_HORSE_HEIGHT 1.6 the same registration carries,
+/// the explicit attachment the fallback's full-height word
+/// replaces).
+pub const UNDEAD_HORSE_PASSENGER_ATTACHMENT: f64 = 1.31875;
+
+/// THE SKELETON TRAP'S OWN LIFE CEILING (javap `SkeletonHorse.
+/// TRAP_MAX_LIFE` the static the aiStep's `sipush 18000` keeps — the
+/// `if_icmplt` the crossing reads): the unpersisted trap body the
+/// 18000-tick count the discard walk answers (the 15-minute window
+/// the vanilla's own field law keeps).
+pub const SKELETON_TRAP_MAX_LIFE: i32 = 18000;
+
+/// THE SKELETON TRAP'S OWN PUSH DELTA (javap `SkeletonTrapGoal.tick`
+/// — the `horse.getRandom().triangle(0.0d, 1.1485d)` pair the pushed
+/// body's x and z the ORIGINAL trap horse's own random serves, the
+/// spawn scatter the fold answers).
+pub const SKELETON_TRAP_PUSH_DELTA: f64 = 1.1485;
+
 /// THE DONKEY'S OWN HEALTH GENETICS (javap
 /// `AbstractChestedHorse.randomizeAttributes` 0-25 the chested
 /// javap banks — the `generateMaxHealth(rng::nextInt)` the
@@ -6347,6 +6369,36 @@ pub struct Zombie {
     /// mobs the field never carries (the flags word the later round
     /// arms).
     pub temper: i32,
+    /// THE SKELETON TRAP'S OWN FLAG (javap `SkeletonHorse.isTrap` the
+    /// `private boolean isTrap` field the jar keeps, the
+    /// DEFAULT_IS_TRAP static the clinit's iconst_0 keeps): the
+    /// thunderstorm's own spawn the ServerLevel.tickThunder's EVENT
+    /// arm arms [the serverlevel_564 dump pc 189-192 the setTrap(true)
+    /// walk keeps], the setter the SkeletonTrapGoal prio-1 row the
+    /// selector's addGoal walk serves [the skeletonhorse_564 dump pc
+    /// 14-30] — the goal the flag's own registered word IS, the canUse
+    /// walk the flag gates. The ctor's false the vanilla client's own
+    /// local default wears — the wire's own mobs the flag the later
+    /// storm lane arms.
+    pub trap: bool,
+    /// THE SKELETON TRAP'S OWN CLOCK (javap `SkeletonHorse.trapTime`
+    /// the `private int trapTime` field the jar keeps, the
+    /// DEFAULT_TRAP_TIME static the clinit's 0 keeps): the aiStep's
+    /// own tail the post-increment walks [the unpersisted trap body
+    /// the count serves — the pc 18-32 walk the skeletonhorse_564
+    /// dump keeps], the TRAP_MAX_LIFE the sipush 18000 the crossing
+    /// reads, the crossing the discard walk answers [pc 35-36]. The
+    /// ctor's 0 the honest fresh body wears.
+    pub trap_time: i32,
+    /// THE PERSISTENCE'S OWN BIT (javap `Mob.persistenceRequired` the
+    /// `private boolean` field the setPersistenceRequired walk arms —
+    /// the trap walks' own bodies the bit set [the skeletontrap_562
+    /// .txt dump createHorse pc 75-78 + createSkeleton pc 60-63], the
+    /// checkDespawn gate the `!isPersistenceRequired()` arm the whole
+    /// distance lane refuses [the vanilla's own field law the
+    /// requiresCustomPersistence pair keeps]). The ctor's false the
+    /// honest despawnable body keeps.
+    pub persistence_required: bool,
     /// THE LEASH'S OWN LINK (javap `TraderLlama.setLeashedTo(trader,
     /// true)` the tryToSpawnLlamaFor walk banks — the holder entity's
     /// id the pair's rope reads; the ctor's None the honest un-leashed
@@ -6792,6 +6844,9 @@ impl Zombie {
             horse_variant: 0,
             horse_markings: 0,
             temper: 0,
+            trap: false,
+            trap_time: 0,
+            persistence_required: false,
             leashed_to: None,
             has_chest: false,
             leash_angular_momentum: 0.0,
@@ -7476,6 +7531,15 @@ impl Zombie {
         let Some(p) = player else {
             return false;
         };
+        // THE PERSISTENCE'S OWN GATE (javap `Mob.checkDespawn` — the
+        // `!isPersistenceRequired() && !requiresCustomPersistence()`
+        // pair the whole distance lane's own gate keeps: the
+        // persistent body the despawn the walk never answers, the
+        // trap walks' own bodies the bit the setPersistenceRequired
+        // walk arms)
+        if self.persistence_required {
+            return false;
+        }
         // THE DISTANCE FOLD (player.distanceToSqr(this) — the
         // feet-to-feet x/y/z sum the Entity.distanceToSqr law speaks,
         // the y term the vertical separation the band's own shape
@@ -7758,6 +7822,17 @@ impl Zombie {
             self.set_age(self.age + 1);
         } else if self.age > 0 {
             self.set_age(self.age - 1);
+        }
+        // THE SKELETON TRAP'S OWN CLOCK (javap `SkeletonHorse.aiStep`
+        // the tail the super's walk answers — the skeletonhorse_564
+        // dump keeps: `if (!isPersistenceRequired() && isTrap())` the
+        // pair pc 4-15 the unpersisted trap body the count serves,
+        // the `trapTime++` the post-increment pc 18-26 the old value
+        // keeps, the `if_icmplt 18000` pc 29-32 the crossing reads,
+        // the crossing the discard() walk answers pc 35-36 — the
+        // discarded body the caller's retain serves)
+        if self.kind == MobKind::SkeletonHorse && self.skeleton_trap_ai_step() {
+            events.discarded = true;
         }
         // THE WING CLOCK (javap `Chicken.aiStep`'s own tail the 26.2
         // bytecode speaks verbatim: `oFlap = flap; oFlapSpeed =
@@ -10409,6 +10484,97 @@ impl Zombie {
         TameRideWalk::Bucked
     }
 
+    /// THE SKELETON TRAP'S OWN SETTER (javap `SkeletonHorse.setTrap`
+    /// the 26.2 bytecode keeps verbatim — the skeletonhorse_564 dump
+    /// speaks: the `isTrap == trap` same-value arm pc 1-8 the no-op
+    /// return serves, the write pc 9-13 the field banks, the TRUE arm
+    /// pc 14-30 the `goalSelector.addGoal(1, skeletonTrapGoal)` the
+    /// prio-1 row serves, the FALSE arm pc 33-44 the removeGoal walk
+    /// answers — the port's flag the goal's own registered word IS,
+    /// the goal tick lane the flag gates, the selector's bookkeeping
+    /// the bool's own two words wear).
+    pub fn set_trap(&mut self, trap: bool) {
+        if self.trap == trap {
+            return;
+        }
+        self.trap = trap;
+    }
+
+    /// THE SKELETON TRAP'S OWN AI-STEP CLOCK (javap `SkeletonHorse
+    /// .aiStep` the tail the super's walk answers — the
+    /// skeletonhorse_564 dump keeps verbatim): the persistence gate
+    /// pc 4-8 `isPersistenceRequired()` the true the count never
+    /// serves [the trap walks' own bodies the persistence the
+    /// setPersistenceRequired walk arms — the caller's own bodies the
+    /// discard the law never answers], the trap gate pc 11-15 the
+    /// unflagged body the count never serves, the CLOCK pc 18-26 the
+    /// `trapTime++` the post-increment walk serves [the old value the
+    /// stack keeps — the comparison the OLD read answers], the CROSS
+    /// pc 29-32 the `if_icmplt 18000` the below-ceiling body the
+    /// walk keeps, the DISCARD pc 35-36 the crossing the caller's
+    /// removal answers. Returns the discard verdict — the caller's
+    /// events.discarded the retain lane serves.
+    pub fn skeleton_trap_ai_step(&mut self) -> bool {
+        if self.persistence_required {
+            return false;
+        }
+        if !self.trap {
+            return false;
+        }
+        let old = self.trap_time;
+        self.trap_time = old + 1;
+        if old < SKELETON_TRAP_MAX_LIFE {
+            return false;
+        }
+        true
+    }
+
+    /// THE SKELETON TRAP'S OWN CAN-USE (javap `SkeletonTrapGoal
+    /// .canUse` the 26.2 bytecode keeps verbatim — the
+    /// skeletontrap_562.txt dump pc 0-34 the `hasNearbyAlivePlayer(
+    /// x, y, z, 10.0)` call the goal's own gate serves; the
+    /// EntityGetter default the EntityGetter dump pc 35-99 walks:
+    /// the NO_SPECTATORS + LIVING_ENTITY_STILL_ALIVE pair the player
+    /// body's own words answer, the `distanceToSqr(x, y, z)` fold pc
+    /// 64-72 the feet-to-feet sum speaks, the `range < 0.0` arm pc
+    /// 75-79 the negative range the always-true answer keeps [the
+    /// 10.0 the caller's own positive the arm never takes], the
+    /// `d2 < range*range` fold pc 82-90 the strict compare serves —
+    /// the within-10 alive player the goal's own arm answers, the
+    /// beyond body the false the walk returns). The port's single
+    /// player view the walk's own body IS — the NO_SPECTATORS word
+    /// the offline body never spectates, the alive word the dead
+    /// flag answers.
+    pub fn skeleton_trap_can_use(&self, player: &PlayerView) -> bool {
+        if player.dead {
+            return false;
+        }
+        let (dx, dy, dz) = (player.x - self.x, player.y - self.y, player.z - self.z);
+        let d2 = dx * dx + dy * dy + dz * dz;
+        d2 < 10.0 * 10.0
+    }
+
+    /// THE SKELETON TRAP'S OWN GOAL TICK (javap `SkeletonTrapGoal
+    /// .tick` the head the 26.2 bytecode keeps verbatim — the
+    /// skeletontrap_562.txt dump pc 0-46 speaks: the difficulty read
+    /// pc 11-22 the enchant lane's own level word [the port's item
+    /// store the honest absence keeps], `setTrap(false)` pc 27-30
+    /// the disarm walk serves [the goal the selector's removeGoal
+    /// drops — the re-serve the flag refuses], `setTamed(true)` pc
+    /// 35-38 the tame walk answers, `setAge(0)` pc 43-46 the age
+    /// walk banks — the lightning bolt + the rider spawns the
+    /// caller's own tail walks). Returns the TRIGGERED verdict — the
+    /// false the unregistered/dead body the walk never opens.
+    pub fn skeleton_trap_goal_tick(&mut self) -> bool {
+        if !self.trap || self.health <= 0.0 {
+            return false;
+        }
+        self.set_trap(false);
+        self.tamed = true;
+        self.age = 0;
+        true
+    }
+
     /// THE TAME WALK'S OWN ROLL (javap `Wolf.tryToTame` the 26.2
     /// bytecode keeps verbatim — the `random.nextInt(3) == 0` the
     /// walk opens: the SUCCESS arm `tame(player)` rides (the
@@ -11874,14 +12040,17 @@ pub fn walk_ride_links(mobs: &mut [Zombie]) {
         let mount_dying = mobs[mi].health <= 0.0 || mobs[mi].death_time > 0;
         // the rider's realized chase (the tick's own collide consumed
         // the intent — the rider's box the STRICTER dims the path
-        // keeps, the mount the same walk never clips)
-        let (rdx, rdz) = (
-            mobs[ri].x - mobs[ri].prev_x,
-            mobs[ri].z - mobs[ri].prev_z,
-        );
+        // keeps, the mount the same walk never clips). THE JOCKEY'S
+        // OWN LANE the chicken mount the carry serves — the trap
+        // goal's own mounts the skeleton horse bodies the carry
+        // never drives (the vanilla pair the rider the positionRider
+        // walk POSITIONS — the mount's own goals the walk moves, the
+        // rider's own step the snap discards)
+        let carry_rider = mobs[mi].kind == MobKind::Chicken;
+        let (rdx, rdz) = (mobs[ri].x - mobs[ri].prev_x, mobs[ri].z - mobs[ri].prev_z);
         {
             let m = &mut mobs[mi];
-            if !mount_dying {
+            if !mount_dying && carry_rider {
                 m.x = m.prev_x + rdx;
                 m.z = m.prev_z + rdz;
                 // the mount's own anim the realized walk re-feeds (the
@@ -11899,18 +12068,25 @@ pub fn walk_ride_links(mobs: &mut [Zombie]) {
                 m.move_dist += ((rdx * rdx + rdz * rdz).sqrt() * 0.6) as f32;
             }
         }
-        // the seat: the mount's own pose the FULL-height attachment
-        // lifts, the prev pairs the mount's own segment the render
-        // walks, the body the mount's yaw the positionRider keeps
+        // the seat: the mount's own pose the ATTACHMENT word lifts —
+        // the jockey hen the FULL-height fallback keeps, the trap
+        // goal's own mounts the skeleton horse's own registration
+        // row `passengerAttachments([1.31875f])` answers — the prev
+        // pairs the mount's own segment the render walks, the body
+        // the mount's yaw the positionRider keeps
+        let seat = match mobs[mi].kind {
+            MobKind::SkeletonHorse | MobKind::ZombieHorse => UNDEAD_HORSE_PASSENGER_ATTACHMENT,
+            _ => CHICKEN_HEIGHT,
+        };
         let (mx, my, mz, myaw) = (mobs[mi].x, mobs[mi].y, mobs[mi].z, mobs[mi].yaw);
         let (mpx, mpy, mpz) = (mobs[mi].prev_x, mobs[mi].prev_y, mobs[mi].prev_z);
         let r = &mut mobs[ri];
         r.x = mx;
-        r.y = my + CHICKEN_HEIGHT;
+        r.y = my + seat;
         r.z = mz;
         r.yaw = myaw;
         r.prev_x = mpx;
-        r.prev_y = mpy + CHICKEN_HEIGHT;
+        r.prev_y = mpy + seat;
         r.prev_z = mpz;
     }
     // THE RIDER-LESS MOUNT'S OWN SWEEP (the removal the passengers'
@@ -11923,6 +12099,133 @@ pub fn walk_ride_links(mobs: &mut [Zombie]) {
             }
         }
     }
+}
+
+/// THE SKELETON TRAP'S OWN SPAWN WALK (javap `SkeletonTrapGoal
+/// .tick` the tail the 26.2 bytecode keeps verbatim — the
+/// skeletontrap_562.txt dump serves: the createSkeleton lane the
+/// rider body the trap horse's own pose the setPos walk banks
+/// [createSkeleton pc 38-51], the `invulnerableTime = 60` the
+/// port's hurt lane never carries [the honest absence the field
+/// law keeps], the setPersistenceRequired pc 60-63 the
+/// persistence arms, the iron helmet the HEAD-empty gate pc
+/// 65-91 arms [the ctor's empty slots the walk always arms], the
+/// enchant pair pc 94-109 the port's item store never carries,
+/// the startRiding pair pc 119-128 the vehicle/passenger links
+/// the ride lane's pass serves), the createHorse lane the THREE
+/// pushed bodies the loop pc 135-231 banks [createHorse pc 0-89:
+/// the finalizeSpawn the caller's level random the
+/// randomizeAttributes jump draw serves, the setPos pc 44-68 the
+/// trap horse's own pose keeps, the setPersistenceRequired pc
+/// 75-78 + the setTamed(true) pc 80-86 the finalize wire wears,
+/// the setAge(0) the ctor's own zero keeps; the rider pair the
+/// same createSkeleton walk banks; the push pc 184-221 the
+/// ORIGINAL trap horse's own random the two triangle draws per
+/// body serve — the port's own triangle stand-in the delta law
+/// keeps — `Entity.push` the velocity add answers], the
+/// addFreshEntityWithPassengers the caller's extend answers).
+/// Returns the bodies the walk banked (7 — the trap horse's own
+/// rider + the three
+/// horse/rider pairs).
+pub fn skeleton_trap_spawn_walk(
+    mobs: &mut Vec<Zombie>,
+    next_id: &mut i32,
+    rng: &mut Lcg,
+    vid: i32,
+) -> usize {
+    let Some(horse) = mobs.iter_mut().find(|m| m.id == vid) else {
+        return 0;
+    };
+    let (hx, hy, hz) = (horse.x, horse.y, horse.z);
+    let mut spawned: Vec<Zombie> = Vec::new();
+    // THE TRAP HORSE'S OWN RIDER (createSkeleton pc 111-128 — the
+    // body the trap horse's own pose banks, the startRiding pair
+    // the links serve)
+    let rid = *next_id;
+    *next_id += 1;
+    let mut rider = skeleton_trap_rider_body(rid, hx, hy, hz, rng);
+    rider.vehicle = Some(vid);
+    horse.passenger = Some(rid);
+    spawned.push(rider);
+    // THE THREE PUSHED BODIES (createHorse loop pc 135-231 — each
+    // body the finalize walk + the rider pair + the triangle push
+    // the ORIGINAL horse's own random serves)
+    for _ in 0..3 {
+        let (tx, tz) = {
+            let h = mobs
+                .iter_mut()
+                .find(|m| m.id == vid)
+                .expect("the trap horse the walk's own caller keeps");
+            (
+                h.rng.triangle(SKELETON_TRAP_PUSH_DELTA),
+                h.rng.triangle(SKELETON_TRAP_PUSH_DELTA),
+            )
+        };
+        let hid = *next_id;
+        *next_id += 1;
+        let mut h2 = skeleton_trap_horse_body(hid, hx, hy, hz, rng);
+        h2.vx += tx;
+        h2.vz += tz;
+        let rid2 = *next_id;
+        *next_id += 1;
+        let mut r2 = skeleton_trap_rider_body(rid2, hx, hy, hz, rng);
+        r2.vehicle = Some(hid);
+        h2.passenger = Some(rid2);
+        spawned.push(h2);
+        spawned.push(r2);
+    }
+    let n = spawned.len();
+    mobs.extend(spawned);
+    n
+}
+
+/// THE TRAP GOAL'S OWN RIDER BODY (javap `SkeletonTrapGoal
+/// .createSkeleton` the 26.2 bytecode keeps verbatim — the
+/// skeletontrap_562.txt dump speaks: the SKELETON create pc 0-16
+/// the kind's own body banks, the finalizeSpawn the caller's
+/// level random serves, the setPos the mount's own pose keeps
+/// [pc 38-51], the `invulnerableTime = 60` the port's hurt lane
+/// never carries [the honest absence the field law keeps], the
+/// setPersistenceRequired pc 60-63 the persistence arms, the
+/// iron helmet the HEAD-empty gate pc 65-91 arms [the
+/// `getItemBySlot(HEAD).isEmpty()` read the ctor's empty slots
+/// the walk always answers], the enchant pair pc 94-109 the
+/// port's item store never carries, the unconditional bow the
+/// spawner's own law keeps [the populate's own pair the hand
+/// always wears]).
+fn skeleton_trap_rider_body(id: i32, x: f64, y: f64, z: f64, rng: &mut Lcg) -> Zombie {
+    let mut r = Zombie::new(id, x, y, z, ((id as u64) << 16) ^ rng.next());
+    r.kind = MobKind::Skeleton;
+    r.health = MobKind::Skeleton.max_health();
+    r.held_weapon = Some("bow");
+    r.persistence_required = true;
+    if r.armor[3].is_none() {
+        r.armor[3] = Some("iron_helmet");
+    }
+    r
+}
+
+/// THE TRAP GOAL'S OWN HORSE BODY (javap `SkeletonTrapGoal
+/// .createHorse` the 26.2 bytecode keeps verbatim — the
+/// skeletontrap_562.txt dump speaks: the SKELETON_HORSE create
+/// pc 0-19 the kind's own body banks, the finalizeSpawn the
+/// caller's level random the randomizeAttributes jump draw
+/// serves, the setPos the trap horse's own pose keeps [pc 44-68],
+/// the `invulnerableTime = 60` the port's hurt lane never
+/// carries, the setPersistenceRequired pc 75-78 the persistence
+/// arms [the aiStep's own clock the gate refuses — the trap
+/// horses the discard the law never answers], the setTamed(true)
+/// pc 80-86 the tame walk answers [the trap goal's own trigger
+/// the pre-tamed body carries — the ride the tame walk's own
+/// gate never opens], the setAge(0) the ctor's own zero keeps).
+fn skeleton_trap_horse_body(id: i32, x: f64, y: f64, z: f64, rng: &mut Lcg) -> Zombie {
+    let mut h = Zombie::new(id, x, y, z, ((id as u64) << 16) ^ rng.next());
+    h.kind = MobKind::SkeletonHorse;
+    h.health = MobKind::SkeletonHorse.max_health();
+    h.jump_strength = horse_generate_jump_strength(rng);
+    h.persistence_required = true;
+    h.tamed = true;
+    h
 }
 
 /// THE CREATURE'S OWN CAP (javap `MobCategory.<clinit>` — the CREATURE

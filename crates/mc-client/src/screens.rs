@@ -20994,6 +20994,11 @@ impl App {
                 // doses the post-loop walk serves)
                 let mut primed_hisses: Vec<(f64, f64, f64)> = Vec::new();
                 let mut discarded_ids: Vec<i32> = Vec::new();
+                // THE SKELETON TRAP'S OWN TRIGGERS (the goal fires the
+                // caller's own vec queues — the spawn walk the
+                // post-loop tail serves, the riders + the pushed
+                // bodies the extend answers)
+                let mut trap_triggers: Vec<i32> = Vec::new();
                 let mut booms: Vec<(f64, f64, f64, f32)> = Vec::new();
                 // THE PER-BLOCK TRACKER'S OWN LIST (javap
                 // `ClientExplosionTracker` the 26.2 jar speaks — the
@@ -21179,6 +21184,33 @@ impl App {
                             }
                             if Some(mob.id) == ridden_id {
                                 continue;
+                            }
+                            // THE SKELETON TRAP'S OWN GOAL (javap
+                            // `SkeletonTrapGoal` the 26.2 bytecode
+                            // keeps — the trap-flagged skeleton the
+                            // prio-1 row the setTrap walk armed, the
+                            // canUse walk the hasNearbyAlivePlayer
+                            // 10.0 gate answers [the skeletontrap_
+                            // 562.txt pc 0-34], the tick the
+                            // setTrap(false) + setTamed(true) +
+                            // setAge(0) head serves [pc 27-46] — the
+                            // rider spawns the post-loop walk banks,
+                            // the RIDDEN body the ride branch's own
+                            // walk the tick never serves [the vanilla
+                            // goals the ridden body's own aiStep still
+                            // runs — the ride lane the next round
+                            // wears]; the dead hull the goal never
+                            // opens)
+                            if mob.kind == crate::mob::MobKind::SkeletonHorse
+                                && mob.trap
+                                && mob.health > 0.0
+                            {
+                                if let Some(p) = player.as_ref() {
+                                    if mob.skeleton_trap_can_use(p) && mob.skeleton_trap_goal_tick()
+                                    {
+                                        trap_triggers.push(mob.id);
+                                    }
+                                }
                             }
                             let ev = mob.tick(world, player.as_ref(), day_time);
                             // THE HURTBY GOAL'S OWN START (the event the
@@ -22538,6 +22570,19 @@ impl App {
                         shot.pitch,
                         ear_distance(ear, shot.x, shot.y, shot.z),
                         ear_pan(ear, yaw, shot.x, shot.y, shot.z),
+                    );
+                }
+                // THE SKELETON TRAP'S OWN SPAWN SERVE (the goal tail
+                // the caller's own vec answers — the triggered trap
+                // horses' own rider + the three pushed bodies the
+                // spawn walk banks, the startRiding pairs the ride
+                // lane's pass the same tick answers)
+                for vid in trap_triggers {
+                    crate::mob::skeleton_trap_spawn_walk(
+                        &mut self.mobs,
+                        &mut self.next_mob_id,
+                        &mut self.mob_rng,
+                        vid,
                     );
                 }
                 // THE RIDE'S OWN PASS (the jockey's caller-side walk —
