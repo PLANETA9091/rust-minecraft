@@ -3142,8 +3142,10 @@ const HORSE_COAT_RUNTIME_PATHS: [&str; 14] = [
 /// createBodyMesh(CubeDeformation.NONE), 64, 64)` bake the clinit
 /// walk banks): the body 10x10x22 (uv 0,32, inflate 0.05) at
 /// PartPose.offset(0, 11, 5) — NO rotX (the horizontal barrel the
-/// box's own 22-long Z span lays), the head_parts 4x12x7 (uv 0,35)
-/// at offsetAndRotation(0, 4, -12, PI/6, 0, 0) with the head 6x5x7
+/// box's own 22-long Z span lays), the head_parts' OWN NECK 4x12x7
+/// (uv 0,35, the addBox(-2.05, -6, -2, ...) NO-deform overload row
+/// the pc 73-85 walk lays) at offsetAndRotation(0, 4, -12, PI/6, 0,
+/// 0) with the head 6x5x7
 /// (uv 0,13) + the mane 2x16x2 (uv 56,36, z 5.01) + the upper mouth
 /// 4x5x5 (uv 0,25, z -7) + the two EAR 2x3x1 cubes (uv 19,16, inflate
 /// -0.001) the head's own cube list folds, the shared 4x11x4 leg
@@ -3689,7 +3691,7 @@ pub fn equine_armor_quads(
     let mut parts = build_horse_parts(state, s);
     equine_armor_inflate_overrides(&mut parts);
     let (fold_point, fold_normal) = entity_folds(state.yaw_deg, state.death_time, 0.0, feet);
-    let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 12);
+    let mut out: Vec<AvatarQuad> = Vec::with_capacity(6 * 13);
     let ident = Mat4::IDENT;
     for part in &parts {
         collect_part(
@@ -4806,16 +4808,25 @@ pub(crate) fn build_horse_parts(state: &QuadrupedState, s: f32) -> Vec<Part> {
                 children: vec![],
             }],
         },
-        // head parts (the head + the mane + the upper mouth + the two
-        // ears — the same part's fluent chain the bytecode's addBox
-        // walk speaks: the named boxes the head's own cube list
-        // folds)
+        // head parts (the NECK the part's own FIRST cube + the head +
+        // the mane + the upper mouth + the two ears — the same part's
+        // fluent chain the bytecode's addBox walk speaks: the
+        // head_parts builder's own addBox(-2.05, -6, -2, 4, 12, 7)
+        // NO-deform row the pc 73-85 walk lays, the named boxes the
+        // head's own cube list folds)
         Part {
             pivot: [0.0, 4.0 * s, -12.0 * s],
             x_rot: head_x,
             y_rot: head_y,
             z_rot: 0.0,
             cubes: vec![
+                Cube {
+                    tex: (0.0, 35.0),
+                    origin: [-2.05 * s, -6.0 * s, -2.0 * s],
+                    size: [4.0 * s, 12.0 * s, 7.0 * s],
+                    inflate: 0.0,
+                    mirror: false,
+                },
                 Cube {
                     tex: (0.0, 13.0),
                     origin: [-3.0 * s, -11.0 * s, -2.0 * s],

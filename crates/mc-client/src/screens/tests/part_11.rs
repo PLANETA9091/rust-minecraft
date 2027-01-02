@@ -57849,9 +57849,9 @@ fn the_horse_the_mesh_the_quads_wear() {
         panic!("the cached extract the fourteen coats load");
     };
     // THE QUAD COUNT (the body's TWO parts [the body box + the tail
-    // child] + the head part's FIVE cubes + the 4 legs = the 11
-    // cubes' 6-face walk — the head's mane/mouth/ear rows the count
-    // speaks)
+    // child] + the head part's SIX cubes + the 4 legs = the 12
+    // cubes' 6-face walk — the NECK the head_parts' own first cube
+    // the count speaks, the mane/mouth/ear rows the rest wears)
     let state = crate::avatar::QuadrupedState {
         yaw_deg: 0.0,
         pitch_deg: 0.0,
@@ -57865,8 +57865,8 @@ fn the_horse_the_mesh_the_quads_wear() {
     let quads = model.quads(&state, feet, 0.0, 0.0);
     assert_eq!(
         quads.len(),
-        11 * 6,
-        "the 11 cubes' 6-face walk the posed draw wears"
+        12 * 6,
+        "the 12 cubes' 6-face walk the posed draw wears"
     );
     // THE VARIANT'S OWN PIXEL LANE (the fourteen skins the pair
     // picks — the opaque texels the full 64x64 decode wears, the
@@ -57922,6 +57922,135 @@ fn the_horse_the_mesh_the_quads_wear() {
         .filter(|(w, q)| w.pts != q.pts)
         .count();
     assert!(differ > 0, "the walk the legs' own fold speaks");
+}
+
+/// THE HORSE NECK'S OWN CUBE (javap 26.2 `AbstractEquineModel
+/// .createBodyMesh` the head_parts builder's OWN addBox the dev-249
+/// census banks — the `addBox(-2.05, -6.0, -2.0, 4.0, 12.0, 7.0)`
+/// row the pc 73-85 walk serves, the NO-deform overload the plain
+/// (FFFFFF) descriptor speaks [the param cubes the aload-0 deform
+/// arg every other row wears], the texOffs(0, 35) builder row the
+/// FIRST cube the fluent chain keeps — the 12-cube mesh the prior
+/// rounds' 11-cube census the dropped row re-banks): the bare bake
+/// the row pins, the 1.1 horse bake the origins the factor
+/// multiplies, the armor lane the NO-deform row the overrides never
+/// re-speak, the undead's bare pair the same cube the counts share.
+#[test]
+fn the_horse_the_neck_the_twelfth_cube_wears() {
+    // THE LAYOUT'S OWN VERDICT (the real texture bytes the load
+    // sha1-verifies — the cached extract the port's own law keeps)
+    let root = assets_root();
+    let Some(model) = crate::avatar::HorseModel::load(&root) else {
+        panic!("the cached extract the fourteen coats load");
+    };
+    let state = crate::avatar::QuadrupedState {
+        yaw_deg: 0.0,
+        pitch_deg: 0.0,
+        head_yaw_off_deg: 0.0,
+        walk_pos: 0.0,
+        walk_speed: 0.0,
+        age_ticks: 0.0,
+        death_time: 0.0,
+    };
+    let feet = feet0();
+    // THE COUNT'S OWN VERDICT (the 12-cube mesh the quads walk wears
+    // — the neck the head part's own FIRST cube the builder order
+    // keeps, the pc 73-85 row the named children the same list
+    // folds)
+    let quads = model.quads(&state, feet, 0.0, 0.0);
+    assert_eq!(
+        quads.len(),
+        12 * 6,
+        "the neck the mesh the twelfth cube the quads wear"
+    );
+    // THE BARE ROW'S OWN PIN (the dev-249 bytecode the exact floats
+    // the census banks — the origin (-2.05, -6, -2) the pc 73-77
+    // ldc rows wear, the size (4, 12, 7) the pc 79-83 bipush/ldc
+    // pairs answer, the inflate the NO-deform overload's 0.0 the
+    // plain descriptor keeps)
+    let parts = crate::avatar::build_horse_parts(&state, 1.0);
+    let head = &parts[1];
+    assert_eq!(
+        head.cubes[0].tex,
+        (0.0, 35.0),
+        "the neck the head_parts' own FIRST cube the builder walk keeps"
+    );
+    assert_eq!(
+        head.cubes.len(),
+        6,
+        "the head part the six cubes the census wears"
+    );
+    let neck = &head.cubes[0];
+    for (got, want) in neck.origin.iter().zip([-2.05, -6.0, -2.0].iter()) {
+        assert!(
+            (got - want).abs() < 1.0e-4,
+            "the neck's origin the bytecode row pins: {got} vs {want}"
+        );
+    }
+    for (got, want) in neck.size.iter().zip([4.0, 12.0, 7.0].iter()) {
+        assert!(
+            (got - want).abs() < 1.0e-4,
+            "the neck's size the bytecode row pins: {got} vs {want}"
+        );
+    }
+    assert!(
+        (neck.inflate - 0.0).abs() < 1.0e-6,
+        "the neck's NO-deform row the 0.0 the plain overload keeps"
+    );
+    // THE 1.1 BAKE'S OWN FOLD (the HORSE put's scaling apply the
+    // dev-246 lane banks — the origins AND the sizes the factor
+    // multiplies, the inflate the scale never touches)
+    let baked = crate::avatar::build_horse_parts(&state, crate::avatar::HORSE_SCALE);
+    let bneck = baked[1]
+        .cubes
+        .iter()
+        .find(|c| c.tex == (0.0, 35.0))
+        .expect("the baked neck the head part's own list lays");
+    for (got, want) in bneck.origin.iter().zip([-2.255, -6.6, -2.2].iter()) {
+        assert!(
+            (got - want).abs() < 1.0e-4,
+            "the 1.1 bake the neck's origins multiply: {got} vs {want}"
+        );
+    }
+    for (got, want) in bneck.size.iter().zip([4.4, 13.2, 7.7].iter()) {
+        assert!(
+            (got - want).abs() < 1.0e-4,
+            "the 1.1 bake the neck's sizes multiply: {got} vs {want}"
+        );
+    }
+    assert!(
+        (bneck.inflate - 0.0).abs() < 1.0e-6,
+        "the inflate the scale never touches"
+    );
+    // THE ARMOR LANE'S OWN ROW (the inflate overrides the param uv
+    // set the 0.1 fold serves — the (0, 35) row the match set never
+    // names, the NO-deform 0.0 the armor bake keeps: the armor pngs
+    // the neck uv row the transparent margins the cutout holes
+    // speak)
+    let mut armor_parts = crate::avatar::build_horse_parts(&state, 1.0);
+    crate::avatar::equine_armor_inflate_overrides(&mut armor_parts);
+    let aneck = armor_parts[1]
+        .cubes
+        .iter()
+        .find(|c| c.tex == (0.0, 35.0))
+        .expect("the armored neck the head part's own list lays");
+    assert!(
+        (aneck.inflate - 0.0).abs() < 1.0e-6,
+        "the neck's NO-deform row the armor layer never re-speaks"
+    );
+    // THE UNDEAD'S OWN BARE PAIR (the SKELETON_HORSE/ZOMBIE_HORSE
+    // puts the BARE local-9 both register — the same builder the
+    // same neck the bare bake wears, the counts the twelve cubes
+    // share)
+    let Some(undead) = crate::avatar::UndeadHorseModel::load(&root) else {
+        panic!("the cached extract the undead rows load");
+    };
+    let uquads = undead.quads(&state, feet, 0.0, 0.0);
+    assert_eq!(
+        uquads.len(),
+        12 * 6,
+        "the undead's bare bake the same twelve cubes wears"
+    );
 }
 
 /// THE HORSE MARKINGS LAYER'S OWN WALK (javap 26.2 `HorseMarkingLayer`
@@ -58046,8 +58175,8 @@ fn the_horse_the_markings_the_layer_wears() {
     let quads = coats.quads(&state, feet, 0.0, 0.0);
     assert_eq!(
         quads.len(),
-        11 * 6,
-        "the overlay's own geometry the body's 11-cube set wears"
+        12 * 6,
+        "the overlay's own geometry the body's 12-cube set wears"
     );
     // THE SAME GEOMETRY, THE DIFFERENT TEXTURE (the body's coat sample
     // the markings sample the same (u, v) the two texts answer — the
@@ -63731,7 +63860,7 @@ fn the_horse_baby_the_dedicated_bake_wears() {
     // THE QUADS' OWN SPLIT (javap the HorseRenderer ctor the
     // horserenderer_dev245.txt banks — the (model, babyModel) pair
     // the super serves: the baby state the dedicated mesh the ten
-    // cubes the six faces each wears, the adult the eleven cubes the
+    // cubes the six faces each wears, the adult the twelve cubes the
     // contrast keeps)
     let horse = crate::avatar::HorseModel::load(&assets_root());
     let horse = horse.expect("the fourteen-skin set the sha1 rows the extract serves");
@@ -63748,8 +63877,8 @@ fn the_horse_baby_the_dedicated_bake_wears() {
     let adult_quads = horse.quads(&adult_state, feet0(), 0.0, 0.0);
     assert_eq!(
         adult_quads.len(),
-        6 * 11,
-        "the adult the eleven cubes the quads wear"
+        6 * 12,
+        "the adult the twelve cubes the quads wear"
     );
 }
 
@@ -64089,7 +64218,7 @@ fn the_undead_horse_the_lanes_the_javap_banks() {
     );
     // THE BARE BODY'S OWN WALK (the LayerDefinitions clinit the
     // SKELETON_HORSE/ZOMBIE_HORSE puts the bare local-9 both
-    // register — the adult the eleven cubes the quads count wears,
+    // register — the adult the twelve cubes the quads count wears,
     // the baby the bare local-10 the ten cubes the split answers)
     let state = crate::avatar::QuadrupedState {
         yaw_deg: 0.0,
@@ -64103,8 +64232,8 @@ fn the_undead_horse_the_lanes_the_javap_banks() {
     let quads = undead.quads(&state, feet0(), 0.0, 0.0);
     assert_eq!(
         quads.len(),
-        11 * 6,
-        "the bare body the eleven cubes the six faces each wears"
+        12 * 6,
+        "the bare body the twelve cubes the six faces each wears"
     );
     let baby_state = crate::avatar::QuadrupedState {
         age_ticks: -1.0,
@@ -64318,8 +64447,8 @@ fn the_equine_saddle_the_layer_the_javap_banks() {
     let head = &parts[1];
     assert_eq!(
         head.cubes.len(),
-        9,
-        "the head the five base cubes + the four saddle cubes wears"
+        10,
+        "the head the six base cubes + the four saddle cubes wears"
     );
     let mouths = head.cubes.iter().filter(|c| c.tex == (29.0, 5.0)).count();
     assert_eq!(mouths, 2, "the mouth pair the head's own cubes wear");
@@ -64382,21 +64511,21 @@ fn the_equine_saddle_the_layer_the_javap_banks() {
         "the zero-width box the 1.1 sizes wear"
     );
     // THE OVERLAY'S OWN QUADS (the full saddle mesh the cutout pass
-    // samples — the horse 16 cubes the 96 faces the walk wears, the
+    // samples — the horse 17 cubes the 102 faces the walk wears, the
     // lines the +12 faces the ride word answers, the donkey's own
     // counts the chest pair's presence the transformer walk banks)
     let horse_saddle_quads =
         crate::avatar::equine_saddle_quads(&state, s, false, false, false, feet0(), 0.0, 0.0);
     assert_eq!(
         horse_saddle_quads.len(),
-        96,
-        "the horse's saddle mesh the 96 faces wears"
+        102,
+        "the horse's saddle mesh the 102 faces wears"
     );
     let horse_lined =
         crate::avatar::equine_saddle_quads(&state, s, false, false, true, feet0(), 0.0, 0.0);
     assert_eq!(
         horse_lined.len(),
-        108,
+        114,
         "the ride word the +12 faces the lines wear"
     );
     // THE DONKEY/MULE'S OWN BAKES (javap the layerdefinitions rows
@@ -64474,8 +64603,8 @@ fn the_equine_saddle_the_layer_the_javap_banks() {
         crate::avatar::equine_saddle_quads(&state, 1.0, false, false, false, feet0(), 0.0, 0.0);
     assert_eq!(
         undead_quads.len(),
-        96,
-        "the undead's bare bake the same 16 cubes wears"
+        102,
+        "the undead's bare bake the same 17 cubes wears"
     );
     let undead_parts = {
         let mut p = crate::avatar::build_horse_parts(&state, 1.0);
@@ -64749,21 +64878,21 @@ fn the_equine_armor_the_layer_the_javap_banks() {
         }
     }
     // THE OVERLAY'S OWN QUADS (the full armor mesh the cutout pass
-    // samples — the eleven cubes the 66 faces the walk wears, the
+    // samples — the twelve cubes the 72 faces the walk wears, the
     // undead's bare bake the same count keeps, the 1.1 ratio the
     // adult's bake answers)
     let horse_armor_quads =
         crate::avatar::equine_armor_quads(&state, crate::avatar::HORSE_SCALE, feet0(), 0.0, 0.0);
     assert_eq!(
         horse_armor_quads.len(),
-        66,
-        "the horse's armor mesh the 66 faces wears"
+        72,
+        "the horse's armor mesh the 72 faces wears"
     );
     let undead_armor_quads = crate::avatar::equine_armor_quads(&state, 1.0, feet0(), 0.0, 0.0);
     assert_eq!(
         undead_armor_quads.len(),
-        66,
-        "the undead's bare bake the same 66 faces wears"
+        72,
+        "the undead's bare bake the same 72 faces wears"
     );
     // THE TAIL CORNER'S OWN PIN (the bake law the dev-247 census
     // keeps — the origins AND the sizes the bake factor multiplies,
